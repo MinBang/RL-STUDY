@@ -1,0 +1,4 @@
+# GitHub Pages 사이트를 만들 때만 필요합니다(tools/build_site.py).
+mkdocs-material>=9.5
+mkdocs-jupyter>=0.25
+pymdown-extensions>=10.0

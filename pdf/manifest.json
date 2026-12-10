@@ -1,0 +1,47 @@
+{
+ "act1-foundations/ch01-what-is-rl": {
+  "file": "1.1-what-is-rl.pdf",
+  "download": "RL-STUDY_1.1-what-is-rl.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-foundations/ch02-gridworld-and-mdp": {
+  "file": "1.2-gridworld-and-mdp.pdf",
+  "download": "RL-STUDY_1.2-gridworld-and-mdp.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-foundations/ch03-return-and-value": {
+  "file": "1.3-return-and-value.pdf",
+  "download": "RL-STUDY_1.3-return-and-value.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-foundations/ch04-monte-carlo-and-td": {
+  "file": "1.4-monte-carlo-and-td.pdf",
+  "download": "RL-STUDY_1.4-monte-carlo-and-td.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-foundations/ch05-atari-environment": {
+  "file": "1.5-atari-environment.pdf",
+  "download": "RL-STUDY_1.5-atari-environment.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-episodic-control/ch01-mfec": {
+  "file": "2.1-mfec.pdf",
+  "download": "RL-STUDY_2.1-mfec.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-foundations": {
+  "file": "act1-foundations.pdf",
+  "download": "RL-STUDY_act1-foundations.pdf",
+  "label": "이 막 전체를 PDF로 내려받기"
+ },
+ "act2-episodic-control": {
+  "file": "act2-episodic-control.pdf",
+  "download": "RL-STUDY_act2-episodic-control.pdf",
+  "label": "이 막 전체를 PDF로 내려받기"
+ },
+ ".": {
+  "file": "RL-STUDY-full.pdf",
+  "download": "RL-STUDY_full.pdf",
+  "label": "강의 전체(통합본)를 PDF로 내려받기"
+ }
+}

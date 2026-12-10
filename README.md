@@ -2,6 +2,12 @@
 
 **정답을 알려 주지 않아도, 해 보고 받은 보상만으로 배우는 기계** — 강화학습을 처음 공부하는 분을 위한 한국어 강의 자료입니다. 강아지 훈련과 얼어붙은 호수(빙판길)에서 출발해 상태·보상·가치·정책을 손으로 계산해 보고, 실제 아타리 게임 화면을 환경으로 다룬 뒤, "한 번 잘 된 일을 기억하는" 에이전트 MFEC(모델 없는 에피소드 제어)를 논문과 코드로 끝까지 읽습니다.
 
+> **웹사이트에서 읽기** → **[minbang.github.io/RL-STUDY](https://minbang.github.io/RL-STUDY/)**  
+> 목차와 검색, 수식 표시를 갖춘 읽기용 사이트입니다. 본문을 드래그하면 **형광펜**으로 칠할 수 있습니다(칠한 곳은 지금 쓰는 브라우저에만 저장됩니다).
+>
+> **PDF로 내려받기** → [통합본(강의 전체)](https://minbang.github.io/RL-STUDY/pdf/RL-STUDY-full.pdf) · [1막](https://minbang.github.io/RL-STUDY/pdf/act1-foundations.pdf) · [2막](https://minbang.github.io/RL-STUDY/pdf/act2-episodic-control.pdf)  
+> 표지와 저자 소개, 쪽 번호가 붙은 차례, 책갈피를 넣어 한 권씩 묶었습니다. 통합본에는 용어 사전도 부록으로 들어 있습니다. 장 하나만 받으려면 웹사이트에서 장 제목 옆의 'PDF' 버튼을 누르세요.
+
 > **자매 강의**: 『[딥러닝으로 배우는 자연어 처리](https://github.com/MinBang/LLM-STUDY)』(LLM-STUDY). 수학이 낯설면 그 강의의 [0막](https://github.com/MinBang/LLM-STUDY/tree/main/act0-math)(벡터, 확률, 미분 등)을 함께 펼쳐 보세요.
 >
 > **누구나 자유롭게 쓸 수 있도록 공개한 자료입니다.** 글과 그림은 CC BY 4.0, 코드는 MIT 라이선스를 따릅니다. 이 자료는 **Anthropic의 AI인 Claude**(Claude Code)로 만들었습니다. 자세한 내용은 아래 [공개와 라이선스](#공개와-라이선스), [Claude로 만든 자료입니다](#claude로-만든-자료입니다)를 참고하세요.
@@ -71,6 +77,7 @@ python act1-foundations/ch03-return-and-value/images/make_figures.py   # 장의 
 - Python 3.10 이상, CPU만으로 충분합니다. 아타리 게임 ROM은 `ale-py`에 들어 있습니다.
 - `rlstudy/`: 장들이 함께 쓰는 작은 꾸러미입니다. 빙판길(`frozenlake.py`), 간식 통 실험(`bandit.py`), 아타리 전처리(`atari.py`), 최근접 이웃과 무작위 투영(`knn.py`), 짧은 MFEC(`mfec.py`)가 들어 있습니다.
 - 장마다 `images/make_figures.py`가 그 장의 그림을 그리고 본문의 숫자를 다시 계산합니다. 시간이 오래 걸리는 계산(2.1의 Ms. Pac-Man 학습 등)은 결과 파일을 함께 두었습니다.
+- 웹사이트와 PDF: `pip install -r tools/requirements-site.txt` 뒤 `python tools/build_site.py`(사이트) → `python tools/build_pdf.py`(PDF, Node.js와 Playwright 필요) → `python tools/build_site.py`(PDF 내려받기 버튼을 붙여 다시).
 
 ## 공개와 라이선스
 
@@ -103,6 +110,9 @@ RL-STUDY/
 ├── STYLE_GUIDE.md            집필 가이드
 ├── requirements.txt
 ├── images/                   강의 지도와 장마다 붙이는 이정표(milestones/)
+├── tools/                    웹사이트(build_site.py)와 PDF(build_pdf.py)를 만드는 도구
+├── docs/                     만들어 둔 웹사이트(GitHub Pages가 이 폴더를 보여 준다)
+├── pdf/                      장·막·통합본 PDF
 ├── rlstudy/                  장들이 함께 쓰는 코드(빙판길, 간식 통, 아타리, 최근접 이웃, MFEC)
 ├── act1-foundations/         1막. 강화학습의 기초(1.1~1.5)
 │   └── chNN-.../             README.md(본문), images/(그림과 make_figures.py)

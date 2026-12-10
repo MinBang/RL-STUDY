@@ -1,0 +1,129 @@
+/* 제목의 단계: 장(h1) > 큰 묶음(h2: 개요, 1., 2., …, 정리하기) > 절(h3) > 작은 절(h4).
+   화면에서는 큰 묶음마다 위에 여백과 옅은 선을 두어 구분한다(인쇄·PDF는 따로 정한 대로 둔다). */
+@media screen {
+  .md-typeset h1 { font-weight: 700; color: var(--md-default-fg-color); letter-spacing: -0.01em; margin-bottom: 1.1em; }
+  .md-typeset h2 { font-weight: 700; font-size: 1.4em; color: var(--md-default-fg-color); letter-spacing: -0.01em;
+    margin: 3em 0 0.9em; padding-top: 1.3em; border-top: 1px solid var(--md-default-fg-color--lightest); }
+  .md-typeset h3 { font-weight: 700; font-size: 1.12em; margin: 2.2em 0 0.7em; }
+  .md-typeset h4 { font-weight: 700; font-size: 1em; margin: 1.8em 0 0.6em; }
+  .md-typeset h2 + h3 { margin-top: 1.1em; }
+  /* 한 줄 요약(제목 바로 아래 문단)은 조금 크게 */
+  .md-typeset h1 + p { font-size: 1.04em; }
+  /* 원본의 구분선(---) 바로 뒤에 큰 묶음 제목이 오면 제목의 선과 겹치므로 구분선을 감춘다 */
+  .md-typeset hr:has(+ h2) { display: none; }
+  /* 그림, 표, 인용 상자 위아래 숨 쉴 틈 */
+  .md-typeset p > img { margin: 1.6em auto; }
+  .md-typeset blockquote { margin: 1.4em 0; }
+  .md-typeset .md-typeset__scrollwrap { margin: 1.2em 0; }
+  /* 표의 첫 머리 칸('계보 속 위치'처럼 짧은 이름)은 한 줄로 */
+  .md-typeset table:not([class]) th:first-child { white-space: nowrap; }
+}
+
+/* 한국어 본문: 낱말 중간에서 줄이 바뀌지 않게 */
+.md-typeset { word-break: keep-all; overflow-wrap: break-word; line-height: 1.75; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3 { word-break: keep-all; }
+/* 그림은 가운데, 화면 폭에 맞게 */
+.md-typeset img { display: block; margin: 1.2em auto; max-width: 100%; height: auto; border-radius: 4px; }
+/* 표: 넓은 표는 가로로 밀어서 보기 */
+.md-typeset table:not([class]) { font-size: 0.78rem; }
+.md-typeset table:not([class]) td, .md-typeset table:not([class]) th { word-break: keep-all; }
+/* 수식이 길면 가로로 밀어서 보기 */
+.md-typeset .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+/* 접힌 답 */
+.md-typeset details { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 4px; padding: 0.4em 1em; }
+.md-typeset details > summary { cursor: pointer; font-weight: 600; }
+/* 장 끝의 부가 정보(핵심 논문과 자료, 실습 노트북, 그림, 새로 나오는 용어): 구분선 아래에 회색으로 접어 둔다 */
+.md-typeset details.appendix { margin: 0.5em 0; border-color: var(--md-default-fg-color--lightest); box-shadow: none; }
+.md-typeset details.appendix > summary { background-color: var(--md-code-bg-color); color: var(--md-default-fg-color--light); }
+.md-typeset details.appendix > summary::before { background-color: var(--md-default-fg-color--lighter); }
+.md-typeset details.appendix[open] > summary { color: var(--md-default-fg-color); margin-bottom: 0.4em; }
+/* 인용 상자(상태, 잠깐) */
+.md-typeset blockquote { border-left: 4px solid #6a4ce2; color: var(--md-default-fg-color); background: var(--md-code-bg-color); padding: 0.4em 1em; }
+/* 노트북 페이지의 그림 */
+.jp-OutputArea-output img { max-width: 100%; height: auto; }
+/* 노트북 페이지 위의 링크 줄 */
+.md-typeset .nb-links { font-size: 0.75rem; padding: 0.5em 0.8em; border-radius: 4px; background: var(--md-code-bg-color); }
+/* 첫 화면의 '그림으로 둘러보기' 표: 그림을 칸 폭에 맞춘다 */
+.md-typeset table:not([class]) td img { width: 100%; max-width: 24rem; margin: 0.4em auto; }
+.md-typeset table:not([class]) td { vertical-align: top; }
+/* 머리글 칸이 모두 비어 있는 표(그림 둘러보기)는 머리글 줄을 감춘다 */
+.md-typeset table:not([class]) thead tr:not(:has(th:not(:empty))) { display: none; }
+/* 페이지 배치: 왼쪽 메뉴와 오른쪽 목차는 화면 양옆으로 밀고, 본문은 읽기 좋은 폭(52rem)으로 가운데에 둔다.
+   본문과 양옆 사이에는 늘 여백을 두어, 목차가 본문에 붙어 보이지 않게 한다. */
+.md-grid { max-width: 76rem; }
+@media screen and (min-width: 60em) {
+  .md-content > .md-content__inner { margin-left: 1.6rem !important; margin-right: 2.4rem !important; }
+}
+@media screen and (min-width: 76.25em) {
+  .md-grid { max-width: 100rem; }
+  .md-sidebar { width: 13rem; }
+  .md-content { max-width: 54rem; margin-left: auto; margin-right: auto; }
+  .md-content > .md-content__inner { margin-left: 3.2rem !important; margin-right: 3.2rem !important; }
+}
+/* 왼쪽 메뉴·오른쪽 목차 접기 버튼(nav-toggle.js). 접어도 본문의 폭과 자리는 그대로 두어, 페이지 가운데에 머물게 한다. */
+.md-header .md-header__button.nav-toggle, .md-header .md-header__button.toc-toggle { display: none; background: none; border: 0; color: inherit; cursor: pointer; }
+/* 중간 폭(왼쪽 메뉴는 원래 서랍 속): 목차를 접으면 본문을 가운데로 옮긴다 */
+@media screen and (min-width: 60em) {
+  .md-header .md-header__button.toc-toggle { display: inline-block; }
+  body.toc-collapsed .md-sidebar--secondary { display: none; }
+  body.toc-collapsed .md-content { max-width: 52rem; margin-left: auto; margin-right: auto; }
+}
+/* 넓은 화면(메뉴와 목차가 양옆에): 접은 쪽은 자리를 비워 두고 감추기만 해서, 본문이 페이지 가운데에 그대로 있게 한다 */
+@media screen and (min-width: 76.25em) {
+  .md-header .md-header__button.nav-toggle { display: inline-block; }
+  body.nav-collapsed .md-sidebar--primary, body.nav-collapsed .md-sidebar--primary * { visibility: hidden !important; }
+  body.toc-collapsed .md-sidebar--secondary { display: block; }
+  body.toc-collapsed .md-sidebar--secondary, body.toc-collapsed .md-sidebar--secondary * { visibility: hidden !important; }
+}
+/* 본문이 넓어져도 그림은 한눈에 들어오는 크기까지만 키운다 */
+.md-typeset img { max-width: min(100%, 48rem); }
+.md-typeset table:not([class]) td img { max-width: 24rem; }
+/* 형광펜(highlight.js): 본문을 드래그해 노랗게 칠한다. 이 브라우저에만 저장된다 */
+.md-typeset mark.user-hl { background: #fff176; color: inherit; padding: 0; border-radius: 2px; box-shadow: none; cursor: pointer;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+[data-md-color-scheme="slate"] .md-typeset mark.user-hl { background: rgba(255, 214, 0, 0.35); }
+.hl-ui { position: absolute; z-index: 10; display: none; gap: 2px; padding: 3px; background: #2b2b2b; border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.hl-ui button { font: inherit; font-size: 0.7rem; line-height: 1.4; color: #fff; background: none; border: 0; padding: 0.3em 0.7em;
+  border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.hl-ui button:hover, .hl-ui button:focus-visible { background: rgba(255, 255, 255, 0.18); outline: none; }
+/* 인쇄·PDF에서는 화면용 버튼을 감춘다 */
+@media print {
+  .hl-ui, .nav-toggle, .toc-toggle, .md-content__button, .md-clipboard, .nb-links { display: none !important; }
+  .md-typeset img { break-inside: avoid; }
+  /* 세로로 아주 긴 그림은 쪽 높이의 60% 남짓까지만 키워, 쪽 아래 남은 자리에 들어가지 못해 큰 빈칸을 남기는 일을 줄인다 */
+  .md-typeset p > img { max-height: 700px; width: auto; }
+  /* 종이에서는 본문이 쪽 폭을 다 쓰게 하고, 표는 쪽 폭에 맞춰 넓힌다(화면처럼 내용 폭으로 줄어들면 칸이 좁아져 글이 잘게 꺾인다) */
+  .md-grid, .md-main__inner, .md-content { max-width: none !important; margin: 0 !important; }
+  .md-content__inner { margin: 0 !important; padding: 0 !important; }
+  .md-typeset__scrollwrap, .md-typeset__table { display: block !important; overflow: visible !important; margin: 0.8em 0 !important; }
+  .md-typeset table:not([class]) { display: table !important; width: 100% !important; font-size: 0.7rem; }
+  .md-typeset table:not([class]) th, .md-typeset table:not([class]) td { padding: 0.45em 0.65em; word-break: keep-all; overflow-wrap: anywhere; }
+  .md-typeset table:not([class]) tr { break-inside: avoid; }
+  /* 쪽 나눔: 제목과 이름표('① 수식'처럼 굵은 글만 있는 문단, print.js가 keep-next를 단다), 표·수식·코드·목록을 여는 문장은
+     뒤의 내용과 같은 쪽에 둔다 */
+  .md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4, .md-typeset h5, .md-typeset h6 { break-after: avoid-page; break-inside: avoid; }
+  .md-typeset p.keep-next, .md-typeset p:has(+ .md-typeset__scrollwrap), .md-typeset p:has(+ .arithmatex),
+  .md-typeset p:has(+ .highlight), .md-typeset p:has(+ pre), .md-typeset p:has(+ ul), .md-typeset p:has(+ ol),
+  .md-typeset p:has(+ blockquote) { break-after: avoid-page; }
+  .md-typeset p { orphans: 3; widows: 3; }
+  /* 수식, 코드, 그림, 목록 항목, 표의 행은 쪽을 가로질러 쪼개지 않는다 */
+  .md-typeset .arithmatex, .md-typeset .katex-display, .md-typeset .highlight, .md-typeset pre,
+  .md-typeset li, .md-typeset p:has(> img) { break-inside: avoid; }
+  /* 목록·표·상자는 통째로 옮기지 않고(아래에 큰 빈칸이 생기므로) 나뉠 수 있게 하되, 첫 항목과 마지막 항목은
+     이웃 항목과 붙여 한 항목만 홀로 넘어가지 않게 한다. 표는 머리글이 다음 쪽에도 다시 나온다 */
+  .md-typeset ul > li:first-child, .md-typeset ol > li:first-child { break-after: avoid-page; }
+  .md-typeset ul > li:last-child:not(:first-child), .md-typeset ol > li:last-child:not(:first-child) { break-before: avoid-page; }
+  .md-typeset table:not([class]) thead { display: table-header-group; }
+  .md-typeset table:not([class]) tbody tr:first-child { break-before: avoid-page; }
+  .md-typeset table:not([class]) tbody tr:last-child:not(:first-child) { break-before: avoid-page; }
+  /* 테마는 접는 상자(답 보기)를 통째로 옮기지만, 답은 길어서 큰 빈칸이 생긴다. 쪽을 넘어 이어지게 하고 제목 줄만 내용과 붙인다 */
+  .md-typeset details { break-inside: auto !important; page-break-inside: auto !important; }
+  .md-typeset details > summary { break-after: avoid-page; }
+}
+/* 장·막 제목 옆의 'PDF' 내려받기 버튼(build_site.py가 단다) */
+.md-typeset .md-content__button.pdf-download { display: inline-flex; align-items: center; gap: 0.15rem; width: auto;
+  padding: 0.1rem 0.45rem 0.1rem 0.3rem; margin-top: 0.3rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.3rem;
+  font-size: 0.65rem; font-weight: 700; color: var(--md-default-fg-color--light); text-decoration: none; }
+.md-typeset .md-content__button.pdf-download:hover { color: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }
+.md-typeset .md-content__button.pdf-download svg { width: 1rem; height: 1rem; }

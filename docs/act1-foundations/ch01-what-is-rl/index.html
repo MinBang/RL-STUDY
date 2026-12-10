@@ -1,0 +1,2233 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="보상에서 기억까지 — 그림과 코드로 배우는 강화학습 강의">
+      
+      
+      
+        <link rel="canonical" href="https://minbang.github.io/RL-STUDY/act1-foundations/ch01-what-is-rl/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../ch02-gridworld-and-mdp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>1.1 강화학습이란 — 보상으로 배우는 기계 - 강화학습 첫걸음</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#11-강화학습이란--보상으로-배우는-기계" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="강화학습 첫걸음" class="md-header__button md-logo" aria-label="강화학습 첫걸음" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            강화학습 첫걸음
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.1 강화학습이란 — 보상으로 배우는 기계
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange"  aria-label="어두운 화면으로"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="어두운 화면으로" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange"  aria-label="밝은 화면으로"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="밝은 화면으로" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MinBang/RL-STUDY" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MinBang/RL-STUDY
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  처음
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  1막 · 강화학습의 기초
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../act2-episodic-control/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  2막 · 에피소드 기억
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../GLOSSARY/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  부록
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="강화학습 첫걸음" class="md-nav__button md-logo" aria-label="강화학습 첫걸음" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    강화학습 첫걸음
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MinBang/RL-STUDY" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MinBang/RL-STUDY
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    처음
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1막 · 강화학습의 기초
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1막 · 강화학습의 기초
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 강화학습이란 — 보상으로 배우는 기계
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.1 강화학습이란 — 보상으로 배우는 기계
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch02-gridworld-and-mdp/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 빙판길 위의 결정 — 상태, 행동, 환경
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.2 빙판길 위의 결정 — 상태, 행동, 환경
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch03-return-and-value/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 멀리 보는 계산 — 리턴, 할인율, 가치
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.3 멀리 보는 계산 — 리턴, 할인율, 가치
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch04-monte-carlo-and-td/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 해 보며 배우기 — 몬테카를로와 Q-학습
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.4 해 보며 배우기 — 몬테카를로와 Q-학습
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch05-atari-environment/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 아타리 오락실 — 게임 화면을 환경으로
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.5 아타리 오락실 — 게임 화면을 환경으로
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act2-episodic-control/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2막 · 에피소드 기억
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2막 · 에피소드 기억
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act2-episodic-control/ch01-mfec/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 MFEC — 한 번 잘 된 일을 기억하는 에이전트
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.1 MFEC — 한 번 잘 된 일을 기억하는 에이전트
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    부록
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    부록
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    용어 사전
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STYLE_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    집필 가이드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#개요" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#비유로-먼저-보기--강아지-보리의-앉아-훈련" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        비유로 먼저 보기 — 강아지 보리의 '앉아' 훈련
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#계보-속-위치" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        계보 속 위치
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#이-장에서-던지는-질문" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        이 장에서 던지는 질문
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#학습-목표" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        학습 목표
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#미리-알아-둘-것" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        미리 알아 둘 것
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-정답-없이-배우기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 정답 없이 배우기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-에이전트와-환경의-대화" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 에이전트와 환경의 대화
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-보상-가설과-보상-설계" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 보상 가설과 보상 설계
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 보상 가설과 보상 설계">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#목표를-보상의-합으로-쓰기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        목표를 보상의 합으로 쓰기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#보상은-무엇을-말하지-어떻게를-말하지-않는다" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        보상은 '무엇'을 말하지, '어떻게'를 말하지 않는다
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#보상-해킹-경주를-끝내지-않는-보트" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        보상 해킹: 경주를 끝내지 않는 보트
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-간식-통-실험--멀티암드-밴딧" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 간식 통 실험 — 멀티암드 밴딧
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 간식 통 실험 — 멀티암드 밴딧">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#행동의-가치" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        행동의 가치
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#가치를-보고-고르기-탐욕-정책" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        가치를 보고 고르기: 탐욕 정책
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-점진적-평균--숫자-두-개만-기억하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 점진적 평균 — 숫자 두 개만 기억하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-늘-최고만-고르면--탐욕의-함정" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 늘 최고만 고르면 — 탐욕의 함정
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-탐험과-활용--ε-탐욕" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 탐험과 활용 — ε-탐욕
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 탐험과 활용 — ε-탐욕">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2000번-되풀이한-평균" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2,000번 되풀이한 평균
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-강화학습이-해낸-일과-남은-숙제" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 강화학습이 해낸 일과 남은 숙제
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-이-책의-길" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 이 책의 길
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#정리하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#핵심-수식-한눈에-보기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 수식 한눈에 보기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#스스로-확인하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        스스로 확인하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        남은 문제, 그리고 다음 장
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset"><a href="../../pdf/1.1-what-is-rl.pdf" download="RL-STUDY_1.1-what-is-rl.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (0.8MB)" aria-label="이 장을 PDF로 내려받기 (0.8MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
+                
+                  
+
+
+  
+  
+
+
+<h1 id="11-강화학습이란--보상으로-배우는-기계">1.1 강화학습이란 — 보상으로 배우는 기계<a class="headerlink" href="#11-강화학습이란--보상으로-배우는-기계" title="Permanent link">&para;</a></h1>
+<p><strong>한 줄 요약</strong> — 정답을 알려 주지 않아도, 해 보고 받은 보상만으로 좋은 행동을 배우는 방법이 강화학습입니다. 강아지 보리의 '앉아' 훈련으로 에이전트, 환경, 상태, 행동, 보상, 정책을 익힙니다. 그리고 간식 통 세 개 앞에 선 보리(멀티암드 밴딧)로 행동의 가치를 어림하는 법(점진적 평균)과 탐험과 활용의 균형(ε-탐욕)을 직접 실험합니다. 마지막으로 이 책 전체를 꿰는 질문 "몇 판 만에 배우는가?"를 던집니다.</p>
+<h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
+<h3 id="비유로-먼저-보기--강아지-보리의-앉아-훈련">비유로 먼저 보기 — 강아지 보리의 '앉아' 훈련<a class="headerlink" href="#비유로-먼저-보기--강아지-보리의-앉아-훈련" title="Permanent link">&para;</a></h3>
+<p><img alt="강아지 보리의 '앉아' 훈련. 주인이 매번 '앉아!'라고만 말하고 정답은 알려 주지 않는다. 보리는 1번째에 빙글 돌고, 2번째에 짖고, 3번째에 엎드려 간식을 받지 못한다. 4번째에 앉자 간식 1을 받고, 30번째에는 바로 앉아 간식을 받는다. 아래 줄은 보리=에이전트, 주인과 방=환경, '앉아'라는 말=상태, 보리의 몸짓=행동, 간식=보상으로 옮겨 적었다" src="images/fig01_dog_training.png" /></p>
+<p>강아지 보리를 처음 데려왔습니다. "앉아!"라고 말해도 보리는 그 말을 알아듣지 못합니다. "엉덩이를 바닥에 붙여"라고 설명해 줄 수도 없습니다. 그래서 훈련사는 다른 방법을 씁니다. 보리가 아무 몸짓이나 하게 두고, 마침 앉았을 때만 간식을 줍니다. 처음에 보리는 빙글 돌고, 짖고, 엎드립니다. 그러다 우연히 앉아서 간식을 받습니다. 이 일이 몇 번 되풀이되면 '앉아' 소리에 앉는 일이 점점 늘고, 나중에는 듣자마자 앉습니다.</p>
+<p>이 장면에 강화학습의 부품이 모두 들어 있습니다.</p>
+<ul>
+<li>배우는 쪽인 보리가 <strong>에이전트</strong>(agent)입니다.</li>
+<li>보리 바깥의 모든 것, 곧 주인과 방이 <strong>환경</strong>(environment)입니다.</li>
+<li>보리가 지금 놓인 상황('주인이 앉아라고 말했다')이 <strong>상태</strong>(state)입니다.</li>
+<li>보리의 몸짓(앉기, 짖기, 돌기)이 <strong>행동</strong>(action)입니다.</li>
+<li>간식이 <strong>보상</strong>(reward)입니다. 강화학습에서는 보상을 숫자 하나로 씁니다(간식 1, 없음 0).</li>
+</ul>
+<p>눈여겨볼 점은 아무도 보리에게 정답을 알려 주지 않았다는 것입니다. 보리는 "무엇을 해야 하는가"를 듣지 못하고, "방금 한 일이 얼마나 좋았는가"만 간식으로 압니다. 그런데도 배웁니다. 이 장은 기계가 같은 방식으로 배우게 하는 법을 다룹니다.</p>
+<blockquote>
+<p><strong>비유가 맞지 않는 곳</strong>
+- 보리에게 간식은 맛이고, 배가 부르면 덜 반갑습니다. 에이전트의 보상은 그냥 숫자라서, 1은 언제 받아도 1입니다.
+- 보리는 주인의 손짓과 표정 같은 여러 단서를 함께 봅니다. 에이전트는 환경이 넘겨주는 상태와 보상만 봅니다. 무엇을 상태로 넘겨줄지는 환경을 만든 사람이 정합니다(1.2).
+- 보리는 몇 번 만에 '앉아'를 배우지만, 컴퓨터 에이전트는 보통 훨씬 많이 해 봐야 배웁니다. 이 차이가 이 책 전체의 질문입니다(8절).</p>
+</blockquote>
+<h3 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h3>
+<p><img alt="강의 전체 지도에서 1.1 강화학습이란의 자리를 표시한 그림. 1막 다섯 장, 2막 두 장, 3막 두 장, 4막 두 장이 막마다 한 줄로 놓여 있다. 1.1에 '지금 여기' 표시가 있고, 지나온 장은 아직 없다. 1.2부터 2.1까지는 앞으로 갈 장으로 흐리게 그렸고, 2.2 NEC와 3막·4막은 준비 중인 장으로 점선을 그렸다. 지금까지 쓴 6장 가운데 1번째 장이다" src="../../images/milestones/m1-01.png" /></p>
+<table>
+<thead>
+<tr>
+<th>계보 속 위치</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시대·연구</td>
+<td>효과의 법칙(Thorndike, 1898) → 조작적 조건화(Skinner, 1938) · 밴딧 문제(Thompson, 1933; Robbins, 1952) → 체커 프로그램(Samuel, 1959) → 강화학습 교과서(Sutton &amp; Barto, 1998) → DQN(2013/2015)</td>
+</tr>
+<tr>
+<td>풀어낸 문제</td>
+<td>정답을 알려 주지 않아도, 해 보고 받은 보상으로 좋은 행동을 배운다</td>
+</tr>
+<tr>
+<td>남긴 문제</td>
+<td>상황(상태)마다 좋은 행동이 다르고 보상이 한참 뒤에 오는 문제는 아직 다루지 못한다. 그리고 배우는 데 경험이 아주 많이 든다(표본 효율)</td>
+</tr>
+</tbody>
+</table>
+<p>강화학습은 세 갈래 생각이 만난 자리에 있습니다. 첫째는 동물이 어떻게 배우는지를 연구한 심리학입니다. 손다이크(Thorndike)는 1898년 고양이를 '문제 상자'에 넣고 빠져나오는 시간을 쟀습니다. 고양이는 이것저것 해 보다가 우연히 걸쇠를 건드려 밖으로 나와 먹이를 먹었고, 되풀이할수록 더 빨리 나왔습니다. 손다이크는 이것을 "만족스러운 결과가 따른 행동은 그 상황과 더 단단히 이어져 다시 일어나기 쉽다"로 정리했습니다. 이것이 <strong>효과의 법칙</strong>(law of effect)입니다. 스키너(Skinner)는 1938년 보상으로 행동을 빚는 실험을 <strong>조작적 조건화</strong>(operant conditioning)로 체계화했습니다. 보리의 훈련이 바로 이것입니다.</p>
+<p>둘째는 모르는 확률 앞에서 무엇을 고를지 따지는 수학입니다. 톰프슨(Thompson)은 1933년 두 치료법 가운데 어느 쪽이 나은지 모르는 채로 다음 환자에게 무엇을 쓸지를 다뤘습니다. 로빈스(Robbins)는 1952년 앞의 결과를 보며 다음에 무엇을 시험할지 정하는 실험 설계를 다뤘습니다. 이 장의 4~7절에서 푸는 <strong>멀티암드 밴딧</strong> 문제가 여기서 나왔습니다.</p>
+<p>셋째는 컴퓨터 과학입니다. 사무엘(Samuel)이 1959년에 만든 체커 프로그램은 스스로 둔 대국의 결과로 판세를 평가하는 법을 고쳐 가며, 만든 사람보다 체커를 잘 두도록 배울 수 있음을 보였습니다. 서튼(Sutton)과 바토(Barto)는 이 세 갈래를 에이전트, 환경, 보상, 가치라는 하나의 언어로 묶어 1998년에 교과서로 냈고, 이 강의의 용어도 대부분 그 책을 따릅니다. 그 언어에 깊은 신경망을 더한 DQN(2013/2015)이 아타리 게임을 화면만 보고 배우면서 오늘날의 강화학습이 시작되었습니다(8절).</p>
+<p>이 장은 책의 출발점입니다. 1막의 나머지 네 장은 이 장이 남긴 문제, 곧 <strong>상태가 있고 보상이 늦게 오는 세상</strong>에서 배우는 도구를 하나씩 갖춥니다. 2막은 이 장 끝에서 던지는 질문 "몇 판 만에 배우는가?"에 답합니다.</p>
+<h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
+<ul>
+<li>정답을 알려 주지 않으면 기계는 무엇으로 배울까요?</li>
+<li>에이전트와 환경은 무엇을 주고받을까요? 에이전트가 배우는 '정책'은 무엇일까요?</li>
+<li>목표를 보상으로 적을 때, 보상을 잘못 정하면 어떤 일이 생길까요?</li>
+<li>간식이 나올 확률을 모르는 통 세 개 앞에서 가장 좋은 통을 어떻게 찾을까요? 늘 지금 가장 좋아 보이는 통만 고르면 왜 안 될까요?</li>
+<li>강화학습은 무엇을 해냈고, 무엇이 아직 어려울까요?</li>
+</ul>
+<h3 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h3>
+<p>이 장을 마치면 다음을 할 수 있습니다.</p>
+<ul>
+<li>지도학습, 비지도학습, 강화학습을 '무엇으로 배우는가'로 구분할 수 있습니다.</li>
+<li>에이전트, 환경, 상태, 행동, 보상, 정책을 보리의 훈련과 게임의 예로 설명할 수 있습니다.</li>
+<li>보상 가설을 설명하고, 보상을 잘못 설계해 생긴 보상 해킹의 예를 들 수 있습니다.</li>
+<li>행동의 가치를 받은 보상의 평균으로 어림하고, 그 평균을 점진적으로 고치는 식을 쓸 수 있습니다.</li>
+<li>탐욕 정책과 ε-탐욕 정책으로 행동을 고르고, 탐험과 활용의 균형이 왜 필요한지 실험 결과로 설명할 수 있습니다.</li>
+</ul>
+<h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>앞선 내용</strong>: 없음(첫 장). 파이썬 기초(리스트, 반복문, <code>if</code>)와 NumPy 배열을 조금 알면 코드를 읽기 쉽습니다.</li>
+<li><strong>수학</strong> (<a href="https://github.com/MinBang/LLM-STUDY/tree/main/act0-math/ch06-probability">LLM-STUDY 0.6 확률과 통계</a>): 평균, 확률, 기댓값. 동전 던지기 수준이면 충분합니다.</li>
+</ul>
+<p>이 장에 필요한 수학은 '잠깐, 수학' 상자에서 짧게 짚습니다. 자매 강의 <a href="https://github.com/MinBang/LLM-STUDY">LLM-STUDY</a>를 읽은 독자를 위해, 그 강의와 이어지는 곳도 군데군데 표시했습니다.</p>
+<hr />
+<h2 id="1-정답-없이-배우기">1. 정답 없이 배우기<a class="headerlink" href="#1-정답-없이-배우기" title="Permanent link">&para;</a></h2>
+<p><strong>기계학습</strong>(machine learning)은 데이터에서 규칙을 배우는 방법입니다. 무엇으로 배우는지에 따라 크게 세 갈래로 나눕니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>지도학습</th>
+<th>비지도학습</th>
+<th>강화학습</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>비유</td>
+<td>정답이 있는 문제집</td>
+<td>정답 없는 자료 더미</td>
+<td>점수만 알려 주는 시험</td>
+</tr>
+<tr>
+<td>배우는 재료</td>
+<td>입력과 정답의 짝</td>
+<td>입력만</td>
+<td>내가 한 행동과 그 결과로 받은 보상</td>
+</tr>
+<tr>
+<td>피드백</td>
+<td>"정답은 이것이다"</td>
+<td>없음</td>
+<td>"방금 것은 몇 점이다"</td>
+</tr>
+<tr>
+<td>데이터</td>
+<td>미리 모아 둔다</td>
+<td>미리 모아 둔다</td>
+<td>행동하면서 스스로 모은다</td>
+</tr>
+<tr>
+<td>예</td>
+<td>사진 → '고양이', 다음 단어 맞히기</td>
+<td>비슷한 손님끼리 묶기</td>
+<td>보리의 '앉아', 게임, 바둑</td>
+</tr>
+</tbody>
+</table>
+<p><strong>지도학습</strong>(supervised learning)은 정답이 붙은 문제집으로 배웁니다. 사진마다 '고양이', '강아지'라는 이름표가 붙어 있고, 모델은 틀린 만큼 고칩니다. LLM-STUDY의 언어 모델도 지도학습입니다. 리뷰 문장에서 '내 인생' 다음의 정답은 이미 글에 적힌 '최고의'이고, 모델은 그 정답에 준 확률을 높이도록 배웠습니다(<a href="https://github.com/MinBang/LLM-STUDY/tree/main/act1-nlp-to-transformer/ch01-history-of-nlp">LLM-STUDY 1.1</a>). <strong>비지도학습</strong>(unsupervised learning)은 정답 없이 자료 속의 구조를 찾습니다. 구매 기록이 비슷한 손님끼리 묶는 일이 그 예입니다.</p>
+<p><strong>강화학습</strong>(reinforcement learning)은 세 번째 길입니다. 정답 대신 <strong>보상</strong>을 받습니다. 이 차이가 세 가지를 바꿉니다.</p>
+<ol>
+<li><strong>평가만 있고 지시가 없습니다.</strong> '간식 1'은 방금 한 일이 좋았다는 뜻이지만, 그것이 가장 좋은 행동이었는지는 알려 주지 않습니다. 짖어서 간식을 못 받은 보리는 '짖기는 별로'라는 것만 알 뿐, 무엇이 맞는지는 모릅니다. 그래서 여러 행동을 직접 해 보고 비교해야 합니다.</li>
+<li><strong>내 행동이 내가 볼 데이터를 정합니다.</strong> 한 번도 앉아 본 적이 없는 보리는 앉으면 간식이 나온다는 것을 영영 알 수 없습니다. 지도학습의 문제집은 미리 주어지지만, 강화학습의 데이터는 에이전트가 행동하며 스스로 모읍니다. 그래서 '무엇을 해 볼까'라는 탐험의 문제가 생깁니다(6~7절).</li>
+<li><strong>보상이 늦게 올 수 있습니다.</strong> 바둑에서는 백 수 넘게 둔 뒤에야 이겼는지 졌는지 압니다. 그 승리가 어느 수 덕분인지는 아무도 알려 주지 않습니다.</li>
+</ol>
+<p>이 장은 1과 2에 집중합니다. 3은 1.2와 1.3에서 본격적으로 다룹니다.</p>
+<h2 id="2-에이전트와-환경의-대화">2. 에이전트와 환경의 대화<a class="headerlink" href="#2-에이전트와-환경의-대화" title="Permanent link">&para;</a></h2>
+<p><img alt="왼쪽은 에이전트와 환경의 고리. 보라 상자 '에이전트(정책 π로 행동을 고른다)'에서 보라 화살표 '행동 a_t'가 회색 상자 '환경(행동을 받아 결과를 돌려준다)'으로 가고, 환경에서 회색 화살표 '다음 상태 s_t+1'과 청록 화살표 '보상 r_t'가 에이전트로 돌아온다. 오른쪽 위는 시간을 따라 펼친 줄 s_0, a_0, r_0, s_1, a_1, r_1, s_2, a_2, r_2, …이고 세 칸씩 t = 0, 1, 2로 묶여 있다. 오른쪽 아래는 보리의 훈련으로 읽은 예: 상태 '주인이 앉아라고 말했다', 행동 '보리가 앉았다', 보상 '간식 1개(안 앉았으면 0)', 다음 상태 '주인이 다시 앉아라고 말한다'" src="images/fig02_agent_environment_loop.png" /></p>
+<p>강화학습은 에이전트와 환경이 주고받는 대화로 그립니다. 시간을 걸음 단위로 나누고, 걸음마다 <span class="arithmatex">\(t = 0, 1, 2, \ldots\)</span>로 번호를 붙입니다. 한 걸음은 세 단계입니다.</p>
+<ol>
+<li>에이전트가 지금 상태 <span class="arithmatex">\(s_t\)</span>를 봅니다. (주인이 '앉아'라고 말했다.)</li>
+<li>에이전트가 행동 <span class="arithmatex">\(a_t\)</span>를 고릅니다. (앉는다.)</li>
+<li>환경이 그 행동에 따라 보상 <span class="arithmatex">\(r_t\)</span>와 다음 상태 <span class="arithmatex">\(s_{t+1}\)</span>을 돌려줍니다. (간식 1개, 그리고 주인이 다시 '앉아'라고 말한다.)</li>
+</ol>
+<p>이 고리가 되풀이되며 <span class="arithmatex">\(s_0, a_0, r_0, s_1, a_1, r_1, \ldots\)</span>이 줄지어 쌓입니다. 한 번 행동하고 결과를 받는 것을 <strong>걸음</strong>(step)이라고 합니다. 게임 한 판처럼 처음부터 끝까지 이어지는 걸음의 묶음은 <strong>에피소드</strong>(episode), 쉽게 말해 '한 판'입니다. 보리의 훈련으로 치면 '앉아'를 한 번 시켜 보는 것이 한 걸음, 오늘 저녁 훈련 전체가 한 판입니다. (책에 따라 행동 <span class="arithmatex">\(a_t\)</span>에 대한 보상을 <span class="arithmatex">\(r_{t+1}\)</span>로 쓰기도 합니다. 이 강의는 행동과 같은 번호를 붙여 <span class="arithmatex">\(r_t\)</span>로 씁니다.)</p>
+<p>에이전트가 배우는 것은 결국 '이 상태에서는 이 행동'이라는 규칙입니다. 이 규칙을 <strong>정책</strong>(policy)이라 부르고 <span class="arithmatex">\(\pi\)</span>(파이)로 씁니다. 늘 정해진 행동 하나를 고르는 정책은 <span class="arithmatex">\(a = \pi(s)\)</span>로, 확률로 고르는 정책은 <span class="arithmatex">\(\pi(a \mid s)\)</span>('상태 <span class="arithmatex">\(s\)</span>에서 행동 <span class="arithmatex">\(a\)</span>를 고를 확률')로 씁니다. 훈련 첫날 보리의 정책은 '아무 몸짓이나'이고, 훈련을 마친 보리의 정책은 "'앉아'를 들으면 앉는다"입니다. 강화학습은 정책을 점점 좋게 고쳐 가는 일입니다.</p>
+<p>이제 강화학습을 한 문장으로 정의할 수 있습니다.</p>
+<blockquote>
+<p><strong>강화학습</strong>: 에이전트가 환경과 주고받으며 쌓은 경험으로, 받는 보상의 합이 가장 커지는 정책을 배우는 것.</p>
+</blockquote>
+<p>LLM-STUDY를 읽었다면 이 말들을 이미 본 적이 있습니다. <a href="https://github.com/MinBang/LLM-STUDY/tree/main/act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment">LLM-STUDY 2.10</a>의 RLHF에서는 언어 모델이 정책, 답을 쓰는 것이 행동, 보상 모델이 매긴 점수가 보상이었습니다. 그 장이 빌려 쓴 강화학습을 이 강의는 바닥부터 쌓습니다.</p>
+<p>정의에서 중요한 말은 '보상의 합'입니다. 지금 당장의 간식 하나가 아니라 앞으로 받을 간식 전체를 늘리는 것이 목표입니다. 다음 절에서 이 목표를 수식으로 씁니다.</p>
+<h2 id="3-보상-가설과-보상-설계">3. 보상 가설과 보상 설계<a class="headerlink" href="#3-보상-가설과-보상-설계" title="Permanent link">&para;</a></h2>
+<h3 id="목표를-보상의-합으로-쓰기">목표를 보상의 합으로 쓰기<a class="headerlink" href="#목표를-보상의-합으로-쓰기" title="Permanent link">&para;</a></h3>
+<p><strong>핵심 수식 ① — 한 판 동안 받은 보상의 합</strong></p>
+<p><strong>① 수식</strong></p>
+<div class="arithmatex">\[
+G = r_0 + r_1 + r_2 + \cdots + r_{T-1}
+\]</div>
+<p><strong>② 기호 풀이</strong></p>
+<ul>
+<li><span class="arithmatex">\(r_t\)</span>: <span class="arithmatex">\(t\)</span>번째 걸음에서 받은 보상. 숫자 하나입니다.</li>
+<li><span class="arithmatex">\(T\)</span>: 한 판의 걸음 수. 걸음 번호가 0부터 시작하므로 마지막 걸음은 <span class="arithmatex">\(T-1\)</span>번째입니다.</li>
+<li><span class="arithmatex">\(G\)</span>: 한 판 동안 받은 보상의 합.</li>
+</ul>
+<p><strong>③ 말로 읽기</strong> — "한 판 동안 받은 보상을 모두 더한다. 에이전트의 목표는 이 합을 평균적으로 가장 크게 만드는 정책을 찾는 것이다."</p>
+<p><strong>④ 숫자 예시</strong> — 보리에게 '앉아'를 다섯 번 시켰더니 보리가 돌기, 앉기, 짖기, 앉기, 앉기를 했습니다. 보상은 0, 1, 0, 1, 1이고 <span class="arithmatex">\(G = 0 + 1 + 0 + 1 + 1 = 3\)</span>입니다. 다섯 번 모두 앉았다면 <span class="arithmatex">\(G = 5\)</span>로 가장 큽니다.</p>
+<p><strong>⑤ 코드 한 줄</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">G</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">rewards</span><span class="p">)</span>
+</code></pre></div>
+<p>같은 정책이라도 판마다 운이 다르므로, 정확히는 <span class="arithmatex">\(G\)</span>의 <strong>기댓값</strong>을 가장 크게 만드는 것이 목표입니다. 1.3에서는 먼 미래의 보상을 조금씩 깎는 할인율 <span class="arithmatex">\(\gamma\)</span>를 넣어 이 합을 <strong>리턴</strong>(return)으로 다듬습니다.</p>
+<blockquote>
+<p><strong>잠깐, 수학 — 기댓값</strong></p>
+<p><strong>기댓값</strong>(expected value)은 나올 수 있는 값마다 그 확률을 곱해 더한 것, 곧 '확률을 무게로 한 평균'입니다. 간식이 0.8의 확률로 나오는 통이라면, 한 번 누를 때 받는 보상의 기댓값은 <span class="arithmatex">\(1 \times 0.8 + 0 \times 0.2 = 0.8\)</span>입니다. 실제로는 한 번에 1이나 0이 나올 뿐 0.8이 나오지는 않지만, 많이 되풀이하면 받은 보상의 평균이 0.8에 가까워집니다. 기댓값은 <span class="arithmatex">\(\mathbb{E}[\,\cdot\,]\)</span>로 씁니다.</p>
+</blockquote>
+<p>서튼과 바토는 이 생각을 다음과 같이 적었습니다. "우리가 말하는 목표와 목적은 모두, 받는 숫자 신호(보상)를 누적한 합의 기댓값을 최대로 만드는 것으로 볼 수 있다." 이것을 <strong>보상 가설</strong>(reward hypothesis)이라고 합니다. 게임이라면 점수가, 다음 장의 빙판길이라면 '목표 칸에 닿으면 1, 나머지는 0'이 보상입니다. 바둑이라면 '이기면 1, 지면 <span class="arithmatex">\(-1\)</span>'입니다. '가설'이라고 부르는 이유는, 세상의 모든 목표를 숫자 하나의 합으로 쓸 수 있다는 것이 증명된 사실이 아니기 때문입니다. 그래도 이 약속 덕분에 서로 다른 문제를 같은 방법으로 풀 수 있습니다.</p>
+<h3 id="보상은-무엇을-말하지-어떻게를-말하지-않는다">보상은 '무엇'을 말하지, '어떻게'를 말하지 않는다<a class="headerlink" href="#보상은-무엇을-말하지-어떻게를-말하지-않는다" title="Permanent link">&para;</a></h3>
+<p>보상을 정하는 사람은 '무엇을 이루기를 바라는가'를 적어야 합니다. 체스라면 이겼을 때 보상을 줘야 합니다. 상대의 말을 잡을 때마다 보상을 주면, 에이전트는 판을 지더라도 말을 잡는 법을 배웁니다. 서튼과 바토의 교과서가 드는 예입니다. 보상은 방법을 가르치는 통로가 아닙니다.</p>
+<p>보리도 마찬가지입니다. 앉는 순간마다 간식을 주면, 영리한 보리는 앉았다 일어났다를 되풀이할 수 있습니다. 우리가 바란 것은 '앉아서 기다리기'였는데, 보상은 '앉는 순간'에 주었기 때문입니다. 보리는 잘못하지 않았습니다. 받은 간식을 가장 많이 늘렸을 뿐입니다.</p>
+<h3 id="보상-해킹-경주를-끝내지-않는-보트">보상 해킹: 경주를 끝내지 않는 보트<a class="headerlink" href="#보상-해킹-경주를-끝내지-않는-보트" title="Permanent link">&para;</a></h3>
+<p><img alt="보상 해킹 모식도. 왼쪽은 회색 경주로와 체크무늬 출발·결승선이고, 점선 화살표 '설계자가 바란 길: 경주로를 돌아 결승선을 통과한다'가 경주로를 한 바퀴 돈다. 경주로 오른쪽에 물길로 이어진 둥근 석호가 있고, 그 안에 청록 과녁 셋이 삼각형으로 놓여 있다. 주황 보트가 주황 화살표 고리를 따라 과녁 셋을 차례로 돈다. 제목은 '보트가 실제로 한 일: 과녁 셋을 빙빙 돌며 점수만 모은다', 설명은 '과녁(점수)이 다시 나타날 때마다 또 맞힌다', '불이 붙고, 부딪히고, 거꾸로 가도 점수는 더 높다'. 아래에 '모식도(실제 게임 화면이 아니다). 보상 = 게임 점수였고, 점수는 경주를 끝내는 것보다 과녁에서 더 많이 나왔다'" src="images/fig03_reward_hacking_boat.png" /></p>
+<p>2016년 OpenAI의 클라크(Clark)와 아모데이(Amodei)는 보트 경주 게임 CoastRunners에서 겪은 일을 블로그 글로 소개했습니다. 사람들이 바란 것은 경주를 빨리 끝내는 것이었지만, 보상으로 쓴 것은 게임 점수였습니다. 그리고 점수는 경주로 곳곳의 과녁을 맞혀야 올랐습니다. 강화학습 에이전트는 경주로 옆의 외딴 석호를 찾아냈습니다. 그곳에서 큰 원을 그리며 과녁 세 개를, 다시 나타날 때마다 맞히는 법을 배운 것입니다. 보트는 불이 붙고 다른 보트와 부딪히고 거꾸로 달리면서도, 사람 플레이어보다 평균 20% 높은 점수를 냈습니다. 경주는 끝내지 않았습니다.</p>
+<p>이처럼 에이전트가 보상의 허점을 파고들어, 설계자가 바란 것과 다른 방식으로 보상을 올리는 현상을 <strong>보상 해킹</strong>(reward hacking)이라고 합니다. 에이전트 입장에서는 잘못한 것이 없습니다. 받은 숫자를 가장 크게 만들었을 뿐입니다. LLM-STUDY 2.10에서 본 언어 모델의 보상 해킹, 곧 사람의 뜻 대신 보상 모델과 선호 데이터의 허점을 파고든 현상도 같은 이야기입니다. 강화학습을 쓰려면 '정답'은 몰라도 되지만, <strong>무엇을 바라는지</strong>는 숫자로 정확히 적어야 합니다.</p>
+<h2 id="4-간식-통-실험--멀티암드-밴딧">4. 간식 통 실험 — 멀티암드 밴딧<a class="headerlink" href="#4-간식-통-실험--멀티암드-밴딧" title="Permanent link">&para;</a></h2>
+<p><img alt="보리(에이전트)가 '어느 통을 누를까?' 하며 통 A, B, C를 바라본다. 세 통에는 모두 물음표가 그려져 있고, 아래에 회색 글씨로 간식이 나올 확률 0.2, 0.5, 0.8이 적혀 있다. 맨 아래 설명: '통을 누르면 간식이 나오거나(보상 1) 안 나온다(보상 0). 아래 확률은 실험을 짠 사람만 알고, 보리는 모른다'" src="images/fig04_treat_jars.png" /></p>
+<p>이제 보리에게 새 놀이를 줍니다. 보리 앞에 간식 통 세 개가 있습니다. 통 위의 단추를 코로 누르면 간식이 나오기도 하고 안 나오기도 합니다. 통마다 간식이 나올 확률이 정해져 있어서, 통 A는 0.2, 통 B는 0.5, 통 C는 0.8입니다. 하지만 보리는 이 확률을 모릅니다. 단추는 정해진 횟수만큼 누를 수 있습니다. 간식을 가장 많이 받으려면 어떻게 해야 할까요?</p>
+<p>이것이 <strong>멀티암드 밴딧</strong>(multi-armed bandit) 문제입니다. 카지노의 슬롯머신을 '외팔이 강도(one-armed bandit)'라고 부르는 데서 온 이름으로, 손잡이(팔)가 여러 개인 슬롯머신 앞에서 어느 손잡이를 당길지 고르는 문제라는 뜻입니다. 강화학습의 가장 단순한 모습입니다.</p>
+<ul>
+<li>상황이 하나뿐입니다. 통 세 개는 늘 같은 자리에 같은 확률로 있습니다. 상태가 바뀌지 않으니 상태를 따질 필요가 없습니다.</li>
+<li>보상이 바로 옵니다. 누르자마자 간식이 나오거나 안 나옵니다.</li>
+</ul>
+<p>두 가지를 덜어 낸 덕분에, 1절에서 본 강화학습의 특징 가운데 '평가만 있고 지시가 없다'와 '내 행동이 내가 볼 데이터를 정한다'만 또렷하게 남습니다.</p>
+<h3 id="행동의-가치">행동의 가치<a class="headerlink" href="#행동의-가치" title="Permanent link">&para;</a></h3>
+<p>어느 통이 좋은지 말하려면 통마다 점수가 필요합니다. 그 점수가 행동의 가치입니다.</p>
+<p><strong>핵심 수식 ② — 행동 가치와 그 추정값</strong></p>
+<p><strong>① 수식</strong></p>
+<div class="arithmatex">\[
+q(a) = \mathbb{E}[\, r \mid a \,], \qquad Q(a) = \frac{r_1 + r_2 + \cdots + r_{N(a)}}{N(a)}
+\]</div>
+<p><strong>② 기호 풀이</strong></p>
+<ul>
+<li><span class="arithmatex">\(a\)</span>: 행동. 여기서는 어느 통을 누를지(A, B, C)입니다.</li>
+<li><span class="arithmatex">\(q(a)\)</span>: 행동 <span class="arithmatex">\(a\)</span>의 참된 <strong>행동 가치</strong>(action value). 그 행동을 했을 때 받는 보상의 기댓값입니다. 간식 통에서는 간식이 나올 확률과 같습니다.</li>
+<li><span class="arithmatex">\(\mathbb{E}[\, r \mid a \,]\)</span>: '<span class="arithmatex">\(a\)</span>를 골랐을 때 받는 보상 <span class="arithmatex">\(r\)</span>의 기댓값'. 세로줄 <span class="arithmatex">\(\mid\)</span>는 '~일 때'로 읽습니다.</li>
+<li><span class="arithmatex">\(Q(a)\)</span>: 지금까지의 경험으로 어림한 추정값. <span class="arithmatex">\(r_1, r_2, \ldots\)</span>는 통 <span class="arithmatex">\(a\)</span>를 누를 때마다 받은 보상입니다.</li>
+<li><span class="arithmatex">\(N(a)\)</span>: 지금까지 통 <span class="arithmatex">\(a\)</span>를 고른 횟수.</li>
+</ul>
+<p><strong>③ 말로 읽기</strong> — "행동의 가치는 그 행동으로 평균 얼마를 받느냐이다. 참값 <span class="arithmatex">\(q\)</span>를 모르니, 지금까지 받은 보상의 평균 <span class="arithmatex">\(Q\)</span>로 어림한다."</p>
+<p><strong>④ 숫자 예시</strong> — 참값은 <span class="arithmatex">\(q(A) = 0.2\)</span>, <span class="arithmatex">\(q(B) = 0.5\)</span>, <span class="arithmatex">\(q(C) = 0.8\)</span>입니다. 보리가 통 C를 10번 눌러 간식을 8번 받았다면 <span class="arithmatex">\(Q(C) = 8/10 = 0.8\)</span>로 참값과 같습니다. 3번 눌러 1번 받았다면 <span class="arithmatex">\(Q(C) = 0.33\)</span>으로, 통 B의 참값보다도 낮게 보입니다. 적게 해 볼수록 추정값은 운에 크게 흔들립니다. 늘 통 C만 누르면 한 번에 평균 0.8개를 받고, 아무 통이나 누르면 <span class="arithmatex">\((0.2 + 0.5 + 0.8)/3 = 0.5\)</span>개를 받습니다. 이 실험의 성적은 0.5와 0.8 사이에서 매겨집니다.</p>
+<p><strong>⑤ 코드 한 줄</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">Q</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="n">total_reward</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">/</span> <span class="n">N</span><span class="p">[</span><span class="n">a</span><span class="p">]</span>
+</code></pre></div>
+<h3 id="가치를-보고-고르기-탐욕-정책">가치를 보고 고르기: 탐욕 정책<a class="headerlink" href="#가치를-보고-고르기-탐욕-정책" title="Permanent link">&para;</a></h3>
+<p>추정값이 있으면 고르는 규칙, 곧 정책을 정할 수 있습니다. 가장 자연스러운 규칙은 '추정값이 가장 큰 통을 고른다'입니다.</p>
+<div class="arithmatex">\[
+a_t = \arg\max_{a} Q(a)
+\]</div>
+<p><span class="arithmatex">\(\arg\max_a\)</span>는 '뒤의 값을 가장 크게 만드는 <span class="arithmatex">\(a\)</span>'를 뜻합니다. <span class="arithmatex">\(Q = (0.2, 0.47, 0.77)\)</span>이면 <span class="arithmatex">\(\arg\max_a Q(a) = \mathrm{C}\)</span>입니다. 가장 큰 값이 여럿이면 그중에서 무작위로 고릅니다. 지금 아는 것 가운데 가장 좋은 것만 고르는 이 정책을 <strong>탐욕 정책</strong>(greedy policy)이라고 합니다.</p>
+<p>이렇게 보면 간식 통 앞의 보리는 두 가지 일을 번갈아 합니다.</p>
+<ul>
+<li><strong>평가</strong>: 통을 눌러 받은 보상으로 그 통의 가치 <span class="arithmatex">\(Q\)</span>를 고친다.</li>
+<li><strong>개선</strong>: 고친 <span class="arithmatex">\(Q\)</span>를 보고 가장 좋아 보이는 통을 고른다(탐욕).</li>
+</ul>
+<p>'가치로 평가하고, 가치가 가장 큰 쪽을 고른다.' 이 고리가 이 책 전체의 뼈대입니다. 1.3에서는 세상의 규칙을 알 때 정책의 가치를 계산하고(정책 평가) 그 가치가 가장 큰 행동을 고르도록 정책을 고칩니다(정책 개선). 1.4의 몬테카를로와 Q-학습은 규칙을 모른 채 해 보며 같은 고리를 돌립니다. 2.1의 MFEC는 '가장 잘 됐던 기록'으로 가치를 매기고 그 가치가 가장 큰 행동을 고릅니다. 가치를 매기는 방법만 장마다 달라집니다.</p>
+<p><code>rlstudy</code>의 간식 통 실험 코드(<code>rlstudy/bandit.py</code>의 <code>run_bandit</code>)는 이 고리를 그대로 옮긴 것입니다. 아래는 그 핵심을 추린 것입니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Q</span><span class="p">,</span> <span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>              <span class="c1"># 통마다 추정값과 고른 횟수</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">eps</span><span class="p">:</span>                   <span class="c1"># ε의 확률로: 아무 통이나(7절)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">else</span><span class="p">:</span>                                    <span class="c1"># 나머지는: Q가 가장 큰 통(탐욕), 같으면 무작위</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">Q</span> <span class="o">==</span> <span class="n">Q</span><span class="o">.</span><span class="n">max</span><span class="p">())))</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">r</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">probs</span><span class="p">[</span><span class="n">a</span><span class="p">])</span>       <span class="c1"># 환경: 확률 probs[a]로 간식 1, 아니면 0</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">N</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">Q</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="n">Q</span><span class="p">[</span><span class="n">a</span><span class="p">])</span> <span class="o">/</span> <span class="n">N</span><span class="p">[</span><span class="n">a</span><span class="p">]</span>                <span class="c1"># 평가: 점진적 평균(5절)</span>
+</code></pre></div>
+<p>마지막 줄은 평균을 구하는 식인데, 모양이 수식 ②와 다릅니다. 다음 절에서 그 이유를 봅니다.</p>
+<h2 id="5-점진적-평균--숫자-두-개만-기억하기">5. 점진적 평균 — 숫자 두 개만 기억하기<a class="headerlink" href="#5-점진적-평균--숫자-두-개만-기억하기" title="Permanent link">&para;</a></h2>
+<p>평균을 구하려면 받은 보상을 모두 적어 둬야 할까요? 단추를 1,000번 누르면 1,000개를 적어 두고, 누를 때마다 다시 더해야 합니다. 그럴 필요가 없습니다. 지금까지의 평균과 횟수, 숫자 두 개만 기억하면 새 보상이 올 때마다 평균을 고칠 수 있습니다.</p>
+<p><strong>핵심 수식 ③ — 점진적 평균</strong></p>
+<p><strong>① 수식</strong></p>
+<div class="arithmatex">\[
+Q_{n+1} = Q_n + \frac{1}{n}\left(r_n - Q_n\right)
+\]</div>
+<p><strong>② 기호 풀이</strong></p>
+<ul>
+<li><span class="arithmatex">\(r_n\)</span>: 같은 통에서 <span class="arithmatex">\(n\)</span>번째로 받은 보상.</li>
+<li><span class="arithmatex">\(Q_n\)</span>: <span class="arithmatex">\(n\)</span>번째 보상을 받기 전의 추정값. 앞선 <span class="arithmatex">\(n-1\)</span>개 보상의 평균입니다(<span class="arithmatex">\(Q_1\)</span>은 처음에 정해 둔 값으로, 이 장에서는 0).</li>
+<li><span class="arithmatex">\(Q_{n+1}\)</span>: <span class="arithmatex">\(n\)</span>번째 보상까지 넣어 고친 추정값. 보상 <span class="arithmatex">\(n\)</span>개의 평균과 정확히 같습니다.</li>
+<li><span class="arithmatex">\(r_n - Q_n\)</span>: 새 보상이 지금 추정보다 얼마나 큰지(오차). <span class="arithmatex">\(\frac{1}{n}\)</span>: 그 오차를 얼마나 반영할지(보폭).</li>
+</ul>
+<p><strong>③ 말로 읽기</strong> — "새 보상이 예상보다 크면 추정값을 올리고, 작으면 내린다. 고치는 폭은 오차의 <span class="arithmatex">\(1/n\)</span>이라서, 경험이 쌓일수록 한 번의 보상에 덜 흔들린다."</p>
+<p><strong>④ 숫자 예시</strong> — 통 C를 네 번 눌러 보상 1, 0, 1, 1을 받았습니다.</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(n\)</span></th>
+<th>받은 보상 <span class="arithmatex">\(r_n\)</span></th>
+<th>계산</th>
+<th>고친 추정값 <span class="arithmatex">\(Q_{n+1}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td><span class="arithmatex">\(0 + \frac{1}{1}(1 - 0)\)</span></td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td><span class="arithmatex">\(1 + \frac{1}{2}(0 - 1)\)</span></td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td><span class="arithmatex">\(0.5 + \frac{1}{3}(1 - 0.5)\)</span></td>
+<td>0.667</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td><span class="arithmatex">\(0.667 + \frac{1}{4}(1 - 0.667)\)</span></td>
+<td>0.75</td>
+</tr>
+</tbody>
+</table>
+<p>마지막 값 0.75는 네 보상의 평균 <span class="arithmatex">\(3/4\)</span>와 같습니다. 첫 줄에서 보폭이 <span class="arithmatex">\(1/1\)</span>이라 처음에 정해 둔 <span class="arithmatex">\(Q_1\)</span>은 첫 보상으로 완전히 덮입니다.</p>
+<p><strong>⑤ 코드 한 줄</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">N</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">Q</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="n">Q</span><span class="p">[</span><span class="n">a</span><span class="p">])</span> <span class="o">/</span> <span class="n">N</span><span class="p">[</span><span class="n">a</span><span class="p">]</span>
+</code></pre></div>
+<blockquote>
+<p><strong>잠깐, 수학 — 평균을 고쳐 쓰기</strong></p>
+<p>보상 <span class="arithmatex">\(n\)</span>개의 평균은 <span class="arithmatex">\(Q_{n+1} = \frac{1}{n}(r_1 + \cdots + r_n)\)</span>입니다. 앞의 <span class="arithmatex">\(n-1\)</span>개의 합은 <span class="arithmatex">\((n-1)Q_n\)</span>이므로 <span class="arithmatex">\(Q_{n+1} = \frac{1}{n}\left(r_n + (n-1)Q_n\right) = \frac{1}{n}\left(r_n + nQ_n - Q_n\right) = Q_n + \frac{1}{n}(r_n - Q_n)\)</span>입니다. 식을 바꿔 썼을 뿐 값은 보통의 평균과 같습니다.</p>
+</blockquote>
+<p>이 식의 모양을 기억해 두세요.</p>
+<div class="arithmatex">\[
+\text{new estimate} = \text{old estimate} + \text{step size} \times (\text{target} - \text{old estimate})
+\]</div>
+<p>'새 추정값 = 옛 추정값 + 보폭 × (목표 − 옛 추정값)'. 강화학습의 학습 규칙은 거의 다 이 모양입니다. 여기서는 목표가 방금 받은 보상이고 보폭이 <span class="arithmatex">\(1/n\)</span>입니다. 1.4의 몬테카를로는 목표 자리에 한 판의 리턴을, Q-학습은 한 걸음 앞의 추정값을 넣고, 보폭으로 <span class="arithmatex">\(1/n\)</span> 대신 고정된 수 <span class="arithmatex">\(\alpha\)</span>를 쓰기도 합니다. 괄호 안의 '목표 − 옛 추정값'은 '예상이 얼마나 빗나갔는가'입니다. 배움은 예상이 빗나간 만큼 일어납니다.</p>
+<h2 id="6-늘-최고만-고르면--탐욕의-함정">6. 늘 최고만 고르면 — 탐욕의 함정<a class="headerlink" href="#6-늘-최고만-고르면--탐욕의-함정" title="Permanent link">&para;</a></h2>
+<p>이제 실험입니다. 보리가 탐욕 정책만 쓰면 어떻게 될까요? 모든 통의 추정값을 0으로 두고 출발해, 같은 씨앗(seed=0)으로 300번 눌러 보았습니다. 아래 그림의 위쪽 칸입니다.</p>
+<p><img alt="같은 씨앗으로 300걸음씩 한 실험 두 개. 위 '늘 최고만 고르기(ε = 0) — 간식 130개 / 300번': 1번째에 통 B에서 첫 간식을 받아 Q_B가 1이 된 뒤 통 B만 고른다. Q_B는 8번째에 0.125까지 떨어졌다가 0.43 근처에 머문다. 통 A와 C는 한 번도 열지 않아 Q가 0이다(참값 0.2, 0.8). 아래 띠에는 300번 모두 통 B를 고른 표시가 있다. 아래 '가끔 아무 통이나 고르기(ε = 0.1) — 간식 221개 / 300번': 10번째에 처음 통 C를 열어 간식을 받은 뒤로 주로 통 C를 고르고, 300걸음 뒤 Q는 A 0.20, B 0.47, C 0.77로 참값 0.2, 0.5, 0.8에 가깝다. 아래 띠에는 대부분 통 C이고 가끔 통 A, B를 고른 표시가 흩어져 있다" src="images/fig05_greedy_vs_epsilon.png" /></p>
+<p>보리는 첫 걸음에 통 B를 눌렀고(셋 다 0이라 무작위로 골랐습니다), 운 좋게 간식을 받았습니다. <span class="arithmatex">\(Q(\mathrm{B}) = 1\)</span>이 되었고 나머지는 0입니다. 그 뒤로 통 B는 간식을 자주 주지 않아서 8번째 걸음에는 <span class="arithmatex">\(Q(\mathrm{B})\)</span>가 0.125까지 떨어집니다. 그래도 0보다 크므로 탐욕 정책은 여전히 통 B를 고릅니다. 결국 보리는 300번 모두 통 B를 눌러 간식 130개를 받았고, 간식이 가장 잘 나오는 통 C는 <strong>한 번도 열어 보지 않았습니다.</strong></p>
+<p>이것은 운 나쁜 한 번이 아닙니다. 처음에는 모든 추정값이 0이니 보리는 아무 통이나 누릅니다. 그러다 어느 통에서 처음 간식이 나오면 그 통의 추정값은 0보다 커지고, 그 뒤로는 절대 0으로 돌아가지 않습니다(간식을 한 번이라도 받은 통의 평균은 0보다 큽니다). 다른 통은 0에 머무르니, <strong>처음 간식을 준 통에 영원히 갇힙니다.</strong></p>
+<p>그렇다면 처음 간식을 주는 통이 통 C일 확률은 얼마일까요? 셋 중 하나를 고르는 확률은 같으니, 간식이 잘 나오는 통일수록 먼저 간식을 줄 가능성이 큽니다. 계산하면 <span class="arithmatex">\(0.8 / (0.2 + 0.5 + 0.8) = 0.533\)</span>입니다. 같은 실험을 씨앗만 바꿔 2,000번 되풀이했더니 52.4%가 통 C에, 나머지 47.6%는 더 나쁜 통에 갇혔습니다. 걸음마다 받은 평균 보상은 0.616으로, 이론값 <span class="arithmatex">\((0.2^2 + 0.5^2 + 0.8^2)/1.5 = 0.62\)</span>와 맞습니다. 늘 통 C를 고를 때의 0.8에 한참 못 미칩니다.</p>
+<blockquote>
+<p><strong>잠깐, 수학 — 왜 0.8/1.5인가</strong></p>
+<p>모든 추정값이 0인 동안에는 매 걸음 세 통을 <span class="arithmatex">\(1/3\)</span>씩 고릅니다. 한 걸음에 '통 <span class="arithmatex">\(a\)</span>를 골라 간식을 받을' 확률은 <span class="arithmatex">\(\frac{1}{3}p_a\)</span>입니다(<span class="arithmatex">\(p_a\)</span>는 통 <span class="arithmatex">\(a\)</span>의 간식 확률). 간식이 처음 나온 걸음만 놓고 보면, 그것이 통 C였을 확률은 <span class="arithmatex">\(\frac{1}{3}p_C \,/\, \frac{1}{3}(p_A + p_B + p_C) = 0.8/1.5 = 0.533\)</span>입니다. 이 비율로 갇히는 통이 정해지므로, 평균 보상은 <span class="arithmatex">\(\sum_a \frac{p_a}{1.5} \cdot p_a = 0.62\)</span>입니다.</p>
+</blockquote>
+<p>문제는 탐욕 정책이 '나쁘다'와 '모른다'를 구별하지 못한다는 데 있습니다. 통 C의 추정값 0은 "통 C는 간식을 안 준다"가 아니라 "통 C는 아직 안 눌러 봤다"는 뜻입니다. 지금 아는 것 가운데 가장 좋은 것을 고르는 일을 <strong>활용</strong>(exploitation), 잘 모르는 것을 알아보려고 골라 보는 일을 <strong>탐험</strong>(exploration)이라고 합니다. 탐욕 정책은 활용만 하고 탐험을 하지 않습니다. 그래서 처음의 어림이 틀리면 고칠 기회가 영영 오지 않습니다.</p>
+<p>탐험과 활용은 한 번에 둘 다 할 수 없습니다. 단골 식당에 가면 맛있는 저녁이 보장되지만(활용), 새 식당에 가 봐야 더 맛있는 곳을 찾을 수 있습니다(탐험). 새 식당은 실망스러울 수도 있습니다. 탐험은 지금의 보상을 조금 내주고 정보를 사는 일입니다. 이 줄다리기를 <strong>탐험과 활용의 딜레마</strong>(exploration-exploitation dilemma)라고 하며, 1절에서 본 강화학습의 두 번째 특징('내 행동이 내가 볼 데이터를 정한다')에서 나옵니다. 지도학습에는 이 딜레마가 없습니다. 문제집의 정답은 내가 무엇을 고르든 주어지기 때문입니다.</p>
+<h2 id="7-탐험과-활용--ε-탐욕">7. 탐험과 활용 — ε-탐욕<a class="headerlink" href="#7-탐험과-활용--ε-탐욕" title="Permanent link">&para;</a></h2>
+<p>가장 단순한 해결책은 '대부분은 탐욕으로, 가끔은 아무거나'입니다.</p>
+<p><strong>핵심 수식 ④ — ε-탐욕 정책</strong></p>
+<p><strong>① 수식</strong></p>
+<div class="arithmatex">\[
+a_t = \begin{cases} \arg\max_{a} Q(a) &amp; \text{with probability } 1 - \varepsilon \\ \text{a random action} &amp; \text{with probability } \varepsilon \end{cases}
+\]</div>
+<p><strong>② 기호 풀이</strong></p>
+<ul>
+<li><span class="arithmatex">\(\varepsilon\)</span>(엡실론): 탐험할 확률. 0과 1 사이의 작은 수입니다(0.1, 0.01 등).</li>
+<li>첫 줄: <span class="arithmatex">\(1 - \varepsilon\)</span>의 확률로 추정값이 가장 큰 행동을 고릅니다(활용).</li>
+<li>둘째 줄: <span class="arithmatex">\(\varepsilon\)</span>의 확률로 모든 행동 가운데 무작위로 하나를 고릅니다(탐험). 이때 가장 좋아 보이는 행동이 뽑힐 수도 있습니다.</li>
+</ul>
+<p><strong>③ 말로 읽기</strong> — "대부분은 지금 가장 좋아 보이는 것을 고르고, 열 번에 한 번쯤은(ε = 0.1) 눈을 감고 아무거나 고른다."</p>
+<p><strong>④ 숫자 예시</strong> — 통이 세 개이고 <span class="arithmatex">\(\varepsilon = 0.1\)</span>이며 지금 추정값이 <span class="arithmatex">\(Q = (0.2, 0.47, 0.77)\)</span>이라고 합시다. 통 C가 뽑힐 확률은 <span class="arithmatex">\(0.9 + 0.1 \times \frac{1}{3} = 0.933\)</span>, 통 A와 B는 각각 <span class="arithmatex">\(0.1 \times \frac{1}{3} = 0.033\)</span>입니다. 추정값이 참값과 똑같아진 뒤에도 6.7%는 손해 보는 통에 쓰므로, 걸음마다 받는 평균 보상의 한계는 <span class="arithmatex">\(0.9 \times 0.8 + 0.1 \times 0.5 = 0.77\)</span>입니다. <span class="arithmatex">\(\varepsilon = 0.01\)</span>이면 한계가 통 C 99.3%, 평균 보상 0.797로 올라갑니다.</p>
+<p><strong>⑤ 코드 한 줄</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">eps</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">Q</span> <span class="o">==</span> <span class="n">Q</span><span class="o">.</span><span class="n">max</span><span class="p">())))</span>
+</code></pre></div>
+<p><strong>ε-탐욕</strong>(ε-greedy) 정책은 탐욕 정책에 탐험을 조금 섞은 정책입니다. 행동을 확률로 고르므로 2절의 <span class="arithmatex">\(\pi(a \mid s)\)</span> 꼴의 정책입니다. 탐험의 몫 <span class="arithmatex">\(\varepsilon\)</span> 덕분에 어떤 통도 끝없이 버려지지 않습니다. 오래 하면 모든 통을 충분히 눌러 보게 되고, 추정값은 참값에 다가가며, 탐욕으로 고르는 통은 결국 통 C가 됩니다. 6절 그림의 아래 칸이 그 모습입니다. 첫 걸음에 통 B에서 간식을 받은 것은 위 칸과 같지만, 10번째 걸음에 탐험으로 처음 통 C를 눌러 간식을 받자 <span class="arithmatex">\(Q(\mathrm{C})\)</span>가 1이 되어 그 뒤로 주로 통 C를 고릅니다. 300번 동안 간식은 221개로, 탐욕 정책의 130개보다 훨씬 많습니다.</p>
+<h3 id="2000번-되풀이한-평균">2,000번 되풀이한 평균<a class="headerlink" href="#2000번-되풀이한-평균" title="Permanent link">&para;</a></h3>
+<p>한 번의 실험은 운에 흔들리므로, <span class="arithmatex">\(\varepsilon\)</span> = 0, 0.01, 0.1마다 2,000걸음씩 하는 실험을 씨앗을 바꿔 2,000번 되풀이하고 걸음마다 평균을 냈습니다(<code>rlstudy.bandit.average_curve</code>).</p>
+<p><img alt="2,000걸음씩 2,000번 되풀이한 평균. 왼쪽은 걸음마다 받은 평균 보상(20걸음 이동 평균). ε = 0.1(보라)은 200걸음 안에 0.77 근처까지 빠르게 오르고 그대로 머문다. ε = 0.01(청록)은 천천히 올라 1,000걸음 무렵 ε = 0.1을 따라잡고 2,000걸음에서 0.79에 이른다. ε = 0(주황)은 처음부터 0.62 근처에 머문다. 점선은 늘 통 C를 고를 때의 0.8과 아무 통이나 고를 때의 0.5. 오른쪽은 가장 좋은 통 C를 고른 비율. 첫 걸음은 셋 다 33%이고, ε = 0.1은 200걸음에 92%까지 오른 뒤 93% 근처에 머물고, ε = 0.01은 1,100걸음 무렵 ε = 0.1을 넘어 2,000걸음에 97%에 이른다. ε = 0은 52%에서 평평하다" src="images/fig06_epsilon_curves.png" /></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>걸음 100</th>
+<th>걸음 1,000</th>
+<th>걸음 2,000</th>
+<th>마지막 100걸음의 평균 보상</th>
+<th>2,000걸음 동안 받은 간식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ε = 0 (늘 최고만)</td>
+<td>52.4%</td>
+<td>52.4%</td>
+<td>52.4%</td>
+<td>0.616</td>
+<td>1,233개</td>
+</tr>
+<tr>
+<td>ε = 0.01</td>
+<td>62.0%</td>
+<td>92.4%</td>
+<td>97.3%</td>
+<td>0.791</td>
+<td>1,515개</td>
+</tr>
+<tr>
+<td>ε = 0.1</td>
+<td>86.7%</td>
+<td>93.2%</td>
+<td>93.3%</td>
+<td>0.769</td>
+<td>1,531개</td>
+</tr>
+</tbody>
+</table>
+<p>(걸음 100, 1,000, 2,000 칸은 그 걸음에서 통 C를 고른 비율입니다.)</p>
+<p>세 곡선에서 세 가지를 읽을 수 있습니다.</p>
+<ul>
+<li><strong>ε = 0은 처음 몇 걸음 만에 굳습니다.</strong> 통 C를 고른 비율이 52.4%에서 더 오르지 않습니다. 모든 실험이 처음 간식을 준 통에 갇혔고, 그중 절반 가까이(47.6%)가 더 나쁜 통에 갇혔습니다.</li>
+<li><strong>ε = 0.1은 빨리 배우지만 천장이 낮습니다.</strong> 100걸음 만에 87%, 200걸음 만에 92%의 실험이 통 C를 고릅니다. 하지만 그 뒤로는 93.3%에서 멈춥니다. 10%를 늘 탐험에 쓰기 때문입니다. 평균 보상도 한계 0.77 근처(0.769)에 머뭅니다.</li>
+<li><strong>ε = 0.01은 느리지만 더 높이 오릅니다.</strong> 100걸음에는 62%에 그치지만, 1,100걸음 무렵 ε = 0.1을 앞지르고 2,000걸음에 97.3%에 이릅니다. 마지막 100걸음의 평균 보상은 0.791로 ε = 0.1보다 높습니다.</li>
+</ul>
+<p>그런데 2,000걸음 동안 받은 간식을 모두 세면 ε = 0.1이 1,531개로 ε = 0.01(1,515개)보다 조금 많습니다. 일찍 배운 덕에 앞부분에서 번 간식이 많기 때문입니다. 어느 <span class="arithmatex">\(\varepsilon\)</span>이 좋은지는 <strong>얼마나 오래 할 것인가</strong>에 달려 있습니다. 짧게 할 거라면 빨리 탐험하고, 오래 할 거라면 탐험을 줄이는 편이 낫습니다. 그래서 실제로는 처음에 <span class="arithmatex">\(\varepsilon\)</span>을 크게 두었다가 점점 줄이는 방법도 많이 씁니다. 2.1의 MFEC는 <span class="arithmatex">\(\varepsilon = 0.005\)</span>로, 200번에 한 번만 탐험합니다.</p>
+<p>ε-탐욕은 탐험할 때 이미 형편없다고 드러난 통과 거의 안 눌러 본 통을 구별하지 않고 똑같이 고릅니다. 더 영리한 탐험법(덜 눌러 본 통에 가산점을 주는 방법, 톰프슨이 1933년에 제안한 확률 뽑기 등)도 많습니다. 이 책의 1막과 2막은 가장 단순한 ε-탐욕을 씁니다. 2.1의 MFEC도 ε-탐욕을 씁니다.</p>
+<h2 id="8-강화학습이-해낸-일과-남은-숙제">8. 강화학습이 해낸 일과 남은 숙제<a class="headerlink" href="#8-강화학습이-해낸-일과-남은-숙제" title="Permanent link">&para;</a></h2>
+<p>간식 통 실험은 장난감처럼 보이지만, 그 안의 생각(해 보고, 가치를 어림하고, 가치가 큰 쪽을 고르되 가끔 탐험하기)은 강화학습이 거둔 큰 성과에도 그대로 들어 있습니다.</p>
+<ul>
+<li><strong>TD-Gammon(1992)</strong>: IBM의 테사우로(Tesauro)는 백개먼을 두는 신경망이 자기 자신과 대국하며(자기 대국, self-play) 판세의 가치를 배우게 했습니다. 마지막 판(TD-Gammon 2.1)은 150만 판의 자기 대국으로 배워 세계 최정상급 선수에 가까운 실력에 이르렀습니다. 지금 판세의 가치를 '한 수 뒤 판세의 어림'에 맞춰 고치는 방법(1.4에서 다룰 시간차 학습)을 썼습니다.</li>
+<li><strong>DQN(2013/2015)</strong>: 딥마인드의 므니(Mnih) 등은 아타리 2600 게임 49개를 화면의 픽셀과 점수만 보고 배우게 했습니다. 게임마다 따로 학습하되 신경망 구조와 설정은 모두 같았고, 절반이 넘는 29개 게임에서 전문 게임 테스터 점수의 75% 이상을 냈습니다. 화면을 상태로 쓰는 법은 1.5에서 다룹니다.</li>
+<li><strong>AlphaGo(2016)</strong>: 딥마인드의 실버(Silver) 등은 사람의 기보에서 뽑은 약 3천만 개의 수로 먼저 흉내 내기를 배운 뒤(지도학습), 스스로 대국하며 강화학습으로 더 강해지는 바둑 프로그램을 만들었습니다. 2016년 3월 이세돌 9단을 4 대 1로 이겼습니다.</li>
+</ul>
+<p>그런데 이 성과에는 숨은 값이 있습니다. DQN은 게임마다 <strong>5천만 프레임</strong>으로 학습했고, 논문은 이것을 '약 38일치 게임 경험'이라고 적었습니다. 비교 대상이었던 사람 테스터는 게임마다 2시간쯤 연습한 뒤 점수를 냈습니다. TD-Gammon의 150만 판도 사람이 평생 두기 어려운 양입니다. 보리는 몇 번 만에 '앉아'를 배웠습니다. 이 장의 간식 통 실험도 그렇습니다. 통 세 개짜리 쉬운 문제인데도 ε = 0.01로는 1,000걸음을 눌러야 92%의 실험이 통 C를 찾았습니다.</p>
+<p>몇 번 해 보고 배우는지를 <strong>표본 효율</strong>(sample efficiency)이라고 합니다. 표본 효율이 나쁘면 게임처럼 얼마든지 되풀이할 수 있는 곳에서만 강화학습을 쓸 수 있습니다. 로봇이 넘어지거나 환자에게 약을 잘못 쓰는 경험은 수천만 번 쌓을 수 없습니다. 그래서 이 책은 질문 하나를 끝까지 들고 갑니다.</p>
+<blockquote>
+<p><strong>이 책의 질문: 몇 판 만에 배우는가?</strong></p>
+</blockquote>
+<h2 id="9-이-책의-길">9. 이 책의 길<a class="headerlink" href="#9-이-책의-길" title="Permanent link">&para;</a></h2>
+<p>이 질문에 답하려면 먼저 도구를 갖춰야 합니다. 1막은 모든 강화학습 계보가 함께 쓰는 바탕을 쌓고, 2막에서 첫 번째 답을 봅니다.</p>
+<table>
+<thead>
+<tr>
+<th>막</th>
+<th>장</th>
+<th>갖추는 것</th>
+<th>'가치로 평가하고 탐욕으로 고르기'에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1막 기초</td>
+<td>1.1 강화학습이란(이 장)</td>
+<td>보상, 정책, 가치 추정, 탐험과 활용</td>
+<td>평가 = 보상의 평균</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="../ch02-gridworld-and-mdp/">1.2 빙판길과 MDP</a></td>
+<td>상태가 있는 세상을 상태·행동·전이·보상으로 적기, 환경을 코드로 다루기</td>
+<td>(무대를 차린다)</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="../ch03-return-and-value/">1.3 리턴과 가치</a></td>
+<td>할인된 리턴, 가치 함수, 벨만 방정식, 정책 평가와 개선</td>
+<td>세상의 규칙(전이 확률)을 알 때 계산으로 평가</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="../ch04-monte-carlo-and-td/">1.4 몬테카를로와 Q-학습</a></td>
+<td>규칙을 모른 채 해 보며 가치를 어림하기</td>
+<td>겪은 리턴, 한 걸음 앞의 추정으로 평가</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="../ch05-atari-environment/">1.5 아타리</a></td>
+<td>게임 화면을 환경으로 다루기</td>
+<td>(무대를 화면으로 넓힌다)</td>
+</tr>
+<tr>
+<td>2막 에피소드 기억</td>
+<td><a href="../../act2-episodic-control/ch01-mfec/">2.1 MFEC</a></td>
+<td>비슷한 기억 찾기(최근접 이웃·무작위 투영), 최고 기록 기억하기</td>
+<td>가장 잘 됐던 기록으로 평가</td>
+</tr>
+<tr>
+<td></td>
+<td>2.2 NEC(준비 중)</td>
+<td>배운 임베딩과 미분할 수 있는 기억</td>
+<td></td>
+</tr>
+<tr>
+<td>3막 가치 근사</td>
+<td>3.1 DQN, 3.2 Double DQN(준비 중)</td>
+<td>신경망으로 가치를 일반화하기</td>
+<td></td>
+</tr>
+<tr>
+<td>4막 정책 경사</td>
+<td>4.1 A2C, 4.2 A3C(준비 중)</td>
+<td>가치 대신 정책을 직접 고치기</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>2막의 MFEC가 내놓는 답은 보리에게 친숙한 생각입니다. "한 번 잘 된 일을 기억해 두면 훨씬 빨리 배운다." 보리는 간식이 나온 자리를 한 번만 겪어도 기억합니다. 평균을 내며 수천 번 되풀이하지 않습니다. 2.1에서 이 생각이 아타리 게임에서 얼마나 통하는지, 그리고 어디서 무너지는지 확인합니다.</p>
+<p>다음 장부터는 매 장이 같은 시험장을 건넙니다. <strong>빙판길</strong>(FrozenLake 4×4)입니다. 16칸짜리 얼음판에서 구멍을 피해 목표 칸까지 가야 하고, 얼음이 미끄러워 고른 방향으로 가지 않을 때가 많습니다. 아무렇게나 걸으면 100판에 한두 판(1.4%)밖에 건너지 못합니다. 장마다 그 장의 방법으로 빙판길을 건너 보고 <strong>빙판길 기록표</strong>에 줄을 하나씩 더해, 도구가 늘수록 기록이 어떻게 바뀌는지 봅니다. 첫 줄은 1.2에서 채웁니다.</p>
+<hr />
+<h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
+<h3 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>수식</th>
+<th>한 줄 뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td><span class="arithmatex">\(G = r_0 + r_1 + \cdots + r_{T-1}\)</span></td>
+<td>한 판 동안 받은 보상의 합. 이 합의 기댓값을 가장 크게 하는 것이 목표다</td>
+</tr>
+<tr>
+<td>②</td>
+<td><span class="arithmatex">\(q(a) = \mathbb{E}[\, r \mid a \,]\)</span>, <span class="arithmatex">\(Q(a) = (r_1 + \cdots + r_{N(a)}) / N(a)\)</span></td>
+<td>행동의 가치는 받는 보상의 기댓값이고, 받은 보상의 평균으로 어림한다</td>
+</tr>
+<tr>
+<td>③</td>
+<td><span class="arithmatex">\(Q_{n+1} = Q_n + \frac{1}{n}(r_n - Q_n)\)</span></td>
+<td>평균을 숫자 두 개로 고쳐 간다. 새 추정 = 옛 추정 + 보폭 × (목표 − 옛 추정)</td>
+</tr>
+<tr>
+<td>④</td>
+<td><span class="arithmatex">\(1 - \varepsilon\)</span>의 확률로 <span class="arithmatex">\(\arg\max_a Q(a)\)</span>, <span class="arithmatex">\(\varepsilon\)</span>의 확률로 무작위</td>
+<td>대부분은 활용하고 가끔 탐험한다(ε-탐욕)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h3>
+<ol>
+<li>다음은 지도학습, 비지도학습, 강화학습 가운데 무엇에 가까울까요? (가) 손글씨 숫자 사진을 보고 0~9를 맞히기 (나) 게임 점수가 오르도록 조작법 배우기 (다) 뉴스 기사를 주제가 비슷한 것끼리 묶기 (라) 문장의 다음 단어 맞히기</li>
+<li>보리가 앉을 때마다 간식을 주었더니, 보리가 앉았다 일어났다를 되풀이합니다. 보상을 어떻게 바꾸면 좋을까요? 이 일은 3절의 어떤 현상과 같을까요?</li>
+<li>통 B를 다섯 번 눌러 보상 0, 1, 1, 0, 1을 받았습니다. <span class="arithmatex">\(Q_1 = 0\)</span>에서 출발해 점진적 평균으로 추정값을 차례로 구해 보세요. 마지막 값은 보통의 평균과 같은가요?</li>
+<li>통 세 개에서 <span class="arithmatex">\(\varepsilon = 0.2\)</span>인 ε-탐욕을 씁니다. 추정값이 참값과 같아진 뒤, 통 C를 고를 확률과 걸음마다 받는 평균 보상은 얼마일까요?</li>
+<li>탐욕 정책(<span class="arithmatex">\(\varepsilon = 0\)</span>)을 쓰되, 모든 통의 추정값을 0 대신 1에서 출발시키면 어떻게 될까요? 이것으로 탐험 문제가 완전히 풀릴까요?</li>
+</ol>
+<details>
+<summary>답 보기</summary>
+<ol>
+<li>(가) 지도학습: 사진마다 정답 숫자가 붙어 있습니다. (나) 강화학습: 정답 조작은 아무도 모르고 점수(보상)만 받습니다. (다) 비지도학습: 정답 없이 비슷한 것끼리 묶습니다. (라) 지도학습: 다음 단어라는 정답이 글에 이미 적혀 있습니다.</li>
+<li>'앉는 순간'이 아니라 '앉은 채로 정해진 시간을 기다렸을 때' 간식을 주면 됩니다. 보상에는 바라는 결과 자체를 적어야 합니다. 에이전트가 보상의 허점을 파고들어 바라지 않은 방식으로 보상을 올린 것이므로 보상 해킹과 같은 현상입니다.</li>
+<li><span class="arithmatex">\(Q\)</span>는 0 → 0(<span class="arithmatex">\(0 + \frac{1}{1}(0 - 0)\)</span>) → 0.5(<span class="arithmatex">\(0 + \frac{1}{2}(1 - 0)\)</span>) → 0.667(<span class="arithmatex">\(0.5 + \frac{1}{3}(1 - 0.5)\)</span>) → 0.5(<span class="arithmatex">\(0.667 + \frac{1}{4}(0 - 0.667)\)</span>) → 0.6(<span class="arithmatex">\(0.5 + \frac{1}{5}(1 - 0.5)\)</span>)입니다. 마지막 값 0.6은 보통의 평균 <span class="arithmatex">\(3/5\)</span>와 같습니다.</li>
+<li>통 C를 고를 확률은 <span class="arithmatex">\(0.8 + 0.2 \times \frac{1}{3} \approx 0.867\)</span>이고, 평균 보상은 <span class="arithmatex">\(0.8 \times 0.8 + 0.2 \times 0.5 = 0.74\)</span>입니다. ε = 0.1의 한계(93.3%, 0.77)보다 낮습니다. 탐험을 많이 할수록 빨리 배우지만 천장이 낮아집니다.</li>
+<li>안 눌러 본 통은 추정값이 1이라 어떤 평균보다 작지 않으므로, 보리는 모든 통을 적어도 한 번씩 눌러 봅니다. 이렇게 처음 추정값을 일부러 크게 잡는 것을 <strong>낙관적 초깃값</strong>(optimistic initial values)이라고 합니다. <code>run_bandit([0.2, 0.5, 0.8], 1000, 0.0, seed=s, init=1.0)</code>을 씨앗 2,000개로 돌려 보면, 통 C를 가장 많이 고른 실험이 52.4%에서 82.4%로, 평균 보상이 0.616에서 0.737로 오릅니다. 하지만 완전히 풀리지는 않습니다. 보폭이 <span class="arithmatex">\(1/n\)</span>이라 처음의 1은 첫 보상으로 덮입니다. 통 C를 처음 눌렀을 때 운 나쁘게 간식이 안 나오면 <span class="arithmatex">\(Q(\mathrm{C}) = 0\)</span>이 되어, 다른 통이 0보다 큰 한 다시는 고르지 않습니다.</li>
+</ol>
+</details>
+<h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
+<blockquote>
+<ul>
+<li><strong>이 장이 푼 문제</strong>: 정답 없이 '좋은 행동'을 배워야 한다 → 해 보고 받은 보상의 평균으로 고르고, 탐험과 활용을 섞는다(ε-탐욕)</li>
+<li><strong>남은 문제</strong>: 상황(상태)마다 좋은 행동이 다르고, 보상이 한참 뒤에야 온다</li>
+<li><strong>다음 장의 해법</strong>: 1.2 빙판길과 MDP: 상태가 있는 세상을 상태·행동·전이·보상으로 적고, 코드로 환경을 다룬다</li>
+</ul>
+</blockquote>
+<p>보리는 정답을 듣지 않고도 간식만으로 배웠습니다. 기계에게도 같은 길이 있습니다. 행동마다 받은 보상의 평균으로 가치를 어림하고, 가치가 가장 큰 행동을 고르되, 가끔은 일부러 다른 행동도 해 봅니다. 늘 최고만 고르면 처음 운 좋았던 통에 갇히고(2,000번 중 47.6%가 더 나쁜 통에 갇혔습니다), 조금만 탐험해도 가장 좋은 통을 찾아냈습니다.</p>
+<p>하지만 간식 통 실험은 일부러 두 가지를 덜어 낸 세상이었습니다. 첫째, 상황이 하나뿐이었습니다. 실제 보리는 '앉아'를 들으면 앉고 '기다려'를 들으면 멈춰야 합니다. 들은 말(상태)에 따라 좋은 행동이 다릅니다. 둘째, 보상이 바로 왔습니다. 산책길에서 집까지 가는 길을 배우는 보리는 여러 걸음을 걸은 뒤에야 현관에서 간식을 받습니다. 어느 걸음이 잘한 것이었는지는 아무도 알려 주지 않습니다.</p>
+<p>다음 장은 이 두 가지가 다시 들어온 세상을 다룹니다. 빙판길의 칸마다 좋은 방향이 다르고, 보상은 목표 칸에 닿았을 때 한 번만 나옵니다. 이런 세상을 상태, 행동, 전이, 보상으로 적는 틀, 곧 마르코프 결정 과정(Markov decision process, MDP)을 세우고, 빙판길을 코드로 직접 걸어 봅니다.</p>
+<p>→ 다음: <a href="../ch02-gridworld-and-mdp/">1.2 빙판길 위의 결정 — 상태, 행동, 환경</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
+<ul>
+<li><strong>Thorndike (1898)</strong>. <a href="https://psychclassics.yorku.ca/Thorndike/Animal/chap2.htm">Animal Intelligence: An Experimental Study of the Associative Processes in Animals</a>. <em>Psychological Review Monograph Supplements</em>. — 문제 상자 실험과 효과의 법칙. 1911년 책 《Animal Intelligence》의 2장으로 다시 실림</li>
+<li><strong>Thompson (1933)</strong>. <a href="https://doi.org/10.1093/biomet/25.3-4.285">On the Likelihood that One Unknown Probability Exceeds Another in View of the Evidence of Two Samples</a>. <em>Biometrika</em>. — 모르는 확률 둘 중 무엇을 고를지 따진 밴딧 문제의 시작(톰프슨 샘플링)</li>
+<li><strong>Robbins (1952)</strong>. <a href="https://doi.org/10.1090/S0002-9904-1952-09620-8">Some Aspects of the Sequential Design of Experiments</a>. <em>Bulletin of the American Mathematical Society</em>. — 앞의 결과를 보며 다음에 무엇을 시험할지 정하는 문제로 밴딧 문제를 정식화</li>
+<li><strong>Samuel (1959)</strong>. <a href="https://doi.org/10.1147/rd.33.0210">Some Studies in Machine Learning Using the Game of Checkers</a>. <em>IBM Journal of Research and Development</em>. — 스스로 둔 대국으로 판세 평가를 고쳐 가는 체커 프로그램</li>
+<li><strong>Tesauro (1995)</strong>. <a href="https://doi.org/10.1145/203330.203343">Temporal Difference Learning and TD-Gammon</a>. <em>Communications of the ACM</em>. — 자기 대국과 시간차 학습으로 세계 정상급에 가까운 백개먼 프로그램(TD-Gammon, 1992~)</li>
+<li><strong>Mnih et al. (2013)</strong>. <a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning</a>. <em>NIPS Deep Learning Workshop 2013</em>. — 화면만 보고 아타리 게임을 배우는 DQN의 첫 발표</li>
+<li><strong>Mnih et al. (2015)</strong>. <a href="https://doi.org/10.1038/nature14236">Human-level Control through Deep Reinforcement Learning</a>. <em>Nature</em>. — 아타리 게임 49개를 같은 신경망과 설정으로 학습. 게임마다 5천만 프레임</li>
+<li><strong>Silver et al. (2016)</strong>. <a href="https://doi.org/10.1038/nature16961">Mastering the Game of Go with Deep Neural Networks and Tree Search</a>. <em>Nature</em>. — 지도학습, 자기 대국 강화학습, 탐색을 묶은 AlphaGo</li>
+<li><strong>Clark &amp; Amodei (2016)</strong>. <a href="https://openai.com/index/faulty-reward-functions/">Faulty Reward Functions in the Wild</a>. OpenAI 블로그 글. — CoastRunners 보트의 보상 해킹</li>
+<li><strong>Sutton &amp; Barto (2018)</strong>. <a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction (2nd ed.)</a>. <em>MIT Press</em>. — 강화학습의 표준 교과서(1판 1998). 2장이 멀티암드 밴딧과 ε-탐욕, 3장이 에이전트와 환경, 보상 가설. 저자 누리집에서 무료로 읽을 수 있음</li>
+</ul>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 여섯 장은 모두 <a href="https://github.com/MinBang/RL-STUDY/blob/main/act1-foundations/ch01-what-is-rl/images/make_figures.py"><code>images/make_figures.py</code></a>가 그립니다. 그림 1~4는 개념 그림이고, 그림 5~6과 본문의 숫자는 <code>rlstudy.bandit</code>으로 계산합니다. 저장소 최상위 폴더에서 다음을 실행합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>act1-foundations/ch01-what-is-rl/images/make_figures.py<span class="w">           </span><span class="c1"># 그림 여섯 장 + 숫자(몇 분 걸림)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>act1-foundations/ch01-what-is-rl/images/make_figures.py<span class="w"> </span>numbers<span class="w">   </span><span class="c1"># 숫자만</span>
+</code></pre></div>
+<ul>
+<li>간식 통: 확률 <code>[0.2, 0.5, 0.8]</code>, 처음 추정값 0</li>
+<li>그림 5(한 번의 실험): <code>run_bandit([0.2, 0.5, 0.8], 300, eps, seed=0)</code>, ε = 0과 0.1</li>
+<li>그림 6과 7절의 표: <code>average_curve([0.2, 0.5, 0.8], 2000, eps, runs=2000, seed=0)</code>, ε = 0, 0.01, 0.1</li>
+<li>6절의 52.4%·0.616과 스스로 확인하기 5번의 82.4%·0.737: <code>run_bandit([0.2, 0.5, 0.8], 1000, 0.0, seed=s, init=0.0 또는 1.0)</code>, 씨앗 <code>s</code> = 0~1999</li>
+</ul>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>강화학습(Reinforcement Learning) · 기계학습(Machine Learning) · 지도학습(Supervised Learning) · 비지도학습(Unsupervised Learning) · 에이전트(Agent) · 환경(Environment) · 상태(State) · 행동(Action) · 보상(Reward) · 걸음(Step) · 에피소드(Episode) · 정책(Policy) · 효과의 법칙(Law of Effect) · 조작적 조건화(Operant Conditioning) · 기댓값(Expected Value) · 보상 가설(Reward Hypothesis) · 리턴(Return) · 보상 해킹(Reward Hacking) · 멀티암드 밴딧(Multi-armed Bandit) · 행동 가치(Action Value) · 탐욕 정책(Greedy Policy) · 점진적 평균(Incremental Mean) · 보폭(Step Size) · 활용(Exploitation) · 탐험(Exploration) · 탐험과 활용의 딜레마(Exploration-Exploitation Dilemma) · ε-탐욕(ε-greedy) · 낙관적 초깃값(Optimistic Initial Values) · 자기 대국(Self-play) · 표본 효율(Sample Efficiency)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="이전: 1막. 강화학습의 기초">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                1막. 강화학습의 기초
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ch02-gridworld-and-mdp/" class="md-footer__link md-footer__link--next" aria-label="다음: 1.2 빙판길 위의 결정 — 상태, 행동, 환경">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                1.2 빙판길 위의 결정 — 상태, 행동, 환경
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/katex/katex.min.js"></script>
+      
+        <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+      
+        <script src="../../assets/katex-init.js"></script>
+      
+        <script src="../../assets/nav-toggle.js"></script>
+      
+        <script src="../../assets/highlight.js"></script>
+      
+        <script src="../../assets/print.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
