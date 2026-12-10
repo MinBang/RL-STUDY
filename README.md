@@ -1,0 +1,111 @@
+# 강화학습 첫걸음 — 보상에서 기억까지
+
+**정답을 알려 주지 않아도, 해 보고 받은 보상만으로 배우는 기계** — 강화학습을 처음 공부하는 분을 위한 한국어 강의 자료입니다. 강아지 훈련과 얼어붙은 호수(빙판길)에서 출발해 상태·보상·가치·정책을 손으로 계산해 보고, 실제 아타리 게임 화면을 환경으로 다룬 뒤, "한 번 잘 된 일을 기억하는" 에이전트 MFEC(모델 없는 에피소드 제어)를 논문과 코드로 끝까지 읽습니다.
+
+> **자매 강의**: 『[딥러닝으로 배우는 자연어 처리](https://github.com/MinBang/LLM-STUDY)』(LLM-STUDY). 수학이 낯설면 그 강의의 [0막](https://github.com/MinBang/LLM-STUDY/tree/main/act0-math)(벡터, 확률, 미분 등)을 함께 펼쳐 보세요.
+>
+> **누구나 자유롭게 쓸 수 있도록 공개한 자료입니다.** 글과 그림은 CC BY 4.0, 코드는 MIT 라이선스를 따릅니다. 이 자료는 **Anthropic의 AI인 Claude**(Claude Code)로 만들었습니다. 자세한 내용은 아래 [공개와 라이선스](#공개와-라이선스), [Claude로 만든 자료입니다](#claude로-만든-자료입니다)를 참고하세요.
+
+![강의 지도. 1막 기초 다섯 장(1.1 강화학습이란, 1.2 빙판길과 MDP, 1.3 리턴과 가치, 1.4 몬테카를로와 Q-학습, 1.5 아타리)에서 2막 에피소드 기억(2.1 MFEC, 2.2 NEC 준비 중), 3막 가치 근사(3.1 DQN, 3.2 Double DQN 준비 중), 4막 정책 경사(4.1 A2C, 4.2 A3C 준비 중)로 갈라진다](images/fig01_course_map.png)
+
+## 이 강의가 던지는 질문 — 몇 판 만에 배우는가
+
+사람은 처음 보는 게임도 몇 판이면 요령을 익힙니다. 2015년, 아타리 게임에서 사람 수준에 이른 DQN은 게임 하나를 배우는 데 수천만 프레임, 사람으로 치면 수백 시간을 썼습니다. 이 강의는 이 차이를 따라갑니다.
+
+**1막**은 모든 계보가 함께 쓰는 바탕입니다. 보상으로 배우는 법, 상태가 있는 세상을 적는 법(MDP), 미래의 보상을 지금의 점수로 바꾸는 법(리턴과 가치), 가치를 보고 탐욕적으로 더 나은 정책을 고르는 고리(정책 평가와 개선), 지도 없이 해 보며 배우는 법(몬테카를로와 Q-학습), 그리고 게임 화면을 환경으로 다루는 법을 차례로 쌓습니다. **2막**의 MFEC는 "한 번 잘 된 일을 기억해 두면 훨씬 빨리 배운다"는 생각으로 이 질문에 답합니다. 그리고 그 생각이 언제 통하지 않는지도 함께 봅니다.
+
+1.2부터 매 장은 그 장의 방법으로 얼어붙은 호수(빙판길, FrozenLake 4×4)를 건너 보고 기록표에 줄을 하나씩 더합니다. 2.1까지 마친 기록표입니다.
+
+| 방법 | 지도(전이 확률)를 아는가 | 미끄럽지 않은 길: 몇 판 만에 길을 익히나(중앙값) | 미끄러운 길: 성공률 | 장 |
+|---|---|---|---|---|
+| 무작위로 걷기 | 쓰지 않음 | 익히지 못함(처음 성공까지 48판) | 1.4% | 1.2 |
+| 가치 반복으로 구한 최적 정책 | 안다 | 해 볼 필요 없음(계산) | 74.3% | 1.3 |
+| 몬테카를로 | 모른다 | 58.5판 | 65.6% | 1.4 |
+| Q-학습 | 모른다 | 108.5판 | 74.6% | 1.4 |
+| **최고 기록 기억(MFEC)** | 모른다 | **45판**(처음 성공한 바로 그 판) | **4.1%**(운 좋았던 기억에 속는다) | 2.1 |
+
+미끄러운 길의 성공률은 1만 판을 학습한 뒤의 값입니다(씨앗 5개 평균). 숫자는 모두 이 저장소의 `rlstudy` 꾸러미로 계산했고, 장마다 숫자를 다시 만드는 명령을 남겨 두었습니다.
+
+## 그림으로 미리 보기
+
+| | |
+|---|---|
+| [![탐험하지 않으면 처음 운 좋은 통에 갇히고, ε-탐욕은 가장 좋은 통을 찾아낸다](act1-foundations/ch01-what-is-rl/images/fig06_epsilon_curves.png)](act1-foundations/ch01-what-is-rl/README.md) | [![가치 반복이 진행되며 목표에서부터 가치가 퍼져 나가 최적 정책이 된다](act1-foundations/ch03-return-and-value/images/fig06_value_iteration.png)](act1-foundations/ch03-return-and-value/README.md) |
+| **1.1** 늘 최고만 고르면 갇힌다 — 탐험과 활용 | **1.3** 표지판의 값이 목표에서부터 번진다 — 가치 반복 |
+| [![아타리 화면을 흑백으로 바꾸고 두 프레임의 최댓값을 84×84로 줄이는 전처리](act1-foundations/ch05-atari-environment/images/fig05_preprocessing_pipeline.png)](act1-foundations/ch05-atari-environment/README.md) | [![빙판길에서 최고 기록 기억은 미끄럽지 않은 길을 가장 빨리 익히지만, 미끄러운 길에서는 운 좋았던 기억에 속는다](act2-episodic-control/ch01-mfec/images/fig07_frozenlake_mfec.png)](act2-episodic-control/ch01-mfec/README.md) |
+| **1.5** 게임 화면을 숫자 7,056개로 — 전처리 | **2.1** 한 번 잘 된 일을 기억하기 — 빠르지만 운에 속는다 |
+
+그림을 누르면 해당 장으로 이동합니다.
+
+## 장 목록
+
+### 1막. 강화학습의 기초 — [막 소개](act1-foundations/README.md)
+
+| 장 | 제목 | 이 장에서 배우는 것 |
+|---|---|---|
+| 1.1 | [강화학습이란 — 보상으로 배우는 기계](act1-foundations/ch01-what-is-rl/README.md) | 에이전트·환경·보상·정책, 멀티암드 밴딧, 점진적 평균, 탐험과 활용(ε-탐욕) |
+| 1.2 | [빙판길 위의 결정 — 상태, 행동, 환경](act1-foundations/ch02-gridworld-and-mdp/README.md) | 마르코프 결정 과정(MDP), 전이 확률, 에피소드, Gymnasium으로 환경 다루기 |
+| 1.3 | [멀리 보는 계산 — 리턴, 할인율, 가치](act1-foundations/ch03-return-and-value/README.md) | 할인된 리턴 정산, 가치 함수 V·Q, 벨만 방정식, 정책 평가와 개선(탐욕 정책), 정책 반복과 가치 반복 |
+| 1.4 | [해 보며 배우기 — 몬테카를로와 Q-학습](act1-foundations/ch04-monte-carlo-and-td/README.md) | 몬테카를로 예측과 제어, 시간차 학습, Q-학습, 일반화된 정책 반복 |
+| 1.5 | [아타리 오락실 — 게임 화면을 환경으로](act1-foundations/ch05-atari-environment/README.md) | ALE와 Gymnasium 코드, 프레임 건너뛰기, 최대 풀링, 84×84 전처리, 목숨과 에피소드 |
+
+### 2막. 에피소드 기억 계보 — [막 소개](act2-episodic-control/README.md)
+
+| 장 | 제목 | 이 장에서 배우는 것 |
+|---|---|---|
+| 2.1 | [MFEC — 한 번 잘 된 일을 기억하는 에이전트](act2-episodic-control/ch01-mfec/README.md) | k-최근접 이웃, 무작위 투영, Q^EC 표와 최고 기록 갱신, 짧은 구현과 [episodic-control](https://github.com/MinBang/episodic-control) 저장소 읽기, Ms. Pac-Man 학습 |
+| 2.2 | NEC(준비 중) | 배운 임베딩과 미분할 수 있는 기억 |
+
+### 준비 중인 계보
+
+- **3막. 가치 근사 계보**: 3.1 DQN, 3.2 Double DQN — 신경망으로 가치를 일반화하기
+- **4막. 정책 경사 계보**: 4.1 A2C, 4.2 A3C — 정책을 직접 고치기
+
+## 실행 환경
+
+```bash
+pip install -r requirements.txt       # numpy, matplotlib, koreanize-matplotlib, pillow, gymnasium, ale-py
+python act1-foundations/ch03-return-and-value/images/make_figures.py   # 장의 그림을 다시 그리고 숫자를 다시 계산
+```
+
+- Python 3.10 이상, CPU만으로 충분합니다. 아타리 게임 ROM은 `ale-py`에 들어 있습니다.
+- `rlstudy/`: 장들이 함께 쓰는 작은 꾸러미입니다. 빙판길(`frozenlake.py`), 간식 통 실험(`bandit.py`), 아타리 전처리(`atari.py`), 최근접 이웃과 무작위 투영(`knn.py`), 짧은 MFEC(`mfec.py`)가 들어 있습니다.
+- 장마다 `images/make_figures.py`가 그 장의 그림을 그리고 본문의 숫자를 다시 계산합니다. 시간이 오래 걸리는 계산(2.1의 Ms. Pac-Man 학습 등)은 결과 파일을 함께 두었습니다.
+
+## 공개와 라이선스
+
+이 강의는 누구나 강화학습을 원리부터 배울 수 있도록 **공공의 목적으로 공개한 자료**입니다. 학생, 개발자, 연구자, 교사 누구나 무료로 읽고 실습할 수 있고, 학교 수업이나 사내 교육, 스터디 교재로 써도 됩니다.
+
+| 대상 | 라이선스 | 전문 |
+|---|---|---|
+| **글과 그림**: 모든 문서(.md), 그림(.png) | [크리에이티브 커먼즈 저작자표시 4.0 국제(CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ko) | [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0) |
+| **코드**: `rlstudy/`, 그림을 그리는 `make_figures.py` | MIT 라이선스 | [LICENSE](LICENSE) |
+
+두 라이선스 모두 출처를 밝히기만 하면 복제, 수정, 재배포, 상업적 이용까지 자유롭게 허락합니다. 옮겨 쓰거나 고쳐 쓸 때는 다음처럼 출처를 밝혀 주세요.
+
+> 출처: 『강화학습 첫걸음 — 보상에서 기억까지』, MinBang, https://github.com/MinBang/RL-STUDY (CC BY 4.0)
+
+아타리 게임 ROM과 에뮬레이터(ALE, `ale-py`), Gymnasium은 이 라이선스에 포함되지 않으며 각자의 라이선스를 따릅니다. 그림에 실린 게임 화면도 마찬가지입니다.
+
+## Claude로 만든 자료입니다
+
+이 강의는 **Anthropic의 AI인 Claude**를 개발 도구 **Claude Code**에서 활용해 만들었습니다. 대상 독자와 막·장 구성, 다룰 알고리즘(MFEC) 같은 큰 방향은 저장소 운영자가 정하고 결과를 검토했습니다. 장 설계와 본문, 비유와 그림, `rlstudy` 꾸러미와 실험은 Claude가 작성했습니다.
+
+- **검증 방법**: 본문의 숫자는 모두 `rlstudy`와 장마다 둔 `make_figures.py`를 실제로 실행해 얻었고, 본문의 코드와 출력은 실행한 그대로 옮겼습니다. 짧은 MFEC 구현은 episodic-control 저장소의 기억 구조와 같은 값을 내는지 대조했습니다. 수식 표시 오류와 끊어진 링크는 도구로 점검했습니다.
+- **한계**: AI가 작성한 자료이므로 틀린 설명이나 어색한 문장이 있을 수 있습니다. 논문 링크 일부는 작성 환경에서 직접 열어 보지 못했습니다. 잘못된 곳을 발견하면 [이슈](https://github.com/MinBang/RL-STUDY/issues)로 알려 주세요.
+
+## 저장소 구조
+
+```
+RL-STUDY/
+├── README.md                 이 문서
+├── GLOSSARY.md               용어 사전
+├── STYLE_GUIDE.md            집필 가이드
+├── requirements.txt
+├── images/                   강의 지도와 장마다 붙이는 이정표(milestones/)
+├── rlstudy/                  장들이 함께 쓰는 코드(빙판길, 간식 통, 아타리, 최근접 이웃, MFEC)
+├── act1-foundations/         1막. 강화학습의 기초(1.1~1.5)
+│   └── chNN-.../             README.md(본문), images/(그림과 make_figures.py)
+└── act2-episodic-control/    2막. 에피소드 기억 계보
+    └── ch01-mfec/            2.1 MFEC
+```

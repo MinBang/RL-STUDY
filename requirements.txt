@@ -1,0 +1,7 @@
+# Python 3.10 이상
+numpy>=1.24
+matplotlib>=3.7
+koreanize-matplotlib>=0.1.1   # 그림 속 한글(나눔고딕)
+pillow>=10.0
+gymnasium>=1.0                # 빙판길(FrozenLake)·아타리 환경의 표준 인터페이스
+ale-py>=0.10                  # 아타리 에뮬레이터. 게임 ROM이 들어 있다
