@@ -1618,7 +1618,7 @@
 <p><img alt="(가) 4×4 지도의 칸마다 큰 숫자로 0부터 15까지 번호를 썼다. 왼쪽에 0행~3행, 위에 0열~3열이라고 적혀 있다. 번호 아래에 작은 글씨로 S 출발, F 얼음, H 구멍, G 목표가 적혀 있고, 구멍 5·7·11·12는 검은색, 목표 15는 청록색이다. 2행 1열의 9번 칸에 보라색 테두리가 있고, 아래에 '칸 번호 = 행 × 4 + 열, 예: 2행 1열은 2 × 4 + 1 = 9'라고 적혀 있다. (나) 보리(보라 강아지 얼굴)를 가운데 두고 네 방향으로 보라 화살표가 뻗어 있다. 왼쪽 '0 왼쪽', 아래 '1 아래', 오른쪽 '2 오른쪽', 위 '3 위'. 아래에 '행동 번호는 Gymnasium과 같다, 왼쪽(0)에서 시작해 시계 반대 방향으로 돈다'고 적혀 있다" src="images/fig02_map_and_actions.png" /></p>
 <p>주인은 호수를 위에서 내려다보며 칸에 번호를 붙였습니다. 왼쪽 위가 0번이고, 오른쪽으로 한 칸 갈 때마다 1씩, 아래로 한 줄 내려갈 때마다 4씩 커집니다. 그래서 행과 열(둘 다 0부터 셉니다)만 알면 <strong>칸 번호 = 행 × 4 + 열</strong>로 번호를 바로 셀 수 있습니다. 거꾸로 번호에서 행과 열을 찾으려면 4로 나눈 몫과 나머지를 봅니다. 14번 칸은 <span class="arithmatex">\(14 = 3 \times 4 + 2\)</span>이니 3행 2열입니다. 파이썬으로는 <code>row, col = divmod(14, 4)</code>입니다.</p>
 <p>지도를 한 줄씩 글자로 적으면 <code>SFFF / FHFH / FFFH / HFFG</code>입니다. 출발(S)은 0번, 목표(G)는 15번, 구멍(H)은 5, 7, 11, 12번이고 나머지 열한 칸은 얼음(F)입니다.</p>
-<p>행동은 네 가지이고 번호가 붙어 있습니다. 0 왼쪽, 1 아래, 2 오른쪽, 3 위입니다. 왼쪽에서 시작해 시계 반대 방향으로 돕니다. Gymnasium의 빙판길과 같은 번호라서, 이 책의 표와 코드에서 그대로 씁니다.</p>
+<p>행동은 네 가지이고 번호가 붙어 있습니다. 0 왼쪽, 1 아래, 2 오른쪽, 3 위입니다. 왼쪽에서 시작해 시계 반대 방향으로 돕니다. Gymnasium의 빙판길과 같은 번호라서, 이 책의 표와 코드에서 그대로 씁니다. 수식 안에서는 행동을 화살표로 적습니다. <span class="arithmatex">\(\leftarrow\)</span> 왼쪽, <span class="arithmatex">\(\downarrow\)</span> 아래, <span class="arithmatex">\(\rightarrow\)</span> 오른쪽, <span class="arithmatex">\(\uparrow\)</span> 위입니다.</p>
 <p>한 가지 꼭 기억할 것이 있습니다. 이 번호와 지도는 <strong>호수를 내려다보는 우리가</strong> 붙인 것입니다. 보리, 곧 에이전트가 받는 것은 '지금 9번 칸'이라는 숫자 하나뿐입니다. 9번 칸 바로 위가 구멍이라는 것도, 15번이 목표라는 것도 보리는 처음에 모릅니다. 보리에게 '9'는 그냥 칸의 이름입니다.</p>
 <h2 id="3-전이-규칙--내디딘-대로-한-칸">3. 전이 규칙 — 내디딘 대로 한 칸<a class="headerlink" href="#3-전이-규칙--내디딘-대로-한-칸" title="Permanent link">&para;</a></h2>
 <p>이제 보리가 발을 내디디면 무슨 일이 일어나는지 적어 봅시다. 눈 덮인 호수의 규칙은 세 줄입니다.</p>
@@ -1631,7 +1631,7 @@
 <div class="arithmatex">\[
 s' = f(s, a)
 \]</div>
-<p>여기서 <span class="arithmatex">\(s\)</span>는 지금 칸, <span class="arithmatex">\(a\)</span>는 행동, <span class="arithmatex">\(s'\)</span>(에스 프라임)은 다음 칸입니다. 이런 함수를 <strong>전이 함수</strong>(transition function)라고 합니다. 벽이 아니면 칸 번호로 바로 셀 수 있습니다. 오른쪽은 +1, 왼쪽은 −1, 아래는 +4, 위는 −4입니다. 예를 들어 <span class="arithmatex">\(f(0, \text{아래}) = 4\)</span>, <span class="arithmatex">\(f(4, \text{오른쪽}) = 5\)</span>(구멍), <span class="arithmatex">\(f(14, \text{오른쪽}) = 15\)</span>(목표)이고, 벽에 막히는 <span class="arithmatex">\(f(0, \text{왼쪽}) = 0\)</span>은 제자리입니다.</p>
+<p>여기서 <span class="arithmatex">\(s\)</span>는 지금 칸, <span class="arithmatex">\(a\)</span>는 행동, <span class="arithmatex">\(s'\)</span>(에스 프라임)은 다음 칸입니다. 이런 함수를 <strong>전이 함수</strong>(transition function)라고 합니다. 벽이 아니면 칸 번호로 바로 셀 수 있습니다. 오른쪽은 +1, 왼쪽은 −1, 아래는 +4, 위는 −4입니다. 예를 들어 <span class="arithmatex">\(f(0, {\downarrow}) = 4\)</span>, <span class="arithmatex">\(f(4, {\rightarrow}) = 5\)</span>(구멍), <span class="arithmatex">\(f(14, {\rightarrow}) = 15\)</span>(목표)이고, 벽에 막히는 <span class="arithmatex">\(f(0, {\leftarrow}) = 0\)</span>은 제자리입니다.</p>
 <p><img alt="4×4 지도의 얼음 칸 11개(출발 칸 포함)마다 네 행동의 결과를 그렸다. 보라 화살표는 다른 얼음 칸으로 한 칸 가는 행동이고, 마주 보는 두 칸 사이에는 오가는 화살표가 두 차선으로 나란히 있다. 주황 화살표는 구멍으로 들어가는 행동(1→5, 4→5, 6→5, 9→5, 3→7, 6→7, 10→11, 8→12, 13→12)이다. 청록 화살표는 목표로 들어가는 유일한 행동인 14번 칸의 오른쪽이다. 회색 ⊥ 모양은 호숫가(벽)에 막혀 제자리인 행동으로, 맨 윗줄 네 칸의 위쪽, 0·4·8번 칸의 왼쪽, 3번 칸의 오른쪽, 13·14번 칸의 아래쪽에 있다. 구멍과 목표 칸에는 화살표가 없다. 오른쪽 설명: 다른 얼음 칸으로 24개, 벽에 막혀 제자리 10개, 구멍으로 9개, 목표로 1개, 얼음 칸 11개 × 행동 4개 = 44개의 (칸, 행동) 짝" src="images/fig03_transition_rule.png" /></p>
 <p>위 그림은 전이 규칙 전체를 한 장에 그린 것입니다. 얼음 칸 11개에서 행동 4개씩, 모두 44개의 (칸, 행동) 짝이 있고, 짝마다 다음 칸이 꼭 하나로 정해져 있습니다. 24개는 다른 얼음 칸으로 가고, 10개는 벽에 막혀 제자리이고, 9개는 구멍으로 들어가고, 단 1개만 목표로 들어갑니다. 바로 14번 칸의 오른쪽입니다. 간식을 받으려면 보리는 반드시 14번 칸을 지나야 합니다. 이 사실은 1.3에서 가치를 계산할 때 다시 나옵니다.</p>
 <p>이처럼 같은 칸에서 같은 행동을 하면 결과가 언제나 하나로 정해지는 환경을 <strong>결정론적 환경</strong>(deterministic environment)이라고 합니다. 오늘 보리가 같은 칸에서 같은 방향으로 백 번 내디디면, 백 번 모두 같은 칸에 닿습니다. 반대로 같은 행동을 해도 결과가 확률로 갈리는 환경은 <strong>확률적 환경</strong>(stochastic environment)이라고 합니다. 바람에 눈이 쓸려 가고 맨얼음이 드러나면 호수가 바로 그렇게 됩니다. 그 이야기는 1.5에서 합니다. 1.2부터 1.4까지는 결정론적인 눈길에서만 걷습니다. 결과가 하나로 정해지니 모든 계산을 손으로 따라갈 수 있기 때문입니다.</p>
@@ -1963,7 +1963,7 @@ s' = f(s, a)
 <div class="arithmatex">\[
 r(s, a) = \begin{cases} 1 &amp; \text{if } f(s, a) = 15 \\ 0 &amp; \text{otherwise} \end{cases}
 \]</div>
-<p>걸음 <span class="arithmatex">\(t\)</span>의 보상은 <span class="arithmatex">\(r_t = r(s_t, a_t)\)</span>입니다. 다음 칸까지 넣어 <span class="arithmatex">\(R(s, a, s')\)</span>으로 쓰는 책도 있지만, 눈길에서는 다음 칸이 <span class="arithmatex">\(f(s, a)\)</span>로 정해지므로 <span class="arithmatex">\(r(s, a)\)</span>면 충분합니다. 1이 나오는 짝은 <span class="arithmatex">\(r(14, \text{오른쪽}) = 1\)</span> 하나뿐입니다(3절).</p>
+<p>걸음 <span class="arithmatex">\(t\)</span>의 보상은 <span class="arithmatex">\(r_t = r(s_t, a_t)\)</span>입니다. 다음 칸까지 넣어 <span class="arithmatex">\(R(s, a, s')\)</span>으로 쓰는 책도 있지만, 눈길에서는 다음 칸이 <span class="arithmatex">\(f(s, a)\)</span>로 정해지므로 <span class="arithmatex">\(r(s, a)\)</span>면 충분합니다. 1이 나오는 짝은 <span class="arithmatex">\(r(14, {\rightarrow}) = 1\)</span> 하나뿐입니다(3절).</p>
 <p>이 요소들이 정해지면 에이전트와 환경은 아래 그림처럼 한 걸음씩 주고받습니다.</p>
 <p><img alt="에이전트와 환경이 주고받는 고리. 왼쪽 연보라 상자는 '에이전트(보리)'로, 보라 강아지 얼굴과 '정책 π, 칸 번호를 보고 방향을 고른다'가 적혀 있다. 오른쪽 회색 상자는 '환경(눈 덮인 빙판길)'으로, 작은 4×4 지도와 '전이 규칙 s′ = f(s, a), 목표에 닿으면 보상 1'이 적혀 있다. 에이전트에서 환경으로 보라 화살표 '행동 a_t (0 왼쪽 · 1 아래 · 2 오른쪽 · 3 위), env.step(a)'가 가고, 환경에서 에이전트로 회색 화살표 '다음 상태 s_t+1 (칸 번호)'와 청록 화살표 '보상 r_t (목표면 1, 아니면 0)'가 돌아온다. 위에 '한 바퀴가 한 걸음(스텝): s_t → a_t → (r_t, s_t+1) → a_t+1 → …', 아래에 코드 'obs, reward, terminated, truncated, info = env.step(a)'가 있다" src="images/fig06_mdp_loop.png" /></p>
 <p>보리가 지금 칸 <span class="arithmatex">\(s_t\)</span>를 보고 행동 <span class="arithmatex">\(a_t\)</span>를 고르면, 환경은 전이 규칙에 따라 다음 칸 <span class="arithmatex">\(s_{t+1}\)</span>을 정하고 그 걸음의 보상 <span class="arithmatex">\(r_t\)</span>를 돌려줍니다. 이 한 바퀴가 1.1에서 본 <strong>걸음</strong>(스텝)입니다. 에이전트는 환경 안을 들여다보지 못합니다. 행동을 보내고, 돌아오는 칸 번호와 보상을 받을 뿐입니다. 4절의 표는 이 고리를 여섯 바퀴 돈 기록입니다.</p>
@@ -1984,7 +1984,7 @@ P(s' \mid s, a) = \begin{cases} 1 &amp; \text{if } s' = f(s, a) \\ 0 &amp; \text
 <li><span class="arithmatex">\(f(s, a)\)</span>: 3절의 전이 함수. 눈길에서 칸 <span class="arithmatex">\(s\)</span>에서 행동 <span class="arithmatex">\(a\)</span>를 하면 닿는 단 하나의 칸입니다.</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "칸 <span class="arithmatex">\(s\)</span>에서 행동 <span class="arithmatex">\(a\)</span>를 골랐을 때 다음 걸음에 칸 <span class="arithmatex">\(s'\)</span>에 있을 확률. 다음 칸들의 확률을 모두 더하면 1이다. 눈 덮인 길에서는 <span class="arithmatex">\(f(s, a)\)</span> 한 칸만 1이고 나머지 열다섯 칸은 0이다."</p>
-<p><strong>④ 숫자 예시</strong> — 출발 칸에서 오른쪽이면 <span class="arithmatex">\(P(1 \mid 0, \text{오른쪽}) = 1\)</span>이고 나머지 칸은 모두 0입니다. 출발 칸에서 왼쪽(벽)이면 <span class="arithmatex">\(P(0 \mid 0, \text{왼쪽}) = 1\)</span>입니다. 제자리도 한 칸으로 칩니다. 14번 칸에서 오른쪽이면 <span class="arithmatex">\(P(15 \mid 14, \text{오른쪽}) = 1\)</span>이고, 이 걸음의 보상은 <span class="arithmatex">\(r(14, \text{오른쪽}) = 1\)</span>입니다. 어느 경우든 열여섯 칸의 확률을 더하면 <span class="arithmatex">\(1 + 0 + \cdots + 0 = 1\)</span>입니다.</p>
+<p><strong>④ 숫자 예시</strong> — 출발 칸에서 오른쪽이면 <span class="arithmatex">\(P(1 \mid 0, {\rightarrow}) = 1\)</span>이고 나머지 칸은 모두 0입니다. 출발 칸에서 왼쪽(벽)이면 <span class="arithmatex">\(P(0 \mid 0, {\leftarrow}) = 1\)</span>입니다. 제자리도 한 칸으로 칩니다. 14번 칸에서 오른쪽이면 <span class="arithmatex">\(P(15 \mid 14, {\rightarrow}) = 1\)</span>이고, 이 걸음의 보상은 <span class="arithmatex">\(r(14, {\rightarrow}) = 1\)</span>입니다. 어느 경우든 열여섯 칸의 확률을 더하면 <span class="arithmatex">\(1 + 0 + \cdots + 0 = 1\)</span>입니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">env</span><span class="o">.</span><span class="n">unwrapped</span><span class="o">.</span><span class="n">P</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span>     <span class="c1"># 칸 0에서 오른쪽 → [(1.0, 1, 0, False)]: 결과가 하나뿐, 확률 1.0 (9절)</span>
 </code></pre></div>
@@ -2007,7 +2007,7 @@ P(s' \mid s, a) = \begin{cases} 1 &amp; \text{if } s' = f(s, a) \\ 0 &amp; \text
 <li>오른쪽: 지금 상태와 지금 행동만 알 때, 다음 상태가 <span class="arithmatex">\(s'\)</span>일 확률. 5절의 <span class="arithmatex">\(P(s' \mid s, a)\)</span>가 바로 이것입니다.</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "지나온 길을 모두 알아도, 지금 칸과 지금 행동만 알 때보다 다음 칸을 더 잘 맞힐 수는 없다. 미래를 맞히는 데 필요한 과거의 정보는 모두 지금 상태에 들어 있다."</p>
-<p><strong>④ 숫자 예시</strong> — 9번 칸에서 아래를 고른 경우입니다. 기준 한 판처럼 0→4→8→9로 왔든, 직접 계산해 보기 3처럼 0→0→1→2→6→10→9로 돌아왔든 <span class="arithmatex">\(P(13 \mid 9, \text{아래}) = 1\)</span>이고 나머지 칸은 0입니다. 벽에 몇 번 막혔는지, 몇 걸음째인지도 이 숫자를 바꾸지 못합니다.</p>
+<p><strong>④ 숫자 예시</strong> — 9번 칸에서 아래를 고른 경우입니다. 기준 한 판처럼 0→4→8→9로 왔든, 직접 계산해 보기 3처럼 0→0→1→2→6→10→9로 돌아왔든 <span class="arithmatex">\(P(13 \mid 9, {\downarrow}) = 1\)</span>이고 나머지 칸은 0입니다. 벽에 몇 번 막혔는지, 몇 걸음째인지도 이 숫자를 바꾸지 못합니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">outcomes</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">unwrapped</span><span class="o">.</span><span class="n">P</span><span class="p">[</span><span class="n">s</span><span class="p">][</span><span class="n">a</span><span class="p">]</span>     <span class="c1"># 표를 찾는 열쇠는 (지금 칸, 지금 행동)뿐이다</span>
 </code></pre></div>
@@ -2047,7 +2047,7 @@ P(s' \mid s, a) = \begin{cases} 1 &amp; \text{if } s' = f(s, a) \\ 0 &amp; \text
 </tbody>
 </table>
 <p><strong>종료</strong>는 이야기가 정말로 끝난 것입니다. 구멍에 빠진 보리는 더 걸을 수 없고, 목표에 닿은 보리도 받을 간식을 다 받았습니다. <strong>잘림</strong>은 이야기가 남았는데 시간이 다 된 것입니다. 100걸음째에 얼음 위에 서 있던 보리는 101걸음째에 목표에 닿았을 수도 있습니다.</p>
-<p>둘을 나눠 적는 이유는 '앞으로 받을 보상'을 계산할 때(1.3, 1.4) 드러납니다. 종료된 칸 뒤에는 더할 보상이 없지만, 잘린 칸 뒤에는 아직 받을 수 있었던 보상이 남아 있습니다. 둘을 같은 '끝'으로 다루면, 잘린 칸을 '더 받을 것이 없는 칸'으로 잘못 배우게 됩니다. 예전 Gym은 판이 끝났다는 신호 하나(<code>done</code>)만 돌려줘서 이 둘을 구별할 수 없었습니다. 그래서 Gym 0.26(2022년)부터 <code>terminated</code>와 <code>truncated</code> 둘로 나눠 돌려주고, Gymnasium도 이 방식을 따릅니다. 잘림은 6절의 빈틈과도 이어집니다. 100걸음 한도는 칸 번호에 들어 있지 않은 정보에 달려 있으므로, MDP의 규칙(전이 확률)에 넣지 않고 실험의 사정으로 따로 표시합니다.</p>
+<p>둘을 나눠 적는 이유는 '앞으로 받을 보상'을 계산할 때(1.3, 1.4) 드러납니다. 종료된 칸 뒤에는 더할 보상이 없지만, 잘린 칸 뒤에는 아직 받을 수 있었던 보상이 남아 있습니다. 둘을 같은 '끝'으로 다루면, 잘린 칸을 '더 받을 것이 없는 칸'으로 잘못 배우게 됩니다. 예전 Gym은 판이 끝났다는 신호 하나(<code>done</code>)만 돌려줬습니다. 잘림인지 알려면 부가 정보(<code>info</code>)를 따로 들여다봐야 해서, 많은 코드가 둘을 같은 '끝'으로 다뤘습니다. 그래서 Gym 0.26(2022년)부터 <code>terminated</code>와 <code>truncated</code> 둘로 나눠 돌려주고, Gymnasium도 이 방식을 따릅니다. 잘림은 6절의 빈틈과도 이어집니다. 100걸음 한도는 칸 번호에 들어 있지 않은 정보에 달려 있으므로, MDP의 규칙(전이 확률)에 넣지 않고 실험의 사정으로 따로 표시합니다.</p>
 <p>빙판길에서 잘림은 얼마나 자주 일어날까요? 무작위로 걸으면 거의 없습니다. 10만 판을 무작위로 걸었을 때 잘린 판은 하나도 없었고, 한 판은 평균 7.7걸음 만에 구멍이나 목표에 닿아 끝났습니다(10절). 하지만 늘 같은 방향만 고집하면 이야기가 다릅니다. '늘 오른쪽'이면 3번 칸에서, '늘 왼쪽'이면 출발 칸에서 보리는 둑에 막혀 제자리에 머물다 100걸음째에 잘립니다. 8절의 그림과 9절의 코드로 확인합니다.</p>
 <h2 id="8-정책--칸마다-정한-방향">8. 정책 — 칸마다 정한 방향<a class="headerlink" href="#8-정책--칸마다-정한-방향" title="Permanent link">&para;</a></h2>
 <p>보리가 정해야 하는 것은 '칸마다 어느 쪽으로 발을 내디딜까'입니다. 이 규칙이 1.1에서 본 <strong>정책</strong>(policy)이고, 기호로 <span class="arithmatex">\(\pi\)</span>(파이)라고 씁니다. 간식 통 앞의 정책은 상황이 하나라 '어느 통을 누를까' 하나였지만, 호수의 정책은 칸마다 답이 있는 표입니다. 보리로 치면 몸에 밴 버릇입니다. '4번 칸에서는 아래로' 같은 버릇이 칸마다 하나씩 있는 셈입니다.</p>
@@ -2094,9 +2094,9 @@ P(s' \mid s, a) = \begin{cases} 1 &amp; \text{if } s' = f(s, a) \\ 0 &amp; \text
 </tr>
 </tbody>
 </table>
-<p>출발 칸에서 이 화살표를 따라가면 <span class="arithmatex">\(\pi(0) = \text{아래}\)</span>로 4번, <span class="arithmatex">\(\pi(4) = \text{아래}\)</span>로 8번 칸에 가고, 결국 4절의 기준 한 판과 똑같이 걷습니다. 그림 (나)의 '늘 오른쪽'도 결정론적 정책입니다. 출발 칸에서 0→1→2→3까지 가고 나면 3번 칸에서 오른쪽은 벽이라, 남은 97걸음 내내 제자리에서 둑에 코를 박다 100걸음째에 잘립니다.</p>
+<p>출발 칸에서 이 화살표를 따라가면 <span class="arithmatex">\(\pi(0) = {\downarrow}\)</span>로 4번, <span class="arithmatex">\(\pi(4) = {\downarrow}\)</span>로 8번 칸에 가고, 결국 4절의 기준 한 판과 똑같이 걷습니다. 그림 (나)의 '늘 오른쪽'도 결정론적 정책입니다. 출발 칸에서 0→1→2→3까지 가고 나면 3번 칸에서 오른쪽은 벽이라, 남은 97걸음 내내 제자리에서 둑에 코를 박다 100걸음째에 잘립니다.</p>
 <p>결정론적인 길에서 결정론적인 정책으로 걸으면 놀라운 일이 생깁니다. <strong>모든 판이 똑같습니다.</strong> 행동도 하나로 정해지고 결과도 하나로 정해지니, 첫 판과 백 번째 판이 걸음 하나까지 같습니다. 그래서 성공률은 100% 아니면 0%입니다. 곧장 가는 정책은 1,000판을 걸어도 1,000판 모두 6걸음 만에 건너고, 늘 오른쪽은 1,000판 모두 잘립니다.</p>
-<p><strong>확률적 정책</strong>(stochastic policy)은 칸마다 행동별 확률을 정합니다. 기호로는 <span class="arithmatex">\(\pi(a \mid s)\)</span>, 곧 '칸 <span class="arithmatex">\(s\)</span>에서 행동 <span class="arithmatex">\(a\)</span>를 고를 확률'입니다. 그림 (다)의 <strong>무작위 정책</strong>(random policy)은 모든 칸에서 네 행동을 1/4씩 고릅니다. 1.1의 ε-탐욕도 확률적 정책입니다(빙판길에서 행동마다 고를 확률은 1.4에서 계산합니다). 결정론적 정책은 확률이 한 행동에만 1로 몰린 확률적 정책으로 볼 수 있습니다. 곧장 가는 정책이라면 칸 0에서 <span class="arithmatex">\(\pi(\text{아래} \mid 0) = 1\)</span>이고 나머지 세 행동은 0입니다.</p>
+<p><strong>확률적 정책</strong>(stochastic policy)은 칸마다 행동별 확률을 정합니다. 기호로는 <span class="arithmatex">\(\pi(a \mid s)\)</span>, 곧 '칸 <span class="arithmatex">\(s\)</span>에서 행동 <span class="arithmatex">\(a\)</span>를 고를 확률'입니다. 그림 (다)의 <strong>무작위 정책</strong>(random policy)은 모든 칸에서 네 행동을 1/4씩 고릅니다. 1.1의 ε-탐욕도 확률적 정책입니다(빙판길에서 행동마다 고를 확률은 1.4에서 계산합니다). 결정론적 정책은 확률이 한 행동에만 1로 몰린 확률적 정책으로 볼 수 있습니다. 곧장 가는 정책이라면 칸 0에서 <span class="arithmatex">\(\pi({\downarrow} \mid 0) = 1\)</span>이고 나머지 세 행동은 0입니다.</p>
 <p>여기서 두 가지 무작위성을 구별해 둡시다. <strong>정책의 무작위성과 환경의 무작위성은 다릅니다.</strong> 무작위 정책으로 걸어도 이 장의 빙판길은 여전히 결정론적입니다. 주사위를 굴리는 것은 보리의 머릿속이지 얼음이 아닙니다. 보리가 어떤 방향을 고르든, 고른 다음에는 언제나 그 방향으로 한 칸 갑니다. 1.5에서는 거꾸로, 보리가 마음을 정해도 얼음이 결과를 흔듭니다. 이 책은 앞의 것을 '무작위 정책'이나 'ε-탐욕', 뒤의 것을 '확률적 환경'이라고 불러 구별합니다. 정책(에이전트의 몫)과 전이 확률(환경의 몫)이 정해지면, 한 판이 어떻게 흘러갈지도 확률로 정해집니다.</p>
 <p><strong>핵심 수식 ③ — 한 판이 흘러갈 확률</strong></p>
 <p><strong>① 수식</strong></p>
@@ -2133,7 +2133,7 @@ P(s' \mid s, a) = \begin{cases} 1 &amp; \text{if } s' = f(s, a) \\ 0 &amp; \text
 <p><strong>직접 계산해 보기 5</strong> — 출발 칸에서 목표까지 가장 짧은 길은 몇 걸음이고, 그런 길(행동 열)은 몇 개일까요? 무작위 정책이 6걸음 만에 목표에 닿을 확률은 얼마일까요?</p>
 <details>
 <summary>풀이 보기</summary>
-<p>목표 15번은 3행 3열이므로 아래로 세 칸, 오른쪽으로 세 칸 가야 합니다. 한 걸음에 한 칸이니 최소 6걸음이고, 6걸음 길은 아래 셋과 오른쪽 셋의 순서만 다릅니다. 구멍을 생각하지 않으면 <span class="arithmatex">\(\binom{6}{3} = 20\)</span>가지입니다.</p>
+<p>목표 15번은 3행 3열이므로 아래로 세 칸, 오른쪽으로 세 칸 가야 합니다. 한 걸음에 한 칸이니 최소 6걸음이고, 6걸음 길은 아래 셋과 오른쪽 셋의 순서만 다릅니다. 구멍을 생각하지 않으면 여섯 걸음 가운데 '아래'가 들어갈 세 자리를 고르는 가짓수, 곧 <span class="arithmatex">\(\binom{6}{3} = \frac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20\)</span>가지입니다.</p>
 <p>구멍을 피하는 길만 세려면, 칸마다 '출발 칸에서 그 칸까지 가장 짧게 오는 길의 수'를 적습니다. 가장 짧게 오려면 위나 왼쪽 칸에서 와야 하므로, 칸의 수 = 위 칸의 수 + 왼쪽 칸의 수입니다(구멍은 0).</p>
 <table>
 <thead>
@@ -2281,7 +2281,7 @@ P(s' \mid s, a) = \begin{cases} 1 &amp; \text{if } s' = f(s, a) \\ 0 &amp; \text
 <p>마지막 줄은 64개 (칸, 행동) 짝 모두에서 rlstudy의 전이 표가 Gymnasium의 전이 표(앞에서 꺼낸 <code>P</code>)와 같은지 견준 것입니다. 확률, 다음 칸, 보상, 종료 여부가 모두 같습니다. 그래서 이 강의에서 rlstudy로 잰 숫자는 Gymnasium의 FrozenLake-v1에서 잰 것과 같은 것을 잽니다.</p>
 <h2 id="10-무작위로-걸어-보기">10. 무작위로 걸어 보기<a class="headerlink" href="#10-무작위로-걸어-보기" title="Permanent link">&para;</a></h2>
 <p>첫날 보리는 길을 모릅니다. 지도도 없고, 어느 쪽이 주인인지도 모릅니다. 그래서 칸마다 네 방향 가운데 하나를 아무렇게나 골라 걷습니다. 이렇게 걸으면 호수를 몇 번이나 건널까요?</p>
-<p><img alt="무작위로 걸은 보리의 판 여섯 개를 작은 4×4 지도에 그렸다. 같은 걸음을 여러 번 했으면 화살표 위에 ×n을 적었고, 벽에 막힌 걸음은 회색 ⊥ 표시로 그렸다. 1번째 판: 11걸음, 0→1→2→6→10→9→8로 갔다가 8번 칸에서 왼쪽 벽에 두 번 막히고 4번 칸을 거쳐 5번 구멍에 빠졌다(마지막 걸음은 주황). 2번째 판: 10걸음, 3번 칸에서 오른쪽 벽에 세 번 막힌 뒤 7번 구멍. 3번째 판: 19걸음, 0번과 1번 칸 사이를 네 번씩 오가고 0번 칸에서 벽에 여러 번 막힌 끝에 4→8→12번 구멍. 4번째 판: 6걸음, 4번 칸에서 왼쪽 벽에 네 번 막힌 뒤 5번 구멍. 5번째 판: 4걸음, 0→1→2→6→7번 구멍. 141번째 판(굵은 제목, 처음 성공): 22걸음, 0·4·8·9번 칸 언저리를 오락가락하다가 9→13→14→15로 목표에 닿았고 마지막 걸음은 청록이다. 아래 글: 6~140번째 판은 생략, 미끄럽지 않은 길, 무작위 정책, 씨앗 0" src="images/fig08_random_walks.png" /></p>
+<p><img alt="무작위로 걸은 보리의 판 여섯 개를 작은 4×4 지도에 그렸다. 같은 걸음을 여러 번 했으면 화살표 위에 ×n을 적었고, 벽에 막힌 걸음은 회색 ⊥ 표시로 그렸다. 1번째 판: 11걸음, 첫걸음에 0번 칸에서 위쪽 벽에 막힌 뒤 0→1→2→6→10→9→8로 갔다가 8번 칸에서 왼쪽 벽에 두 번 막히고 4번 칸을 거쳐 5번 구멍에 빠졌다(마지막 걸음은 주황). 2번째 판: 10걸음, 0·2·3번 칸에서 위쪽 벽에 한 번씩, 3번 칸에서 오른쪽 벽에 세 번 막힌 뒤 7번 구멍. 3번째 판: 19걸음, 0번과 1번 칸 사이를 네 번씩 오가고 0번 칸에서 벽에 여러 번 막힌 끝에 4→8→12번 구멍. 4번째 판: 6걸음, 4번 칸에서 왼쪽 벽에 네 번 막힌 뒤 5번 구멍. 5번째 판: 4걸음, 0→1→2→6→7번 구멍. 141번째 판(굵은 제목, 처음 성공): 22걸음, 0·4·8·9번 칸 언저리를 오락가락하다가 9→13→14→15로 목표에 닿았고 마지막 걸음은 청록이다. 아래 글: 6~140번째 판은 생략, 미끄럽지 않은 길, 무작위 정책, 씨앗 0" src="images/fig08_random_walks.png" /></p>
 <p>위 그림은 무작위로 걸은 보리의 처음 다섯 판과 처음 성공한 판입니다. 1번째 판은 9절에서 Gymnasium으로 돌린 판과 같은 판입니다(둘 다 씨앗 0으로 같은 난수를 뽑았습니다). 5번째 판은 4절의 '구멍에 빠진 판'과 같습니다. 보리는 둑에 몇 번씩 코를 박고, 왔던 칸을 오가고, 대부분 출발 칸 가까이의 구멍에 빠집니다. 이 씨앗에서 처음 건넌 것은 141번째 판이었습니다.</p>
 <p>10만 판을 걸어 성공률을 재 봅시다.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rlstudy.frozenlake</span><span class="w"> </span><span class="kn">import</span> <span class="n">random_policy</span><span class="p">,</span> <span class="n">success_rate</span>
@@ -2349,7 +2349,7 @@ P(s' \mid s, a) = \begin{cases} 1 &amp; \text{if } s' = f(s, a) \\ 0 &amp; \text
 <tr>
 <td>②</td>
 <td><span class="arithmatex">\(\Pr(S_{t+1} \mid S_t, A_t, \ldots, S_0, A_0) = \Pr(S_{t+1} \mid S_t, A_t)\)</span></td>
-<td>지나온 길은 필요 없다. 지금 상태와 행동만으로 다음 상태가 정해진다(마르코프 성질)</td>
+<td>지나온 길은 필요 없다. 지금 상태와 행동만 알면 다음 상태의 확률이 정해진다(마르코프 성질)</td>
 </tr>
 <tr>
 <td>③</td>

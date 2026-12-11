@@ -1,6 +1,6 @@
 """1.6 아타리 오락실 — 그림과 본문 숫자를 만드는 코드.
 
-저장소 맨 위 폴더에서 실행합니다(시간은 CPU로 3분 남짓).
+저장소 맨 위 폴더에서 실행합니다(시간은 CPU로 1분 남짓).
 
     python3 act1-foundations/ch06-atari-environment/images/make_figures.py
 
@@ -453,6 +453,8 @@ def fig07_state_count(ts, again, n_distinct):
     ax.set_xlim(1, 3e5)
     ax.set_yticks(ypos)
     ax.set_yticklabels(labels, fontsize=10)
+    for lab in ax.get_yticklabels():
+        lab.set_linespacing(1.5)                    # 윗줄 글자와 $256^{7056}$의 위첨자가 겹치지 않게
     for y, d in zip(ypos, digits):
         ax.text(d * 1.25, y, f"{d:,}자리 수", va="center", fontsize=10.5)
     ax.set_xlabel("가짓수를 적는 데 필요한 자릿수 (로그 눈금)")

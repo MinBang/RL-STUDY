@@ -1549,7 +1549,7 @@
 <li><strong>앞선 내용</strong>: <a href="../ch01-what-is-rl/">1.1</a>의 보상, 정책, 행동마다 매긴 점수(Q 추정값)와 탐욕 선택. <a href="../ch02-gridworld-and-mdp/">1.2</a>의 빙판길 지도(출발 S, 얼음 F, 구멍 H, 목표 G), 칸 번호, 행동 네 개, 전이 규칙 <span class="arithmatex">\(s' = f(s, a)\)</span>(벽 쪽으로 가면 제자리, 구멍이나 목표에 닿으면 판이 끝남), 기준 한 판, 결정론적 정책과 무작위 정책, 종료와 잘림(최대 100걸음), 마르코프 결정 과정(MDP).</li>
 <li><strong>수학</strong> (<a href="https://github.com/MinBang/LLM-STUDY/tree/main/act0-math">LLM-STUDY 0막</a>): 거듭제곱(<a href="https://github.com/MinBang/LLM-STUDY/tree/main/act0-math/ch04-exponents-and-logs">0.4</a>), 평균과 기댓값(<a href="https://github.com/MinBang/LLM-STUDY/tree/main/act0-math/ch06-probability">0.6</a>의 5절).</li>
 </ul>
-<p>칸은 1.2처럼 번호로 부릅니다. 왼쪽 위 출발 칸이 0이고, 줄을 바꿔 가며 세어 오른쪽 아래 목표 칸이 15입니다(0 1 2 3 / 4 5 6 7 / 8 9 10 11 / 12 13 14 15). 구멍은 5, 7, 11, 12번 칸입니다. 이 장의 빙판길은 모두 <strong>미끄럽지 않은 길</strong>입니다. 보리는 내디딘 방향으로 정확히 한 칸 갑니다. 손계산에 쓸 0.9의 거듭제곱을 미리 적어 둡니다.</p>
+<p>칸은 1.2처럼 번호로 부릅니다. 왼쪽 위 출발 칸이 0이고, 줄을 바꿔 가며 세어 오른쪽 아래 목표 칸이 15입니다(0 1 2 3 / 4 5 6 7 / 8 9 10 11 / 12 13 14 15). 구멍은 5, 7, 11, 12번 칸입니다. 수식 안의 행동은 1.2처럼 화살표로 적습니다(<span class="arithmatex">\(\leftarrow\)</span> 왼쪽, <span class="arithmatex">\(\downarrow\)</span> 아래, <span class="arithmatex">\(\rightarrow\)</span> 오른쪽, <span class="arithmatex">\(\uparrow\)</span> 위). 이 장의 빙판길은 모두 <strong>미끄럽지 않은 길</strong>입니다. 보리는 내디딘 방향으로 정확히 한 칸 갑니다. 손계산에 쓸 0.9의 거듭제곱을 미리 적어 둡니다.</p>
 <table>
 <thead>
 <tr>
@@ -1732,7 +1732,7 @@ G_t = r_t + \gamma r_{t+1} + \gamma^2 r_{t+2} + \cdots = r_t + \gamma G_{t+1}
 </details>
 <h2 id="5-가치-함수--칸마다-세운-표지판">5. 가치 함수 — 칸마다 세운 표지판<a class="headerlink" href="#5-가치-함수--칸마다-세운-표지판" title="Permanent link">&para;</a></h2>
 <p>리턴은 '한 판의 한 걸음'에 붙는 점수입니다. 그런데 우리가 알고 싶은 것은 '이 칸이 얼마나 좋은가'입니다. 칸에 점수를 붙이려면 그 칸에서 출발해 어떻게 걸을지, 곧 정책을 정해야 합니다. 같은 칸이라도 목표 쪽으로 걷는 보리와 벽만 미는 보리의 앞날은 다르기 때문입니다.</p>
-<p>'칸 <span class="arithmatex">\(s\)</span>에서 출발해 정책 <span class="arithmatex">\(\pi\)</span>대로 걸을 때 받는 리턴'을 그 칸의 <strong>상태 가치</strong>(state value)라고 합니다. 첫 행동까지 정해 두면 1.1에서 본 <strong>행동 가치</strong>가 됩니다. 칸마다 값을 하나씩 주는 함수라는 뜻에서 둘을 <strong>가치 함수</strong>(value function)라고 부릅니다. 비유의 표지판이 상태 가치이고, 표지판 아래에 '왼쪽으로 가면 얼마, 아래로 가면 얼마'를 적은 작은 팻말 네 개가 행동 가치입니다.</p>
+<p>'칸 <span class="arithmatex">\(s\)</span>에서 출발해 정책 <span class="arithmatex">\(\pi\)</span>대로 걸을 때 받는 리턴'을 그 칸의 <strong>상태 가치</strong>(state value)라고 합니다. 첫 행동까지 정해 두면 1.1에서 본 <strong>행동 가치</strong>가 됩니다. 칸마다(행동 가치는 칸과 행동의 짝마다) 값을 하나씩 주는 함수라는 뜻에서 둘을 <strong>가치 함수</strong>(value function)라고 부릅니다. 비유의 표지판이 상태 가치이고, 표지판 아래에 '왼쪽으로 가면 얼마, 아래로 가면 얼마'를 적은 작은 팻말 네 개가 행동 가치입니다.</p>
 <p>정책이 같은 칸에서 행동을 무작위로 고르면, 같은 칸에서 출발해도 판마다 리턴이 다릅니다. 그때는 리턴의 평균, 곧 1.1의 '잠깐, 수학'에서 본 <strong>기댓값</strong>(확률을 무게로 한 평균, <span class="arithmatex">\(\mathbb{E}\)</span>)을 가치로 삼습니다.</p>
 <p><strong>핵심 수식 ② — 가치 함수</strong></p>
 <p><strong>① 수식</strong></p>
@@ -1747,7 +1747,7 @@ V^{\pi}(s) = \mathbb{E}_{\pi}\left[\, G_t \mid s_t = s \,\right], \qquad Q^{\pi}
 <li><span class="arithmatex">\(Q^{\pi}(s, a)\)</span>: 칸 <span class="arithmatex">\(s\)</span>에서 첫 행동만 <span class="arithmatex">\(a\)</span>로 정하고, 그다음부터 <span class="arithmatex">\(\pi\)</span>를 따를 때의 행동 가치. 1.1의 'Q 값'과 같은 글자입니다. 1.1의 Q는 상태가 하나뿐인 세상의 행동 가치였습니다.</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "칸 <span class="arithmatex">\(s\)</span>에서 출발해 정책 <span class="arithmatex">\(\pi\)</span>대로 걸을 때 받는 리턴(정책이 무작위로 고르면 그 평균)이 <span class="arithmatex">\(V^{\pi}(s)\)</span>이다. 첫걸음만 <span class="arithmatex">\(a\)</span>로 정해 두면 <span class="arithmatex">\(Q^{\pi}(s, a)\)</span>이다."</p>
-<p><strong>④ 숫자 예시</strong> — 미끄럽지 않은 길에서 정책도 칸마다 행동 하나를 정해 두면(결정론적 정책), 한 칸에서 출발할 수 있는 판은 딱 하나입니다. 그래서 <strong>가치는 그 한 판의 리턴</strong>입니다. 아래 그림의 정책 <span class="arithmatex">\(\pi_A\)</span>로 9번 칸에서 출발하면 9 → 13 → 14 → 15, 3걸음이므로 <span class="arithmatex">\(V^{\pi_A}(9) = 0.9^2 = 0.81\)</span>입니다. 첫걸음만 왼쪽으로 바꾸면 9 → 8 → 9 → 13 → 14 → 15, 5걸음이므로 <span class="arithmatex">\(Q^{\pi_A}(9, \text{왼쪽}) = 0.9^4 = 0.6561\)</span>입니다. 위는 5번 구멍이라 <span class="arithmatex">\(Q^{\pi_A}(9, \text{위}) = 0\)</span>입니다.</p>
+<p><strong>④ 숫자 예시</strong> — 미끄럽지 않은 길에서 정책도 칸마다 행동 하나를 정해 두면(결정론적 정책), 한 칸에서 출발할 수 있는 판은 딱 하나입니다. 그래서 <strong>가치는 그 한 판의 리턴</strong>입니다. 아래 그림의 정책 <span class="arithmatex">\(\pi_A\)</span>로 9번 칸에서 출발하면 9 → 13 → 14 → 15, 3걸음이므로 <span class="arithmatex">\(V^{\pi_A}(9) = 0.9^2 = 0.81\)</span>입니다. 첫걸음만 왼쪽으로 바꾸면 9 → 8 → 9 → 13 → 14 → 15, 5걸음이므로 <span class="arithmatex">\(Q^{\pi_A}(9, {\leftarrow}) = 0.9^4 = 0.6561\)</span>입니다. 위는 5번 구멍이라 <span class="arithmatex">\(Q^{\pi_A}(9, {\uparrow}) = 0\)</span>입니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">V</span> <span class="o">=</span> <span class="n">policy_evaluation</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">probs</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>    <span class="c1"># probs[s, a] = 정책이 칸 s에서 행동 a를 고를 확률. 방법은 7절</span>
 </code></pre></div>
@@ -2088,7 +2088,7 @@ V_{k+1}(s) = \max_{a}\, \big[\, r(s, a) + \gamma\, V_{k}\big(f(s, a)\big) \,\big
 <tr>
 <td>②</td>
 <td><span class="arithmatex">\(V^{\pi}(s) = \mathbb{E}_{\pi}[G_t \mid s_t = s]\)</span>, <span class="arithmatex">\(Q^{\pi}(s, a) = \mathbb{E}_{\pi}[G_t \mid s_t = s, a_t = a]\)</span></td>
-<td>가치는 그 칸(과 첫 행동)에서 출발한 리턴. 결정론적 길과 결정론적 정책이면 그 한 판의 리턴이다</td>
+<td>가치는 그 칸(과 첫 행동)에서 출발한 리턴의 기댓값. 결정론적 길과 결정론적 정책이면 그 한 판의 리턴이다</td>
 </tr>
 <tr>
 <td>③</td>
@@ -2112,7 +2112,7 @@ V_{k+1}(s) = \max_{a}\, \big[\, r(s, a) + \gamma\, V_{k}\big(f(s, a)\big) \,\big
 <li>보상이 1, 0, 1인 3걸음 판이 있습니다(중간에도 보상이 나오는 과제). <span class="arithmatex">\(\gamma = 0.9\)</span>일 때 <span class="arithmatex">\(G_2\)</span>, <span class="arithmatex">\(G_1\)</span>, <span class="arithmatex">\(G_0\)</span>은 각각 얼마일까요?</li>
 <li>매 걸음 보상 1을 끝없이 받는 과제에서 <span class="arithmatex">\(\gamma = 0.9\)</span>이면 리턴은 얼마일까요? <span class="arithmatex">\(\gamma = 1\)</span>이면 어떤 문제가 생길까요?</li>
 <li>무작위 정책의 9번 칸 가치는 0.0576입니다. 벨만 기대 방정식으로 맞는지 확인해 보세요. 9번 칸의 왼쪽은 8번 칸(0.0187), 아래는 13번 칸(0.1304), 오른쪽은 10번 칸(0.1070), 위는 5번 구멍입니다(<span class="arithmatex">\(\gamma = 0.9\)</span>).</li>
-<li>최적 가치로 <span class="arithmatex">\(Q^{*}(6, \text{위})\)</span>와 <span class="arithmatex">\(Q^{*}(6, \text{왼쪽})\)</span>을 계산해 보세요(<span class="arithmatex">\(\gamma = 0.9\)</span>, <span class="arithmatex">\(V^{*}(2) = 0.729\)</span>). 6번 칸의 최적 행동은 무엇일까요?</li>
+<li>최적 가치로 <span class="arithmatex">\(Q^{*}(6, {\uparrow})\)</span>와 <span class="arithmatex">\(Q^{*}(6, {\leftarrow})\)</span>을 계산해 보세요(<span class="arithmatex">\(\gamma = 0.9\)</span>, <span class="arithmatex">\(V^{*}(2) = 0.729\)</span>). 6번 칸의 최적 행동은 무엇일까요?</li>
 <li>미끄럽지 않은 길에서 결정론적 정책의 가치가 0인 칸은 어떤 칸일까요? 예를 두 가지 들어 보세요.</li>
 <li>어떤 정책 <span class="arithmatex">\(\pi\)</span>를 평가하고 그 Q에 대한 탐욕 정책을 만들었더니 <span class="arithmatex">\(\pi\)</span>와 똑같았습니다. 무엇을 알 수 있을까요?</li>
 </ol>
@@ -2122,7 +2122,7 @@ V_{k+1}(s) = \max_{a}\, \big[\, r(s, a) + \gamma\, V_{k}\big(f(s, a)\big) \,\big
 <li>끝에서부터 정산합니다. <span class="arithmatex">\(G_2 = 1\)</span>, <span class="arithmatex">\(G_1 = 0 + 0.9 \times 1 = 0.9\)</span>, <span class="arithmatex">\(G_0 = 1 + 0.9 \times 0.9 = 1.81\)</span>입니다. 첫걸음의 보상 1은 깎이지 않고 그대로 더해집니다.</li>
 <li>등비급수의 합 <span class="arithmatex">\(1/(1 - 0.9) = 10\)</span>입니다. <span class="arithmatex">\(\gamma = 1\)</span>이면 리턴이 끝없이 커져서, 매 걸음 1을 받는 정책과 매 걸음 2를 받는 정책이 둘 다 무한대가 되어 비교할 수 없습니다.</li>
 <li>네 행동이 1/4씩이고 위는 구멍이라 0입니다. <span class="arithmatex">\(\frac{1}{4} \times 0.9 \times (0.0187 + 0.1304 + 0.1070) = \frac{1}{4} \times 0.9 \times 0.2561 = \frac{1}{4} \times 0.23049 \approx 0.0576\)</span>으로 맞습니다.</li>
-<li>위는 2번 칸이라 <span class="arithmatex">\(Q^{*}(6, \text{위}) = 0 + 0.9 \times 0.729 = 0.6561\)</span>입니다. 왼쪽은 5번 구멍이라 <span class="arithmatex">\(Q^{*}(6, \text{왼쪽}) = 0\)</span>입니다(오른쪽도 7번 구멍이라 0). 아래는 10번 칸이라 <span class="arithmatex">\(0.9 \times 0.9 = 0.81\)</span>로 가장 크므로, 최적 행동은 '아래'입니다.</li>
+<li>위는 2번 칸이라 <span class="arithmatex">\(Q^{*}(6, {\uparrow}) = 0 + 0.9 \times 0.729 = 0.6561\)</span>입니다. 왼쪽은 5번 구멍이라 <span class="arithmatex">\(Q^{*}(6, {\leftarrow}) = 0\)</span>입니다(오른쪽도 7번 구멍이라 0). 아래는 10번 칸이라 <span class="arithmatex">\(0.9 \times 0.9 = 0.81\)</span>로 가장 크므로, 최적 행동은 '아래'입니다.</li>
 <li>목표에 영영 닿지 못하는 칸입니다. 화살표를 따라가면 구멍에 빠지는 칸(예: 4번 칸에서 '오른쪽'), 벽만 밀어 제자리를 맴도는 칸(예: 그림 4의 3번 칸 '위'), 두 칸을 끝없이 오가는 칸(예: 0번 칸 '아래'와 4번 칸 '위')이 그렇습니다. 판이 100걸음에서 잘려도 받은 보상이 없으니 리턴이 0입니다.</li>
 <li>탐욕 선택의 값이 곧 자기 값이라는 뜻이므로, <span class="arithmatex">\(\pi\)</span>의 가치가 벨만 최적 방정식을 만족합니다. 그래서 <span class="arithmatex">\(\pi\)</span>가 최적 정책이고 그 가치가 최적 가치입니다. 정책 반복이 멈추는 조건이 이것입니다(9절의 2라운드).</li>
 </ol>

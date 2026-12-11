@@ -656,7 +656,7 @@ def fig06_q_table_by_hand(snaps):
     fig, axes = plt.subplots(2, 4, figsize=(15.0, 8.9), gridspec_kw={"wspace": 0.06, "hspace": 0.3})
     for ax, (ep, ok, n, traj, changed, Q) in zip(axes.flat, snaps):
         hl = [(s, a) for s, a, _, _ in changed]
-        draw_qtable(ax, Q, highlight=hl, zeros=False)
+        draw_qtable(ax, Q, highlight=hl, zeros=False, fs=6.5)   # 0.59049·0.729가 삼각형 테두리에 닿지 않게
         s, a, old, new = changed[0]
         res = "성공" if ok else "구멍에 빠짐"
         ax.set_title(f"판 {ep} ({n}걸음, {res})", fontsize=11.2, pad=20, color=INK if ok else ACCENT)

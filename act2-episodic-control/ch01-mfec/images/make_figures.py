@@ -309,7 +309,8 @@ def fig01_notebook(plt):
         hit = i in near
         ax.scatter([x], [y], s=260, marker="s", color=PURPLE_L if hit else "white", edgecolor=PURPLE if hit else GRAY,
                    lw=1.6, zorder=2)
-        ax.text(x, y - 0.38, f"{s}점", ha="center", va="center", fontsize=9.5, color=INK)
+        ax.text(x, y - 0.38, f"{s}점", ha="center", va="center", fontsize=9.5, color=INK, zorder=4,
+                bbox=dict(fc="#fafafa", ec="none", pad=0.6))
     ax.scatter([new[0]], [new[1]], s=380, marker="*", color=PURPLE, zorder=3)
     ax.text(new[0] - 0.25, new[1] + 0.25, "처음 가 본 동네", ha="right", fontsize=10, color=PURPLE, weight="bold")
     vals = [places[i][2] for i in near]
@@ -472,7 +473,7 @@ def fig11_code_map(plt):
     # 오른쪽: rlstudy (같은 일을 하는 저장소 쪽 이름을 함께 적는다)
     mine = [(4.6, "mfec.py  ActionMemory", "↔ qec_table.py  LRU_KNN (행동 하나의 기억)"),
             (3.4, "mfec.py  MFEC · play_episode", "↔ agent.py  MFECAgent,  trainer.py  루프"),
-            (2.2, "knn.py", "↔ embedding.py  RandomProjection, 이웃 찾기"),
+            (2.2, "knn.py", "↔ embedding.py RandomProjection, qec_table.py 이웃 찾기"),
             (1.0, "atari.py  AtariEnv", "↔ envs/atari.py  AtariEnv (줄인 것)")]
     for y, f, d in mine:
         box(ax, 7.9, y, 4.5, 0.95, "", fc=PURPLE_L, ec=PURPLE)
@@ -762,7 +763,8 @@ def fig10_short_run(plt):
     rr = np.convolve(dr, np.ones(k), "valid")
     ax.plot(x[k - 1:], rr / ru * 100, color=PURPLE, lw=1, alpha=0.6, label=f"최근 {k}판(목숨 하나 = 한 판)")
     ax.axhline(50, color=TEAL, ls="--", lw=1.2)
-    ax.text(x[0], 52, "논문: 약 50% (Ms. Pac-Man)", fontsize=9, color=INK)
+    ax.text(x[0], 52, "논문: 약 50% (Ms. Pac-Man)", fontsize=9, color=INK, zorder=5,
+            bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
     ax.set_ylim(0, 80)
     ax.set_xlabel("학습한 프레임 수 (천)")
     ax.set_ylabel("이미 적혀 있던 (상태, 행동) 비율 (%)")

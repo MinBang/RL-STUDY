@@ -83,7 +83,8 @@ def milestone(current):
         arrow(ax, (X0 - 0.28, y + H / 2), (X0 - 0.01, y + H / 2), color="#d6d6d6")
     ready_total = sum(READY.values())
     pos = [n for n in ORDER if READY[n]].index(current) + 1
-    for x, fc, ec, t, ls in [(X0, DATA_SOFT, DATA, "지나온 장", "-"), (X0 + 1.45, DATA, DATA, "지금 이 장", "-"),
+    cur_ec = next(ec for _, _, ec, _, chs in COURSE if any(n == current for n, _, _ in chs))   # 지금 장이 속한 막의 색
+    for x, fc, ec, t, ls in [(X0, DATA_SOFT, DATA, "지나온 장", "-"), (X0 + 1.45, cur_ec, cur_ec, "지금 이 장", "-"),
                              (X0 + 2.95, "white", FUT_EC, "앞으로 갈 장", "-"), (X0 + 4.6, "white", FUT_EC, "준비 중", (0, (3, 2)))]:
         ax.add_patch(FancyBboxPatch((x, -0.62), 0.28, 0.2, boxstyle="round,pad=0,rounding_size=0.04", fc=fc, ec=ec, lw=1.0, ls=ls))
         ax.text(x + 0.36, -0.52, t, fontsize=10.5, va="center", color=INK_2)

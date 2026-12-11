@@ -1,10 +1,13 @@
 """PDF 앞쪽(표지, 저자와 이 자료에 대하여, 차례)의 HTML. build_pdf.py가 쓴다.
 
-표지 그림은 1막 내내 건너는 빙판길(FrozenLake 4×4)입니다. 강아지 보리가 구멍을 피해 출발 칸에서 목표까지
-걸어간 발자국을 남기고, 둘레에는 강의에 나오는 기호(γ, π, ε, Q, G, max)가 흩어져 있습니다.
+표지 그림은 1막 내내 건너는 빙판길(FrozenLake 4×4)입니다. 자매 강의 LLM-STUDY와 함께 쓰는 마스코트 참새가
+구멍을 피해 출발 칸에서 목표까지 깡충깡충 뛰어간 발자국을 남기고, 호숫가에 내려서서 지나온 길을 돌아봅니다.
+둘레에는 강의에 나오는 기호(γ, π, ε, Q, G, max)가 흩어져 있습니다.
 """
+import base64
 import math
 from html import escape
+from pathlib import Path
 
 BOOK = "강화학습 첫걸음"
 TAGLINE = "보상에서 기억까지"
@@ -20,65 +23,82 @@ ICE, HOLE, GOAL = "#e3f0fb", "#2f3640", "#00b894"
 
 
 # ------------------------------------------------------------------ 표지 그림
-def _paw(x, y, angle, size=1.0, color=DATA, opacity=0.9):
-    """발자국 하나: 큰 발바닥 하나와 발가락 넷. angle은 걸어가는 방향(도, 0 = 오른쪽)."""
+# 참새는 자매 강의 LLM-STUDY와 함께 쓰는 마스코트다(저자의 시안을 잘라 배경을 투명하게 만든 그림,
+# tools/pdf_assets/cover_sparrow.png, 원본 782×950, 왼쪽을 본다). 참새는 두 발을 모아 깡충깡충 뛰므로
+# 발자국이 두 개씩 나란히 찍힌다. 빙판길을 S에서 G까지 건너 호숫가에 내려선 뒤 지나온 길을 돌아보는 장면.
+ART = Path(__file__).resolve().parent / "pdf_assets" / "cover_sparrow.png"
+TRACK = "#6b3f22"
+
+
+def _bird_foot(x, y, angle, size=1.0):
+    """새 발자국 하나: 앞으로 뻗은 발가락 셋과 뒤로 난 발가락 하나. angle은 나아가는 방향(도, 0 = 오른쪽)."""
     r = math.radians(angle)
-    def pt(dx, dy):     # 발자국 좌표계(앞쪽 = +dx)를 그림 좌표로
+    def pt(dx, dy):
         return x + (dx * math.cos(r) - dy * math.sin(r)) * size, y + (dx * math.sin(r) + dy * math.cos(r)) * size
-    parts = []
-    cx, cy = pt(-2, 0)
-    parts.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{6.2 * size:.1f}" ry="{5.2 * size:.1f}" '
-                 f'transform="rotate({angle} {cx:.1f} {cy:.1f})"/>')
-    for dx, dy in ((6.5, -6.5), (9, -2.2), (9, 2.2), (6.5, 6.5)):
-        tx, ty = pt(dx, dy)
-        parts.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{2.3 * size:.1f}"/>')
-    return f'<g fill="{color}" opacity="{opacity}">' + "".join(parts) + "</g>"
+    toes = [(10, 0), (7.6, -4.4), (7.6, 4.4), (-5.5, 0)]
+    d = "".join(f"M{x:.1f},{y:.1f} L{px:.1f},{py:.1f} " for px, py in (pt(*t) for t in toes))
+    return d
+
+
+def _hop(x, y, angle, size=1.0):
+    """한 번 뛴 자리: 두 발이 나란히 찍힌다."""
+    r = math.radians(angle)
+    nx, ny = -math.sin(r) * 7.5 * size, math.cos(r) * 7.5 * size
+    return _bird_foot(x + nx, y + ny, angle - 6, size) + _bird_foot(x - nx, y - ny, angle + 6, size)
 
 
 def lake_svg():
-    """빙판길 4×4: 구멍 네 개, 출발 S, 목표 G. 보리의 발자국이 0→4→8→9→13→14→15 칸을 따라간다."""
-    x0, y0, t, g = 232, 34, 92, 8
+    """빙판길 4×4: 구멍 네 개, 출발 S, 목표 G. 참새의 발자국이 0→4→8→9→13→14→15 칸을 지나 호숫가로 이어지고,
+    호숫가에 내려선 참새가 지나온 빙판길을 돌아본다."""
+    x0, y0, t, g = 34, 42, 84, 8
     holes = {5, 7, 11, 12}
     cells = []
     for i in range(16):
         r, c = divmod(i, 4)
         x, y = x0 + c * (t + g), y0 + r * (t + g)
         if i in holes:
-            cells.append(f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="12" fill="{ICE}"/>'
-                         f'<ellipse cx="{x + t / 2}" cy="{y + t / 2 + 4}" rx="30" ry="22" fill="{HOLE}"/>'
-                         f'<ellipse cx="{x + t / 2}" cy="{y + t / 2}" rx="30" ry="18" fill="#3d4654"/>')
+            cells.append(f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="11" fill="{ICE}"/>'
+                         f'<ellipse cx="{x + t / 2}" cy="{y + t / 2 + 4}" rx="27" ry="20" fill="{HOLE}"/>'
+                         f'<ellipse cx="{x + t / 2}" cy="{y + t / 2}" rx="27" ry="16" fill="#3d4654"/>')
         elif i == 15:
-            cells.append(f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="12" fill="{GOAL}"/>'
-                         f'<text x="{x + t / 2}" y="{y + t / 2 + 14}" text-anchor="middle" font-family="PDFSerif, serif" '
-                         f'font-size="40" font-weight="800" fill="white">G</text>')
+            cells.append(f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="11" fill="{GOAL}"/>'
+                         f'<text x="{x + t / 2}" y="{y + t / 2 + 13}" text-anchor="middle" font-family="PDFSerif, serif" '
+                         f'font-size="36" font-weight="800" fill="white">G</text>')
         else:
             fill = "#ececec" if i == 0 else ICE
-            cells.append(f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="12" fill="{fill}"/>')
-            # 얼음의 반짝임 두 줄
-            cells.append(f'<path d="M{x + 16},{y + 26} l14,-10 M{x + 22},{y + 34} l8,-6" stroke="white" stroke-width="4" '
+            cells.append(f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="11" fill="{fill}"/>')
+            cells.append(f'<path d="M{x + 15},{y + 24} l13,-9 M{x + 20},{y + 31} l7,-5" stroke="white" stroke-width="4" '
                          f'stroke-linecap="round" opacity="0.9"/>')
             if i == 0:
-                cells.append(f'<text x="{x + t / 2}" y="{y + t / 2 + 14}" text-anchor="middle" font-family="PDFSerif, serif" '
-                             f'font-size="40" font-weight="800" fill="#8a8a8a">S</text>')
+                cells.append(f'<text x="{x + t / 2}" y="{y + t / 2 + 13}" text-anchor="middle" font-family="PDFSerif, serif" '
+                             f'font-size="36" font-weight="800" fill="#8a8a8a">S</text>')
     centers = {i: (x0 + (i % 4) * (t + g) + t / 2, y0 + (i // 4) * (t + g) + t / 2) for i in range(16)}
-    path = [0, 4, 8, 9, 13, 14, 15]
-    paws = []
-    for a, b in zip(path, path[1:]):
-        (xa, ya), (xb, yb) = centers[a], centers[b]
-        ang = math.degrees(math.atan2(yb - ya, xb - xa))
-        for k, frac in enumerate((0.3, 0.55, 0.8)):
-            side = 7 if k % 2 == 0 else -7
-            nx, ny = -math.sin(math.radians(ang)) * side, math.cos(math.radians(ang)) * side
-            paws.append(_paw(xa + (xb - xa) * frac + nx, ya + (yb - ya) * frac + ny, ang, 0.95))
-    symbols = [("γ", 60, 110, 40), ("π", 150, 64, 30), ("Q(s, a)", 30, 220, 24), ("ε", 168, 182, 28),
-               ("G", 74, 312, 30), ("max", 140, 268, 22), ("r", 196, 360, 22), ("V", 40, 400, 26)]
+    gx, gy = x0 + 3 * (t + g), y0 + 3 * (t + g)                 # 목표 칸의 왼쪽 위
+    legs = [[centers[i] for i in (0, 4, 8, 9, 13, 14)] + [(gx - 4, gy + t / 2)],   # 빙판 위: S → … → G 앞까지
+            [(gx + t - 6, gy + t - 4), (472, 452)]]                                # G를 지나 호숫가의 참새 발치까지
+    d = ""
+    for pts in legs:
+        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+            ang = math.degrees(math.atan2(yb - ya, xb - xa))
+            n = max(1, round(math.hypot(xb - xa, yb - ya) / 40))
+            for k in range(n):
+                frac = (k + 0.5) / n
+                d += _hop(xa + (xb - xa) * frac, ya + (yb - ya) * frac, ang, 1.0)
+    tracks = (f'<path d="{d}" fill="none" stroke="{TRACK}" stroke-width="2.4" stroke-linecap="round" '
+              f'stroke-linejoin="round" opacity="0.82"/>')
+    symbols = [("γ", 452, 70, 40), ("π", 560, 48, 30), ("Q(s, a)", 520, 112, 24), ("ε", 606, 160, 28),
+               ("G", 440, 168, 26), ("max", 470, 224, 20), ("r", 610, 236, 22), ("V", 596, 92, 24)]
     sym = "".join(f'<text x="{x}" y="{y}" font-size="{fs}" font-style="italic">{escape(tx)}</text>' for tx, x, y, fs in symbols)
+    data = base64.b64encode(ART.read_bytes()).decode()
+    # 참새: 너비 190으로 줄여(높이 231) 발끝이 (462, 452) 근처에 오도록 놓는다.
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" width="100%">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 480" width="100%">
   <g font-family="PDFSerif, serif" fill="#a1968a" opacity="0.85">{sym}</g>
-  <rect x="220" y="22" width="408" height="408" rx="20" fill="#f9fcff" stroke="#d7e6f4" stroke-width="2"/>
+  <rect x="22" y="30" width="388" height="388" rx="18" fill="#f9fcff" stroke="#d7e6f4" stroke-width="2"/>
   {"".join(cells)}
-  {"".join(paws)}
+  {tracks}
+  <ellipse cx="530" cy="462" rx="92" ry="9" fill="#e7dfd1"/>
+  <image x="430" y="236" width="190" height="231" xlink:href="data:image/png;base64,{data}"/>
 </svg>"""
 
 
@@ -162,7 +182,7 @@ def about_html(edition):
         <p>AI가 작성한 자료이므로 틀린 설명이나 어색한 문장이 있을 수 있습니다. 잘못된 곳을 발견하면 저장소의 이슈로 알려 주세요.</p>
         <table><tr><td>GitHub 저장소</td><td><a href="{REPO_URL}">{REPO_URL}</a></td></tr></table>
       </section>
-      <p class="small" style="position:absolute; bottom:18mm; left:24mm;">{edition} 판 · 이 PDF는 웹사이트의 내용을 그대로 옮긴 것입니다. 표지는 1막의 빙판길을 건넌 강아지 보리의 발자국입니다.</p>
+      <p class="small" style="position:absolute; bottom:18mm; left:24mm;">{edition} 판 · 이 PDF는 웹사이트의 내용을 그대로 옮긴 것입니다. 표지의 참새는 자매 강의 LLM-STUDY와 함께 쓰는 마스코트로, 저자의 시안을 바탕으로 했습니다. 빙판길에 찍힌 것은 참새가 깡충깡충 뛰어 건넌 발자국입니다.</p>
     </div>"""
     return _page(body, css)
 

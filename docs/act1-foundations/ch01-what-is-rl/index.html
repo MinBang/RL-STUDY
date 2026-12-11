@@ -1588,9 +1588,9 @@
 </tr>
 </tbody>
 </table>
-<p>강화학습은 세 갈래 생각이 만난 자리에 있습니다. 첫째는 동물이 어떻게 배우는지를 연구한 심리학입니다. 손다이크(Thorndike)는 1898년 고양이를 '문제 상자'에 넣고 빠져나오는 시간을 쟀습니다. 고양이는 이것저것 해 보다가 우연히 걸쇠를 건드려 밖으로 나와 먹이를 먹었고, 되풀이할수록 더 빨리 나왔습니다. 손다이크는 이것을 "만족스러운 결과가 따른 행동은 그 상황과 더 단단히 이어져 다시 일어나기 쉽다"로 정리했습니다. 이것이 <strong>효과의 법칙</strong>(law of effect)입니다. 스키너(Skinner)는 1938년 보상으로 행동을 빚는 실험을 <strong>조작적 조건화</strong>(operant conditioning)로 체계화했습니다. 보리의 훈련이 바로 이것입니다.</p>
+<p>강화학습은 세 갈래 생각이 만난 자리에 있습니다. 첫째는 동물이 어떻게 배우는지를 연구한 심리학입니다. 손다이크(Thorndike)는 1898년 고양이를 '문제 상자'에 넣고 빠져나오는 시간을 쟀습니다. 고양이는 이것저것 해 보다가 우연히 걸쇠를 건드려 밖으로 나와 먹이를 먹었고, 되풀이할수록 더 빨리 나왔습니다. 손다이크는 1911년 책에서 이것을 "만족스러운 결과가 따른 행동은 그 상황과 더 단단히 이어져 다시 일어나기 쉽다"로 정리했습니다. 이것이 <strong>효과의 법칙</strong>(law of effect)입니다. 스키너(Skinner)는 1938년 보상으로 행동을 빚는 실험을 <strong>조작적 조건화</strong>(operant conditioning)로 체계화했습니다. 보리의 훈련이 바로 이것입니다.</p>
 <p>둘째는 모르는 확률 앞에서 무엇을 고를지 따지는 수학입니다. 톰프슨(Thompson)은 1933년 두 치료법 가운데 어느 쪽이 나은지 모르는 채로 다음 환자에게 무엇을 쓸지를 다뤘습니다. 로빈스(Robbins)는 1952년 앞의 결과를 보며 다음에 무엇을 시험할지 정하는 실험 설계를 다뤘습니다. 이 장의 4~7절에서 푸는 <strong>멀티암드 밴딧</strong> 문제가 여기서 나왔습니다.</p>
-<p>셋째는 컴퓨터 과학입니다. 새뮤얼(Samuel)이 1959년에 만든 체커 프로그램은 스스로 둔 대국의 결과로 판세를 평가하는 법을 고쳐 가며, 만든 사람보다 체커를 잘 두도록 배울 수 있음을 보였습니다. 서튼(Sutton)과 바르토(Barto)는 이 세 갈래를 에이전트, 환경, 보상, 가치라는 하나의 언어로 묶어 1998년에 교과서로 냈고, 이 강의의 용어도 대부분 그 책을 따릅니다. 그 언어에 깊은 신경망을 더한 DQN(2013/2015)이 아타리 게임을 화면만 보고 배우면서 오늘날의 강화학습이 시작되었습니다(8절).</p>
+<p>셋째는 컴퓨터 과학입니다. 새뮤얼(Samuel)이 1959년 논문으로 발표한 체커 프로그램은 스스로 둔 대국의 결과로 판세를 평가하는 법을 고쳐 가며, 만든 사람보다 체커를 잘 두도록 배울 수 있음을 보였습니다. 서튼(Sutton)과 바르토(Barto)는 이 세 갈래를 에이전트, 환경, 보상, 가치라는 하나의 언어로 묶어 1998년에 교과서로 냈고, 이 강의의 용어도 대부분 그 책을 따릅니다. 그 언어에 깊은 신경망을 더한 DQN(2013/2015)이 아타리 게임을 화면만 보고 배우면서, 강화학습은 오늘날처럼 널리 주목받기 시작했습니다(8절).</p>
 <p>이 장은 책의 출발점입니다. 1막의 나머지 다섯 장은 이 장이 남긴 문제, 곧 <strong>상태가 있고 보상이 늦게 오는 세상</strong>에서 배우는 도구를 하나씩 갖춥니다. 1.2~1.4는 내디딘 대로 가는 미끄럽지 않은 빙판길에서 한 흐름을 끝까지 가고, 1.5는 미끄러운 빙판길로, 1.6은 게임 화면으로 무대를 넓힙니다. 2막은 이 장 끝에서 던지는 질문 "몇 판 만에 배우는가?"에 답합니다.</p>
 <h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1741,7 +1741,7 @@ q(a) = \mathbb{E}[\, r \mid a \,], \qquad Q(a) = \frac{r_1 + r_2 + \cdots + r_{N
 <li><span class="arithmatex">\(N(a)\)</span>: 지금까지 통 <span class="arithmatex">\(a\)</span>를 고른 횟수.</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "행동의 가치는 그 행동으로 평균 얼마를 받느냐이다. 참값 <span class="arithmatex">\(q\)</span>를 모르니, 지금까지 받은 보상의 평균 <span class="arithmatex">\(Q\)</span>로 어림한다."</p>
-<p><strong>④ 숫자 예시</strong> — 참값은 <span class="arithmatex">\(q(A) = 0.2\)</span>, <span class="arithmatex">\(q(B) = 0.5\)</span>, <span class="arithmatex">\(q(C) = 0.8\)</span>입니다. 보리가 통 C를 10번 눌러 간식을 8번 받았다면 <span class="arithmatex">\(Q(C) = 8/10 = 0.8\)</span>로 참값과 같습니다. 3번 눌러 1번 받았다면 <span class="arithmatex">\(Q(C) = 0.33\)</span>으로, 통 B의 참값보다도 낮게 보입니다. 적게 해 볼수록 추정값은 운에 크게 흔들립니다. 늘 통 C만 누르면 한 번에 평균 0.8개를 받고, 아무 통이나 누르면 <span class="arithmatex">\((0.2 + 0.5 + 0.8)/3 = 0.5\)</span>개를 받습니다. 이 실험의 성적은 0.5와 0.8 사이에서 매겨집니다.</p>
+<p><strong>④ 숫자 예시</strong> — 참값은 <span class="arithmatex">\(q(A) = 0.2\)</span>, <span class="arithmatex">\(q(B) = 0.5\)</span>, <span class="arithmatex">\(q(C) = 0.8\)</span>입니다. 보리가 통 C를 10번 눌러 간식을 8번 받았다면 <span class="arithmatex">\(Q(C) = 8/10 = 0.8\)</span>로 참값과 같습니다. 3번 눌러 1번 받았다면 <span class="arithmatex">\(Q(C) = 0.33\)</span>으로, 통 B의 참값보다도 낮게 보입니다. 적게 해 볼수록 추정값은 운에 크게 흔들립니다. 늘 통 C만 누르면 한 번에 평균 0.8개를 받고, 아무 통이나 누르면 <span class="arithmatex">\((0.2 + 0.5 + 0.8)/3 = 0.5\)</span>개를 받습니다. 이 두 값, 아무렇게나 고를 때의 0.5와 가장 잘 고를 때의 0.8이 이 실험의 성적을 재는 기준선입니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">Q</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="n">total_reward</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">/</span> <span class="n">N</span><span class="p">[</span><span class="n">a</span><span class="p">]</span>
 </code></pre></div>
@@ -2118,7 +2118,7 @@ P(\mathrm{C}) = 0.1 \times \frac{1}{3} = \frac{1}{30} \approx 0.033
 <h2 id="8-강화학습이-해낸-일과-남은-숙제">8. 강화학습이 해낸 일과 남은 숙제<a class="headerlink" href="#8-강화학습이-해낸-일과-남은-숙제" title="Permanent link">&para;</a></h2>
 <p>간식 통 실험은 장난감처럼 보이지만, 그 안의 생각(해 보고, 가치를 어림하고, 가치가 큰 쪽을 고르되 가끔 탐험하기)은 강화학습이 거둔 큰 성과에도 그대로 들어 있습니다.</p>
 <ul>
-<li><strong>TD-Gammon(1992)</strong>: IBM의 테사우로(Tesauro)는 백개먼을 두는 신경망이 자기 자신과 대국하며(자기 대국, self-play) 판세의 가치를 배우게 했습니다. 마지막 판(TD-Gammon 2.1)은 150만 판의 자기 대국으로 배워 세계 최정상급 선수에 가까운 실력에 이르렀습니다. 지금 판세의 가치를 '한 수 뒤 판세의 어림'에 맞춰 고치는 방법(1.4에서 다룰 시간차 학습)을 썼습니다.</li>
+<li><strong>TD-Gammon(1992)</strong>: IBM의 테사우로(Tesauro)는 백개먼을 두는 신경망이 자기 자신과 대국하며(자기 대국, self-play) 판세의 가치를 배우게 했습니다. TD-Gammon 2.1은 150만 판의 자기 대국으로 배워 세계 최정상급 선수에 가까운 실력에 이르렀습니다. 지금 판세의 가치를 '한 수 뒤 판세의 어림'에 맞춰 고치는 방법(1.4에서 다룰 시간차 학습)을 썼습니다.</li>
 <li><strong>DQN(2013/2015)</strong>: 딥마인드의 므니(Mnih) 등은 아타리 2600 게임 49개를 화면의 픽셀과 점수만 보고 배우게 했습니다. 게임마다 따로 학습하되 신경망 구조와 설정은 모두 같았고, 절반이 넘는 29개 게임에서 전문 게임 테스터 점수의 75% 이상을 냈습니다. 화면을 상태로 쓰는 법은 1.6에서 다룹니다.</li>
 <li><strong>AlphaGo(2016)</strong>: 딥마인드의 실버(Silver) 등은 사람의 기보에서 뽑은 약 3천만 개의 수로 먼저 흉내 내기를 배운 뒤(지도학습), 스스로 대국하며 강화학습으로 더 강해지는 바둑 프로그램을 만들었습니다. 2016년 3월 이세돌 9단을 4 대 1로 이겼습니다.</li>
 </ul>
@@ -2248,7 +2248,7 @@ P(\mathrm{C}) = 0.1 \times \frac{1}{3} = \frac{1}{30} \approx 0.033
 <details>
 <summary>답 보기</summary>
 <ol>
-<li>(가) 지도학습: 사진마다 정답 숫자가 붙어 있습니다. (나) 강화학습: 정답 조작은 아무도 모르고 점수(보상)만 받습니다. (다) 비지도학습: 정답 없이 비슷한 것끼리 묶습니다. (라) 지도학습: 다음 단어라는 정답이 글에 이미 적혀 있습니다.</li>
+<li>(가) 지도학습: 사진마다 정답 숫자가 붙어 있습니다. (나) 강화학습: 정답 조작은 아무도 모르고 점수(보상)만 받습니다. (다) 비지도학습: 정답 없이 비슷한 것끼리 묶습니다. (라) 지도학습에 가깝습니다: 다음 단어라는 정답이 글에 이미 적혀 있습니다. 사람이 따로 정답을 달지 않고 데이터에서 정답을 저절로 얻기 때문에 자기지도학습(self-supervised learning)이라고도 부릅니다.</li>
 <li>'앉는 순간'이 아니라 '앉은 채로 정해진 시간을 기다렸을 때' 간식을 주면 됩니다. 보상에는 바라는 결과 자체를 적어야 합니다. 에이전트가 보상의 허점을 파고들어 바라지 않은 방식으로 보상을 올린 것이므로 보상 해킹과 같은 현상입니다.</li>
 <li><span class="arithmatex">\(Q\)</span>는 0 → 0(<span class="arithmatex">\(0 + \frac{1}{1}(0 - 0)\)</span>) → 0.5(<span class="arithmatex">\(0 + \frac{1}{2}(1 - 0)\)</span>) → 0.667(<span class="arithmatex">\(0.5 + \frac{1}{3}(1 - 0.5)\)</span>) → 0.5(<span class="arithmatex">\(0.667 + \frac{1}{4}(0 - 0.667)\)</span>) → 0.6(<span class="arithmatex">\(0.5 + \frac{1}{5}(1 - 0.5)\)</span>)입니다. 마지막 값 0.6은 보통의 평균 <span class="arithmatex">\(3/5\)</span>과 같습니다.</li>
 <li>통 C를 고를 확률은 <span class="arithmatex">\(0.8 + 0.2 \times \frac{1}{3} \approx 0.867\)</span>이고, 평균 보상은 <span class="arithmatex">\(0.8 \times 0.8 + 0.2 \times 0.5 = 0.74\)</span>입니다. ε = 0.1의 한계(93.3%, 0.77)보다 낮습니다. 탐험을 많이 할수록 빨리 배우지만 천장이 낮아집니다.</li>
@@ -2271,7 +2271,7 @@ P(\mathrm{C}) = 0.1 \times \frac{1}{3} = \frac{1}{30} \approx 0.033
 <details class="appendix">
 <summary>핵심 논문과 자료</summary>
 <ul>
-<li><strong>Thorndike (1898)</strong>. <a href="https://psychclassics.yorku.ca/Thorndike/Animal/chap2.htm">Animal Intelligence: An Experimental Study of the Associative Processes in Animals</a>. <em>Psychological Review Monograph Supplements</em>. — 문제 상자 실험과 효과의 법칙. 1911년 책 《Animal Intelligence》의 2장으로 다시 실림</li>
+<li><strong>Thorndike (1898)</strong>. <a href="https://psychclassics.yorku.ca/Thorndike/Animal/chap2.htm">Animal Intelligence: An Experimental Study of the Associative Processes in Animals</a>. <em>Psychological Review Monograph Supplements</em>. — 문제 상자 실험. 1911년 책 《Animal Intelligence》의 2장으로 다시 실렸고, 효과의 법칙은 같은 책에서 이름을 붙여 정리했다</li>
 <li><strong>Thompson (1933)</strong>. <a href="https://doi.org/10.1093/biomet/25.3-4.285">On the Likelihood that One Unknown Probability Exceeds Another in View of the Evidence of Two Samples</a>. <em>Biometrika</em>. — 모르는 확률 둘 중 무엇을 고를지 따진 밴딧 문제의 시작(톰프슨 샘플링)</li>
 <li><strong>Robbins (1952)</strong>. <a href="https://doi.org/10.1090/S0002-9904-1952-09620-8">Some Aspects of the Sequential Design of Experiments</a>. <em>Bulletin of the American Mathematical Society</em>. — 앞의 결과를 보며 다음에 무엇을 시험할지 정하는 문제로 밴딧 문제를 정식화</li>
 <li><strong>Samuel (1959)</strong>. <a href="https://doi.org/10.1147/rd.33.0210">Some Studies in Machine Learning Using the Game of Checkers</a>. <em>IBM Journal of Research and Development</em>. — 스스로 둔 대국으로 판세 평가를 고쳐 가는 체커 프로그램</li>

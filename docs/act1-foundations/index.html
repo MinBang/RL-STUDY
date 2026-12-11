@@ -1237,7 +1237,7 @@
           
             <div class="md-content" data-md-component="content">
               
-              <article class="md-content__inner md-typeset"><a href="../pdf/act1-foundations.pdf" download="RL-STUDY_act1-foundations.pdf" class="md-content__button md-icon pdf-download" title="이 막 전체를 PDF로 내려받기 (7.9MB)" aria-label="이 막 전체를 PDF로 내려받기 (7.9MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
+              <article class="md-content__inner md-typeset"><a href="../pdf/act1-foundations.pdf" download="RL-STUDY_act1-foundations.pdf" class="md-content__button md-icon pdf-download" title="이 막 전체를 PDF로 내려받기 (8.2MB)" aria-label="이 막 전체를 PDF로 내려받기 (8.2MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
                 
                   
 
@@ -1247,7 +1247,7 @@
 
 
 <h1 id="1막-강화학습의-기초">1막. 강화학습의 기초<a class="headerlink" href="#1막-강화학습의-기초" title="Permanent link">&para;</a></h1>
-<p>강화학습의 모든 계보(에피소드 기억, 가치 근사, 정책 경사)가 함께 쓰는 바탕을 여섯 장에 걸쳐 쌓습니다. 정답 없이 보상만으로 배우는 법에서 출발해, 먼저 <strong>미끄럽지 않은(결정론적) 빙판길</strong>에서 한 흐름을 끝까지 갑니다. 상태가 있는 세상을 적고(MDP), 미래의 보상을 지금의 점수로 바꾸고(리턴과 가치), 지도 없이 직접 해 보며 배웁니다(몬테카를로와 Q-학습). 숫자가 깔끔해서 한 판을 걸음마다 손으로 따라 계산할 수 있습니다. 그다음 "실제 환경도 결정론적인가?"를 물으며 <strong>미끄러운(확률적) 빙판길</strong>로 넘어가 전이 확률과 기대값을 더하고(1.5), 마지막으로 실제 게임 화면을 환경으로 다루는 법(아타리)까지 갑니다.</p>
+<p>강화학습의 모든 계보(에피소드 기억, 가치 근사, 정책 경사)가 함께 쓰는 바탕을 여섯 장에 걸쳐 쌓습니다. 정답 없이 보상만으로 배우는 법에서 출발해, 먼저 <strong>미끄럽지 않은(결정론적) 빙판길</strong>에서 한 흐름을 끝까지 갑니다. 상태가 있는 세상을 적고(MDP), 미래의 보상을 지금의 점수로 바꾸고(리턴과 가치), 지도 없이 직접 해 보며 배웁니다(몬테카를로와 Q-학습). 숫자가 깔끔해서 한 판을 걸음마다 손으로 따라 계산할 수 있습니다. 그다음 "실제 환경도 결정론적인가?"를 물으며 <strong>미끄러운(확률적) 빙판길</strong>로 넘어가 전이 확률과 기댓값을 더하고(1.5), 마지막으로 실제 게임 화면을 환경으로 다루는 법(아타리)까지 갑니다.</p>
 <p><img alt="강의 지도. 1막 기초 여섯 장(1.1 강화학습이란, 1.2 빙판길과 MDP, 1.3 리턴과 가치, 1.4 몬테카를로와 Q-학습, 1.5 미끄러운 길, 1.6 아타리)에서 2막 에피소드 기억(2.1 MFEC, 2.2 NEC 준비 중), 3막 가치 근사(3.1 DQN, 3.2 Double DQN 준비 중), 4막 정책 경사(4.1 A2C, 4.2 A3C 준비 중)로 갈라진다" src="../images/fig01_course_map.png" /></p>
 <h2 id="1막을-꿰는-이야기">1막을 꿰는 이야기<a class="headerlink" href="#1막을-꿰는-이야기" title="Permanent link">&para;</a></h2>
 <p>1막의 모든 장은 같은 질문 하나를 들고 갑니다. <strong>"몇 판 만에 배우는가?"</strong></p>
@@ -1340,7 +1340,7 @@
 <tr>
 <td>1.5</td>
 <td><a href="ch05-stochastic-lake/">미끄러운 빙판길 — 확률이 섞인 환경</a></td>
-<td>같은 행동에도 결과가 달라진다 → 전이 확률, 기대값으로 쓴 벨만 방정식, 평균 내며 배우기. 가치 반복 74.3%, Q-학습 74.6%</td>
+<td>같은 행동에도 결과가 달라진다 → 전이 확률, 기댓값으로 쓴 벨만 방정식, 평균 내며 배우기. 가치 반복 74.3%, Q-학습 74.6%</td>
 <td>표는 칸이 16개라 가능했다. 화면이 상태인 게임에는 쓸 수 없고, 평균 내며 천천히 배운다</td>
 </tr>
 <tr>

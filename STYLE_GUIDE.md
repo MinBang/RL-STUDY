@@ -70,7 +70,7 @@
 | episodic memory / episodic control | 에피소드 기억 / 에피소드 제어 | |
 | wrapper | 래퍼 | 환경을 감싸 기능을 더하는 코드 |
 | reward clipping | 보상 클리핑 | |
-| action space | 행동 집합 | |
+| action space | 행동 집합 | 빙판길의 행동은 수식 안에서 화살표로 쓴다: ←(왼쪽) ↓(아래) →(오른쪽) ↑(위) |
 | machine learning | 기계학습 | 붙여 씀 |
 | sticky action | 끈적한 행동 | |
 
