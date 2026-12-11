@@ -407,6 +407,8 @@
       
         
       
+        
+      
     
     
     
@@ -789,14 +791,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="ch05-atari-environment/" class="md-nav__link ">
+            <a href="ch05-stochastic-lake/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    1.5 아타리 오락실 — 게임 화면을 환경으로
+    1.5 미끄러운 빙판길 — 확률이 섞인 환경
   
 
     
@@ -813,7 +815,80 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    1.5 아타리 오락실 — 게임 화면을 환경으로
+    1.5 미끄러운 빙판길 — 확률이 섞인 환경
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="ch06-atari-environment/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 아타리 오락실 — 게임 화면을 환경으로
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.6 아타리 오락실 — 게임 화면을 환경으로
   
 
           </label>
@@ -1162,7 +1237,7 @@
           
             <div class="md-content" data-md-component="content">
               
-              <article class="md-content__inner md-typeset"><a href="../pdf/act1-foundations.pdf" download="RL-STUDY_act1-foundations.pdf" class="md-content__button md-icon pdf-download" title="이 막 전체를 PDF로 내려받기 (5.1MB)" aria-label="이 막 전체를 PDF로 내려받기 (5.1MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
+              <article class="md-content__inner md-typeset"><a href="../pdf/act1-foundations.pdf" download="RL-STUDY_act1-foundations.pdf" class="md-content__button md-icon pdf-download" title="이 막 전체를 PDF로 내려받기 (7.9MB)" aria-label="이 막 전체를 PDF로 내려받기 (7.9MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
                 
                   
 
@@ -1172,17 +1247,17 @@
 
 
 <h1 id="1막-강화학습의-기초">1막. 강화학습의 기초<a class="headerlink" href="#1막-강화학습의-기초" title="Permanent link">&para;</a></h1>
-<p>강화학습의 모든 계보(에피소드 기억, 가치 근사, 정책 경사)가 함께 쓰는 바탕을 다섯 장에 걸쳐 쌓습니다. 정답 없이 보상만으로 배우는 법에서 출발해, 상태가 있는 세상을 적고(MDP), 미래의 보상을 지금의 점수로 바꾸고(리턴과 가치), 지도 없이 직접 해 보며 배우고(몬테카를로와 Q-학습), 마지막으로 실제 게임 화면을 환경으로 다루는 법(아타리)까지 갑니다.</p>
-<p><img alt="강의 지도. 1막 기초 다섯 장(1.1 강화학습이란, 1.2 빙판길과 MDP, 1.3 리턴과 가치, 1.4 몬테카를로와 Q-학습, 1.5 아타리)에서 2막 에피소드 기억(2.1 MFEC, 2.2 NEC 준비 중), 3막 가치 근사(3.1 DQN, 3.2 Double DQN 준비 중), 4막 정책 경사(4.1 A2C, 4.2 A3C 준비 중)로 갈라진다" src="../images/fig01_course_map.png" /></p>
+<p>강화학습의 모든 계보(에피소드 기억, 가치 근사, 정책 경사)가 함께 쓰는 바탕을 여섯 장에 걸쳐 쌓습니다. 정답 없이 보상만으로 배우는 법에서 출발해, 먼저 <strong>미끄럽지 않은(결정론적) 빙판길</strong>에서 한 흐름을 끝까지 갑니다. 상태가 있는 세상을 적고(MDP), 미래의 보상을 지금의 점수로 바꾸고(리턴과 가치), 지도 없이 직접 해 보며 배웁니다(몬테카를로와 Q-학습). 숫자가 깔끔해서 한 판을 걸음마다 손으로 따라 계산할 수 있습니다. 그다음 "실제 환경도 결정론적인가?"를 물으며 <strong>미끄러운(확률적) 빙판길</strong>로 넘어가 전이 확률과 기대값을 더하고(1.5), 마지막으로 실제 게임 화면을 환경으로 다루는 법(아타리)까지 갑니다.</p>
+<p><img alt="강의 지도. 1막 기초 여섯 장(1.1 강화학습이란, 1.2 빙판길과 MDP, 1.3 리턴과 가치, 1.4 몬테카를로와 Q-학습, 1.5 미끄러운 길, 1.6 아타리)에서 2막 에피소드 기억(2.1 MFEC, 2.2 NEC 준비 중), 3막 가치 근사(3.1 DQN, 3.2 Double DQN 준비 중), 4막 정책 경사(4.1 A2C, 4.2 A3C 준비 중)로 갈라진다" src="../images/fig01_course_map.png" /></p>
 <h2 id="1막을-꿰는-이야기">1막을 꿰는 이야기<a class="headerlink" href="#1막을-꿰는-이야기" title="Permanent link">&para;</a></h2>
 <p>1막의 모든 장은 같은 질문 하나를 들고 갑니다. <strong>"몇 판 만에 배우는가?"</strong></p>
 <p>사람은 처음 보는 게임도 몇 판이면 요령을 익힙니다. 2015년의 DQN은 아타리 게임 하나를 배우는 데 수천만 프레임, 사람으로 치면 수백 시간을 썼습니다. 1막은 강화학습의 도구를 하나씩 갖추면서 이 차이가 어디서 오는지 살피고, 2막의 MFEC는 "한 번 잘 된 일을 기억해 두면 훨씬 빨리 배운다"는 생각으로 답합니다.</p>
-<p>그 질문을 숫자로 확인하는 무대가 <strong>빙판길</strong>(FrozenLake 4×4)입니다. 1.2부터 매 장이 그 장의 방법으로 빙판길을 건너 보고, <strong>빙판길 기록표</strong>에 줄을 하나씩 더합니다.</p>
+<p>그 질문을 숫자로 확인하는 무대가 <strong>빙판길</strong>(FrozenLake 4×4)입니다. 강아지 보리가 호수 건너편에서 간식을 든 주인에게 가는 길입니다. 1.2~1.4는 첫눈이 덮여 미끄럽지 않은 날의 빙판길(내디딘 대로 가는 결정론적 환경)을, 1.5는 눈이 쓸려 가 미끄러운 날의 빙판길(확률적 환경)을 씁니다. 1.2부터 매 장이 그 장의 방법으로 빙판길을 건너 보고, <strong>빙판길 기록표</strong>에 줄을 하나씩 더합니다.</p>
 <table>
 <thead>
 <tr>
 <th>방법</th>
-<th>지도(전이 확률)를 아는가</th>
+<th>지도(전이 규칙)를 아는가</th>
 <th>미끄럽지 않은 길: 몇 판 만에 길을 익히나(중앙값)</th>
 <th>미끄러운 길: 성공률</th>
 <th>장</th>
@@ -1192,30 +1267,30 @@
 <tr>
 <td>무작위로 걷기</td>
 <td>쓰지 않음</td>
-<td>익히지 못함(처음 성공까지 48판)</td>
+<td>익히지 못함(성공률 1.4%, 처음 성공까지 48판)</td>
 <td>1.4%</td>
-<td>1.2</td>
+<td>1.2 / 1.5</td>
 </tr>
 <tr>
 <td>가치 반복으로 구한 최적 정책</td>
 <td>안다</td>
-<td>해 볼 필요 없음(계산)</td>
+<td>해 볼 필요 없음(계산, 6걸음·100%)</td>
 <td>74.3%</td>
-<td>1.3</td>
+<td>1.3 / 1.5</td>
 </tr>
 <tr>
 <td>몬테카를로</td>
 <td>모른다</td>
 <td>58.5판</td>
-<td>65.6%(1만 판 학습)</td>
-<td>1.4</td>
+<td>65.6%</td>
+<td>1.4 / 1.5</td>
 </tr>
 <tr>
 <td>Q-학습</td>
 <td>모른다</td>
 <td>108.5판</td>
-<td>74.6%(1만 판 학습)</td>
-<td>1.4</td>
+<td>74.6%</td>
+<td>1.4 / 1.5</td>
 </tr>
 <tr>
 <td>최고 기록 기억(MFEC)</td>
@@ -1226,7 +1301,7 @@
 </tr>
 </tbody>
 </table>
-<p>마지막 줄은 2.1에서 채웁니다. 1.1의 강아지 보리도 가끔 돌아옵니다.</p>
+<p>미끄러운 길 열은 1.5에서 한꺼번에 채우고(학습하는 방법은 1만 판 학습 뒤, 씨앗 5개 평균), 마지막 줄은 2.1에서 채웁니다.</p>
 <h2 id="장-목록">장 목록<a class="headerlink" href="#장-목록" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1247,24 +1322,30 @@
 <tr>
 <td>1.2</td>
 <td><a href="ch02-gridworld-and-mdp/">빙판길 위의 결정 — 상태, 행동, 환경</a></td>
-<td>상황마다 결과가 다르다 → MDP로 세상을 적고, Gymnasium으로 환경을 다룬다</td>
+<td>상황마다 결과가 다르다 → 미끄럽지 않은 빙판길을 MDP로 적고, 한 판을 손으로 따라가 보고, Gymnasium으로 움직인다</td>
 <td>보상이 목표에서 한 번만 온다. 무작위로는 1.4%</td>
 </tr>
 <tr>
 <td>1.3</td>
 <td><a href="ch03-return-and-value/">멀리 보는 계산 — 리턴, 할인율, 가치</a></td>
-<td>보상이 끝에만 온다 → 할인된 리턴, 가치 함수, 벨만 방정식, 정책 평가와 개선. 지도를 알면 최적 정책(74.3%)</td>
+<td>보상이 끝에만 온다 → 할인된 리턴, 가치 함수, 벨만 방정식, 정책 평가와 개선. 지도를 알면 가치 반복으로 최적 정책(6걸음, 100%)</td>
 <td>실제로는 지도를 모른다</td>
 </tr>
 <tr>
 <td>1.4</td>
 <td><a href="ch04-monte-carlo-and-td/">해 보며 배우기 — 몬테카를로와 Q-학습</a></td>
-<td>지도를 모른다 → 겪은 리턴의 평균(몬테카를로), 한 걸음 앞의 추정(Q-학습)</td>
-<td>표는 상태마다 칸 하나. 화면이 상태인 게임에는 쓸 수 없고, 평균 내며 천천히 배운다</td>
+<td>지도를 모른다 → 겪은 리턴의 평균(몬테카를로), 한 걸음 앞의 추정(Q-학습). 수십~백여 판 만에 길을 익힌다</td>
+<td>지금까지의 빙판은 결정론적이었다. 실제 세상은 같은 행동에도 결과가 달라진다</td>
 </tr>
 <tr>
 <td>1.5</td>
-<td><a href="ch05-atari-environment/">아타리 오락실 — 게임 화면을 환경으로</a></td>
+<td><a href="ch05-stochastic-lake/">미끄러운 빙판길 — 확률이 섞인 환경</a></td>
+<td>같은 행동에도 결과가 달라진다 → 전이 확률, 기대값으로 쓴 벨만 방정식, 평균 내며 배우기. 가치 반복 74.3%, Q-학습 74.6%</td>
+<td>표는 칸이 16개라 가능했다. 화면이 상태인 게임에는 쓸 수 없고, 평균 내며 천천히 배운다</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td><a href="ch06-atari-environment/">아타리 오락실 — 게임 화면을 환경으로</a></td>
 <td>실제 게임을 환경으로 → ALE와 Gymnasium, 전처리, 행동, 목숨과 에피소드</td>
 <td>같은 화면이 다시 나오기 어려워 표로 배울 수 없고, 평균 내며 배우면 느리다</td>
 </tr>

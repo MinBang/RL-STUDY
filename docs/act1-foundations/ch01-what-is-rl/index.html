@@ -407,6 +407,8 @@
       
         
       
+        
+      
     
     
     
@@ -791,14 +793,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../ch05-atari-environment/" class="md-nav__link ">
+            <a href="../ch05-stochastic-lake/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    1.5 아타리 오락실 — 게임 화면을 환경으로
+    1.5 미끄러운 빙판길 — 확률이 섞인 환경
   
 
     
@@ -815,7 +817,80 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    1.5 아타리 오락실 — 게임 화면을 환경으로
+    1.5 미끄러운 빙판길 — 확률이 섞인 환경
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch06-atari-environment/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 아타리 오락실 — 게임 화면을 환경으로
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.6 아타리 오락실 — 게임 화면을 환경으로
   
 
           </label>
@@ -1359,6 +1434,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#처음-추정값을-크게-잡으면" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        처음 추정값을 크게 잡으면
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1447,7 +1533,7 @@
           
             <div class="md-content" data-md-component="content">
               
-              <article class="md-content__inner md-typeset"><a href="../../pdf/1.1-what-is-rl.pdf" download="RL-STUDY_1.1-what-is-rl.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (0.8MB)" aria-label="이 장을 PDF로 내려받기 (0.8MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
+              <article class="md-content__inner md-typeset"><a href="../../pdf/1.1-what-is-rl.pdf" download="RL-STUDY_1.1-what-is-rl.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (1.0MB)" aria-label="이 장을 PDF로 내려받기 (1.0MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
                 
                   
 
@@ -1457,11 +1543,12 @@
 
 
 <h1 id="11-강화학습이란--보상으로-배우는-기계">1.1 강화학습이란 — 보상으로 배우는 기계<a class="headerlink" href="#11-강화학습이란--보상으로-배우는-기계" title="Permanent link">&para;</a></h1>
-<p><strong>한 줄 요약</strong> — 정답을 알려 주지 않아도, 해 보고 받은 보상만으로 좋은 행동을 배우는 방법이 강화학습입니다. 강아지 보리의 '앉아' 훈련으로 에이전트, 환경, 상태, 행동, 보상, 정책을 익힙니다. 그리고 간식 통 세 개 앞에 선 보리(멀티암드 밴딧)로 행동의 가치를 어림하는 법(점진적 평균)과 탐험과 활용의 균형(ε-탐욕)을 직접 실험합니다. 마지막으로 이 책 전체를 꿰는 질문 "몇 판 만에 배우는가?"를 던집니다.</p>
+<p><strong>한 줄 요약</strong> — 정답을 알려 주지 않아도, 해 보고 받은 보상만으로 좋은 행동을 배우는 방법이 강화학습입니다. 호숫가 집에 사는 강아지 보리의 '앉아' 훈련으로 에이전트, 환경, 상태, 행동, 보상, 정책을 익힙니다. 그리고 간식 통 세 개 앞에 선 보리(멀티암드 밴딧)로 행동의 가치를 어림하는 법(점진적 평균)과 탐험과 활용의 균형(ε-탐욕)을 손으로 계산하고 직접 실험합니다. 마지막으로 이 책 전체를 꿰는 질문 "몇 판 만에 배우는가?"를 던집니다.</p>
 <h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
 <h3 id="비유로-먼저-보기--강아지-보리의-앉아-훈련">비유로 먼저 보기 — 강아지 보리의 '앉아' 훈련<a class="headerlink" href="#비유로-먼저-보기--강아지-보리의-앉아-훈련" title="Permanent link">&para;</a></h3>
 <p><img alt="강아지 보리의 '앉아' 훈련. 주인이 매번 '앉아!'라고만 말하고 정답은 알려 주지 않는다. 보리는 1번째에 빙글 돌고, 2번째에 짖고, 3번째에 엎드려 간식을 받지 못한다. 4번째에 앉자 간식 1을 받고, 30번째에는 바로 앉아 간식을 받는다. 아래 줄은 보리=에이전트, 주인과 방=환경, '앉아'라는 말=상태, 보리의 몸짓=행동, 간식=보상으로 옮겨 적었다" src="images/fig01_dog_training.png" /></p>
-<p>강아지 보리를 처음 데려왔습니다. "앉아!"라고 말해도 보리는 그 말을 알아듣지 못합니다. "엉덩이를 바닥에 붙여"라고 설명해 줄 수도 없습니다. 그래서 훈련사는 다른 방법을 씁니다. 보리가 아무 몸짓이나 하게 두고, 마침 앉았을 때만 간식을 줍니다. 처음에 보리는 빙글 돌고, 짖고, 엎드립니다. 그러다 우연히 앉아서 간식을 받습니다. 이 일이 몇 번 되풀이되면 '앉아' 소리에 앉는 일이 점점 늘고, 나중에는 듣자마자 앉습니다.</p>
+<p>보리는 주인과 함께 호숫가의 작은 집에 사는 강아지입니다. 아침이면 집 뒤 호숫가를 따라 산책하고, 낮에는 마당에서 공을 쫓고, 저녁이면 거실에서 주인과 짧은 훈련을 합니다. 지금은 물결이 찰랑이는 그 호수도 겨울이 오면 꽁꽁 얼어붙습니다.</p>
+<p>보리가 이 집에 처음 온 날 저녁, 첫 훈련은 '앉아'였습니다. "앉아!"라고 말해도 보리는 그 말을 알아듣지 못합니다. "엉덩이를 바닥에 붙여"라고 설명해 줄 수도 없습니다. 그래서 주인은 다른 방법을 씁니다. 보리가 아무 몸짓이나 하게 두고, 마침 앉았을 때만 간식을 줍니다. 처음에 보리는 빙글 돌고, 짖고, 엎드립니다. 그러다 우연히 앉아서 간식을 받습니다. 이 일이 몇 번 되풀이되면 '앉아' 소리에 앉는 일이 점점 늘고, 나중에는 듣자마자 앉습니다.</p>
 <p>이 장면에 강화학습의 부품이 모두 들어 있습니다.</p>
 <ul>
 <li>배우는 쪽인 보리가 <strong>에이전트</strong>(agent)입니다.</li>
@@ -1478,7 +1565,7 @@
 - 보리는 몇 번 만에 '앉아'를 배우지만, 컴퓨터 에이전트는 보통 훨씬 많이 해 봐야 배웁니다. 이 차이가 이 책 전체의 질문입니다(8절).</p>
 </blockquote>
 <h3 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h3>
-<p><img alt="강의 전체 지도에서 1.1 강화학습이란의 자리를 표시한 그림. 1막 다섯 장, 2막 두 장, 3막 두 장, 4막 두 장이 막마다 한 줄로 놓여 있다. 1.1에 '지금 여기' 표시가 있고, 지나온 장은 아직 없다. 1.2부터 2.1까지는 앞으로 갈 장으로 흐리게 그렸고, 2.2 NEC와 3막·4막은 준비 중인 장으로 점선을 그렸다. 지금까지 쓴 6장 가운데 1번째 장이다" src="../../images/milestones/m1-01.png" /></p>
+<p><img alt="강의 전체 지도에서 1.1 강화학습이란의 자리를 표시한 그림. 1막 여섯 장(1.1 강화학습이란, 1.2 빙판길·MDP, 1.3 리턴·가치, 1.4 MC·Q-학습, 1.5 미끄러운 길, 1.6 아타리), 2막 두 장, 3막 두 장, 4막 두 장이 막마다 한 줄로 놓여 있다. 1.1은 보라로 칠했고 그 위에 '지금 여기' 표시가 있으며, 지나온 장은 아직 없다. 1.2부터 1.6까지는 앞으로 갈 장으로 흐리게 그렸고, 2막의 2.1 MFEC도 앞으로 갈 장이다. 2.2 NEC와 3막·4막은 준비 중인 장으로 점선을 그렸다. 오른쪽 아래에 '지금까지 쓴 7장 가운데 1번째 장'이라고 적혀 있다" src="../../images/milestones/m1-01.png" /></p>
 <table>
 <thead>
 <tr>
@@ -1503,8 +1590,8 @@
 </table>
 <p>강화학습은 세 갈래 생각이 만난 자리에 있습니다. 첫째는 동물이 어떻게 배우는지를 연구한 심리학입니다. 손다이크(Thorndike)는 1898년 고양이를 '문제 상자'에 넣고 빠져나오는 시간을 쟀습니다. 고양이는 이것저것 해 보다가 우연히 걸쇠를 건드려 밖으로 나와 먹이를 먹었고, 되풀이할수록 더 빨리 나왔습니다. 손다이크는 이것을 "만족스러운 결과가 따른 행동은 그 상황과 더 단단히 이어져 다시 일어나기 쉽다"로 정리했습니다. 이것이 <strong>효과의 법칙</strong>(law of effect)입니다. 스키너(Skinner)는 1938년 보상으로 행동을 빚는 실험을 <strong>조작적 조건화</strong>(operant conditioning)로 체계화했습니다. 보리의 훈련이 바로 이것입니다.</p>
 <p>둘째는 모르는 확률 앞에서 무엇을 고를지 따지는 수학입니다. 톰프슨(Thompson)은 1933년 두 치료법 가운데 어느 쪽이 나은지 모르는 채로 다음 환자에게 무엇을 쓸지를 다뤘습니다. 로빈스(Robbins)는 1952년 앞의 결과를 보며 다음에 무엇을 시험할지 정하는 실험 설계를 다뤘습니다. 이 장의 4~7절에서 푸는 <strong>멀티암드 밴딧</strong> 문제가 여기서 나왔습니다.</p>
-<p>셋째는 컴퓨터 과학입니다. 사무엘(Samuel)이 1959년에 만든 체커 프로그램은 스스로 둔 대국의 결과로 판세를 평가하는 법을 고쳐 가며, 만든 사람보다 체커를 잘 두도록 배울 수 있음을 보였습니다. 서튼(Sutton)과 바토(Barto)는 이 세 갈래를 에이전트, 환경, 보상, 가치라는 하나의 언어로 묶어 1998년에 교과서로 냈고, 이 강의의 용어도 대부분 그 책을 따릅니다. 그 언어에 깊은 신경망을 더한 DQN(2013/2015)이 아타리 게임을 화면만 보고 배우면서 오늘날의 강화학습이 시작되었습니다(8절).</p>
-<p>이 장은 책의 출발점입니다. 1막의 나머지 네 장은 이 장이 남긴 문제, 곧 <strong>상태가 있고 보상이 늦게 오는 세상</strong>에서 배우는 도구를 하나씩 갖춥니다. 2막은 이 장 끝에서 던지는 질문 "몇 판 만에 배우는가?"에 답합니다.</p>
+<p>셋째는 컴퓨터 과학입니다. 새뮤얼(Samuel)이 1959년에 만든 체커 프로그램은 스스로 둔 대국의 결과로 판세를 평가하는 법을 고쳐 가며, 만든 사람보다 체커를 잘 두도록 배울 수 있음을 보였습니다. 서튼(Sutton)과 바르토(Barto)는 이 세 갈래를 에이전트, 환경, 보상, 가치라는 하나의 언어로 묶어 1998년에 교과서로 냈고, 이 강의의 용어도 대부분 그 책을 따릅니다. 그 언어에 깊은 신경망을 더한 DQN(2013/2015)이 아타리 게임을 화면만 보고 배우면서 오늘날의 강화학습이 시작되었습니다(8절).</p>
+<p>이 장은 책의 출발점입니다. 1막의 나머지 다섯 장은 이 장이 남긴 문제, 곧 <strong>상태가 있고 보상이 늦게 오는 세상</strong>에서 배우는 도구를 하나씩 갖춥니다. 1.2~1.4는 내디딘 대로 가는 미끄럽지 않은 빙판길에서 한 흐름을 끝까지 가고, 1.5는 미끄러운 빙판길로, 1.6은 게임 화면으로 무대를 넓힙니다. 2막은 이 장 끝에서 던지는 질문 "몇 판 만에 배우는가?"에 답합니다.</p>
 <h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
 <ul>
 <li>정답을 알려 주지 않으면 기계는 무엇으로 배울까요?</li>
@@ -1519,8 +1606,9 @@
 <li>지도학습, 비지도학습, 강화학습을 '무엇으로 배우는가'로 구분할 수 있습니다.</li>
 <li>에이전트, 환경, 상태, 행동, 보상, 정책을 보리의 훈련과 게임의 예로 설명할 수 있습니다.</li>
 <li>보상 가설을 설명하고, 보상을 잘못 설계해 생긴 보상 해킹의 예를 들 수 있습니다.</li>
-<li>행동의 가치를 받은 보상의 평균으로 어림하고, 그 평균을 점진적으로 고치는 식을 쓸 수 있습니다.</li>
-<li>탐욕 정책과 ε-탐욕 정책으로 행동을 고르고, 탐험과 활용의 균형이 왜 필요한지 실험 결과로 설명할 수 있습니다.</li>
+<li>행동의 가치를 받은 보상의 평균으로 어림하고, 그 평균을 점진적으로 고치는 식을 써서 누른 기록을 한 줄씩 손으로 따라 계산할 수 있습니다.</li>
+<li>탐욕 정책과 ε-탐욕 정책으로 행동을 고르고, ε-탐욕에서 행동마다 뽑힐 확률을 계산할 수 있습니다.</li>
+<li>탐험과 활용의 균형이 왜 필요한지 실험 결과로 설명할 수 있습니다.</li>
 </ul>
 <h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1620,9 +1708,9 @@ G = r_0 + r_1 + r_2 + \cdots + r_{T-1}
 <p><strong>잠깐, 수학 — 기댓값</strong></p>
 <p><strong>기댓값</strong>(expected value)은 나올 수 있는 값마다 그 확률을 곱해 더한 것, 곧 '확률을 무게로 한 평균'입니다. 간식이 0.8의 확률로 나오는 통이라면, 한 번 누를 때 받는 보상의 기댓값은 <span class="arithmatex">\(1 \times 0.8 + 0 \times 0.2 = 0.8\)</span>입니다. 실제로는 한 번에 1이나 0이 나올 뿐 0.8이 나오지는 않지만, 많이 되풀이하면 받은 보상의 평균이 0.8에 가까워집니다. 기댓값은 <span class="arithmatex">\(\mathbb{E}[\,\cdot\,]\)</span>로 씁니다.</p>
 </blockquote>
-<p>서튼과 바토는 이 생각을 다음과 같이 적었습니다. "우리가 말하는 목표와 목적은 모두, 받는 숫자 신호(보상)를 누적한 합의 기댓값을 최대로 만드는 것으로 볼 수 있다." 이것을 <strong>보상 가설</strong>(reward hypothesis)이라고 합니다. 게임이라면 점수가, 다음 장의 빙판길이라면 '목표 칸에 닿으면 1, 나머지는 0'이 보상입니다. 바둑이라면 '이기면 1, 지면 <span class="arithmatex">\(-1\)</span>'입니다. '가설'이라고 부르는 이유는, 세상의 모든 목표를 숫자 하나의 합으로 쓸 수 있다는 것이 증명된 사실이 아니기 때문입니다. 그래도 이 약속 덕분에 서로 다른 문제를 같은 방법으로 풀 수 있습니다.</p>
+<p>서튼과 바르토는 이 생각을 다음과 같이 적었습니다. "우리가 말하는 목표와 목적은 모두, 받는 숫자 신호(보상)를 누적한 합의 기댓값을 최대로 만드는 것으로 볼 수 있다." 이것을 <strong>보상 가설</strong>(reward hypothesis)이라고 합니다. 게임이라면 점수가, 다음 장의 빙판길이라면 '목표 칸에 닿으면 1, 나머지는 0'이 보상입니다. 바둑이라면 '이기면 1, 지면 <span class="arithmatex">\(-1\)</span>'입니다. '가설'이라고 부르는 이유는, 세상의 모든 목표를 숫자 하나의 합으로 쓸 수 있다는 것이 증명된 사실이 아니기 때문입니다. 그래도 이 약속 덕분에 서로 다른 문제를 같은 방법으로 풀 수 있습니다.</p>
 <h3 id="보상은-무엇을-말하지-어떻게를-말하지-않는다">보상은 '무엇'을 말하지, '어떻게'를 말하지 않는다<a class="headerlink" href="#보상은-무엇을-말하지-어떻게를-말하지-않는다" title="Permanent link">&para;</a></h3>
-<p>보상을 정하는 사람은 '무엇을 이루기를 바라는가'를 적어야 합니다. 체스라면 이겼을 때 보상을 줘야 합니다. 상대의 말을 잡을 때마다 보상을 주면, 에이전트는 판을 지더라도 말을 잡는 법을 배웁니다. 서튼과 바토의 교과서가 드는 예입니다. 보상은 방법을 가르치는 통로가 아닙니다.</p>
+<p>보상을 정하는 사람은 '무엇을 이루기를 바라는가'를 적어야 합니다. 체스라면 이겼을 때 보상을 줘야 합니다. 상대의 말을 잡을 때마다 보상을 주면, 에이전트는 판을 지더라도 말을 잡는 법을 배웁니다. 서튼과 바르토의 교과서가 드는 예입니다. 보상은 방법을 가르치는 통로가 아닙니다.</p>
 <p>보리도 마찬가지입니다. 앉는 순간마다 간식을 주면, 영리한 보리는 앉았다 일어났다를 되풀이할 수 있습니다. 우리가 바란 것은 '앉아서 기다리기'였는데, 보상은 '앉는 순간'에 주었기 때문입니다. 보리는 잘못하지 않았습니다. 받은 간식을 가장 많이 늘렸을 뿐입니다.</p>
 <h3 id="보상-해킹-경주를-끝내지-않는-보트">보상 해킹: 경주를 끝내지 않는 보트<a class="headerlink" href="#보상-해킹-경주를-끝내지-않는-보트" title="Permanent link">&para;</a></h3>
 <p><img alt="보상 해킹 모식도. 왼쪽은 회색 경주로와 체크무늬 출발·결승선이고, 점선 화살표 '설계자가 바란 길: 경주로를 돌아 결승선을 통과한다'가 경주로를 한 바퀴 돈다. 경주로 오른쪽에 물길로 이어진 둥근 석호가 있고, 그 안에 청록 과녁 셋이 삼각형으로 놓여 있다. 주황 보트가 주황 화살표 고리를 따라 과녁 셋을 차례로 돈다. 제목은 '보트가 실제로 한 일: 과녁 셋을 빙빙 돌며 점수만 모은다', 설명은 '과녁(점수)이 다시 나타날 때마다 또 맞힌다', '불이 붙고, 부딪히고, 거꾸로 가도 점수는 더 높다'. 아래에 '모식도(실제 게임 화면이 아니다). 보상 = 게임 점수였고, 점수는 경주를 끝내는 것보다 과녁에서 더 많이 나왔다'" src="images/fig03_reward_hacking_boat.png" /></p>
@@ -1630,7 +1718,7 @@ G = r_0 + r_1 + r_2 + \cdots + r_{T-1}
 <p>이처럼 에이전트가 보상의 허점을 파고들어, 설계자가 바란 것과 다른 방식으로 보상을 올리는 현상을 <strong>보상 해킹</strong>(reward hacking)이라고 합니다. 에이전트 입장에서는 잘못한 것이 없습니다. 받은 숫자를 가장 크게 만들었을 뿐입니다. LLM-STUDY 2.10에서 본 언어 모델의 보상 해킹, 곧 사람의 뜻 대신 보상 모델과 선호 데이터의 허점을 파고든 현상도 같은 이야기입니다. 강화학습을 쓰려면 '정답'은 몰라도 되지만, <strong>무엇을 바라는지</strong>는 숫자로 정확히 적어야 합니다.</p>
 <h2 id="4-간식-통-실험--멀티암드-밴딧">4. 간식 통 실험 — 멀티암드 밴딧<a class="headerlink" href="#4-간식-통-실험--멀티암드-밴딧" title="Permanent link">&para;</a></h2>
 <p><img alt="보리(에이전트)가 '어느 통을 누를까?' 하며 통 A, B, C를 바라본다. 세 통에는 모두 물음표가 그려져 있고, 아래에 회색 글씨로 간식이 나올 확률 0.2, 0.5, 0.8이 적혀 있다. 맨 아래 설명: '통을 누르면 간식이 나오거나(보상 1) 안 나온다(보상 0). 아래 확률은 실험을 짠 사람만 알고, 보리는 모른다'" src="images/fig04_treat_jars.png" /></p>
-<p>이제 보리에게 새 놀이를 줍니다. 보리 앞에 간식 통 세 개가 있습니다. 통 위의 단추를 코로 누르면 간식이 나오기도 하고 안 나오기도 합니다. 통마다 간식이 나올 확률이 정해져 있어서, 통 A는 0.2, 통 B는 0.5, 통 C는 0.8입니다. 하지만 보리는 이 확률을 모릅니다. 단추는 정해진 횟수만큼 누를 수 있습니다. 간식을 가장 많이 받으려면 어떻게 해야 할까요?</p>
+<p>'앉아'를 익힌 보리에게 새 놀이가 생겼습니다. 비가 와서 산책을 나가지 못한 날, 주인이 거실 바닥에 간식 통 세 개를 나란히 놓았습니다. 통 위의 단추를 코로 누르면 간식이 나오기도 하고 안 나오기도 합니다. 통마다 간식이 나올 확률이 정해져 있어서, 통 A는 0.2, 통 B는 0.5, 통 C는 0.8입니다. 하지만 보리는 이 확률을 모릅니다. 단추는 정해진 횟수만큼 누를 수 있습니다. 간식을 가장 많이 받으려면 어떻게 해야 할까요?</p>
 <p>이것이 <strong>멀티암드 밴딧</strong>(multi-armed bandit) 문제입니다. 카지노의 슬롯머신을 '외팔이 강도(one-armed bandit)'라고 부르는 데서 온 이름으로, 손잡이(팔)가 여러 개인 슬롯머신 앞에서 어느 손잡이를 당길지 고르는 문제라는 뜻입니다. 강화학습의 가장 단순한 모습입니다.</p>
 <ul>
 <li>상황이 하나뿐입니다. 통 세 개는 늘 같은 자리에 같은 확률로 있습니다. 상태가 바뀌지 않으니 상태를 따질 필요가 없습니다.</li>
@@ -1693,7 +1781,7 @@ Q_{n+1} = Q_n + \frac{1}{n}\left(r_n - Q_n\right)
 <li><span class="arithmatex">\(r_n\)</span>: 같은 통에서 <span class="arithmatex">\(n\)</span>번째로 받은 보상.</li>
 <li><span class="arithmatex">\(Q_n\)</span>: <span class="arithmatex">\(n\)</span>번째 보상을 받기 전의 추정값. 앞선 <span class="arithmatex">\(n-1\)</span>개 보상의 평균입니다(<span class="arithmatex">\(Q_1\)</span>은 처음에 정해 둔 값으로, 이 장에서는 0).</li>
 <li><span class="arithmatex">\(Q_{n+1}\)</span>: <span class="arithmatex">\(n\)</span>번째 보상까지 넣어 고친 추정값. 보상 <span class="arithmatex">\(n\)</span>개의 평균과 정확히 같습니다.</li>
-<li><span class="arithmatex">\(r_n - Q_n\)</span>: 새 보상이 지금 추정보다 얼마나 큰지(오차). <span class="arithmatex">\(\frac{1}{n}\)</span>: 그 오차를 얼마나 반영할지(보폭).</li>
+<li><span class="arithmatex">\(r_n - Q_n\)</span>: 새 보상이 지금 추정보다 얼마나 큰지(오차). <span class="arithmatex">\(\frac{1}{n}\)</span>: 그 오차를 얼마나 반영할지 정하는 수. 이 수를 <strong>학습률</strong>(learning rate)이라고 합니다.</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "새 보상이 예상보다 크면 추정값을 올리고, 작으면 내린다. 고치는 폭은 오차의 <span class="arithmatex">\(1/n\)</span>이라서, 경험이 쌓일수록 한 번의 보상에 덜 흔들린다."</p>
 <p><strong>④ 숫자 예시</strong> — 통 C를 네 번 눌러 보상 1, 0, 1, 1을 받았습니다.</p>
@@ -1733,7 +1821,7 @@ Q_{n+1} = Q_n + \frac{1}{n}\left(r_n - Q_n\right)
 </tr>
 </tbody>
 </table>
-<p>마지막 값 0.75는 네 보상의 평균 <span class="arithmatex">\(3/4\)</span>와 같습니다. 첫 줄에서 보폭이 <span class="arithmatex">\(1/1\)</span>이라 처음에 정해 둔 <span class="arithmatex">\(Q_1\)</span>은 첫 보상으로 완전히 덮입니다.</p>
+<p>마지막 값 0.75는 네 보상의 평균 <span class="arithmatex">\(3/4\)</span>과 같습니다. 첫 줄에서 학습률이 <span class="arithmatex">\(1/1\)</span>이라 처음에 정해 둔 <span class="arithmatex">\(Q_1\)</span>은 첫 보상으로 완전히 덮입니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">N</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">Q</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="n">Q</span><span class="p">[</span><span class="n">a</span><span class="p">])</span> <span class="o">/</span> <span class="n">N</span><span class="p">[</span><span class="n">a</span><span class="p">]</span>
 </code></pre></div>
@@ -1743,13 +1831,125 @@ Q_{n+1} = Q_n + \frac{1}{n}\left(r_n - Q_n\right)
 </blockquote>
 <p>이 식의 모양을 기억해 두세요.</p>
 <div class="arithmatex">\[
-\text{new estimate} = \text{old estimate} + \text{step size} \times (\text{target} - \text{old estimate})
+\text{new estimate} = \text{old estimate} + \text{learning rate} \times (\text{target} - \text{old estimate})
 \]</div>
-<p>'새 추정값 = 옛 추정값 + 보폭 × (목표 − 옛 추정값)'. 강화학습의 학습 규칙은 거의 다 이 모양입니다. 여기서는 목표가 방금 받은 보상이고 보폭이 <span class="arithmatex">\(1/n\)</span>입니다. 1.4의 몬테카를로는 목표 자리에 한 판의 리턴을, Q-학습은 한 걸음 앞의 추정값을 넣고, 보폭으로 <span class="arithmatex">\(1/n\)</span> 대신 고정된 수 <span class="arithmatex">\(\alpha\)</span>를 쓰기도 합니다. 괄호 안의 '목표 − 옛 추정값'은 '예상이 얼마나 빗나갔는가'입니다. 배움은 예상이 빗나간 만큼 일어납니다.</p>
+<p>'새 추정값 = 옛 추정값 + 학습률 × (목표 − 옛 추정값)'. 강화학습의 학습 규칙은 거의 다 이 모양입니다. 여기서는 목표가 방금 받은 보상이고 학습률이 <span class="arithmatex">\(1/n\)</span>입니다. 1.4의 몬테카를로는 목표 자리에 한 판의 리턴을, Q-학습은 한 걸음 앞의 추정값을 넣고, 학습률로 <span class="arithmatex">\(1/n\)</span> 대신 고정된 수 <span class="arithmatex">\(\alpha\)</span>를 쓰기도 합니다. 괄호 안의 '목표 − 옛 추정값'은 '예상이 얼마나 빗나갔는가'입니다. 배움은 예상이 빗나간 만큼 일어납니다.</p>
+<p><strong>직접 계산해 보기 1</strong> — 보리가 간식 통을 열 번 눌렀습니다. 누른 통과 받은 간식을 차례로 적으면 B 1, A 0, B 0, B 0, B 0, B 1, B 1, B 0, B 1, C 1입니다('B 1'은 통 B를 눌러 간식 1을 받았다는 뜻입니다). 세 통의 추정값을 모두 0에서 출발시켜, 점진적 평균으로 한 줄씩 고쳐 보세요. 열 번이 끝난 뒤 <span class="arithmatex">\(Q(\mathrm{A})\)</span>, <span class="arithmatex">\(Q(\mathrm{B})\)</span>, <span class="arithmatex">\(Q(\mathrm{C})\)</span>는 얼마이고, 11번째에 탐욕 정책이 고를 통은 무엇일까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<p>통마다 누른 횟수 <span class="arithmatex">\(n\)</span>을 따로 셉니다. 걸음마다 누른 통의 추정값만 고치고, 나머지 두 통은 그대로 둡니다. 굵은 숫자가 그 걸음에 고친 통의 값입니다.</p>
+<table>
+<thead>
+<tr>
+<th>걸음</th>
+<th>누른 통, 간식</th>
+<th>그 통의 <span class="arithmatex">\(n\)</span></th>
+<th>계산</th>
+<th><span class="arithmatex">\(Q(\mathrm{A})\)</span></th>
+<th><span class="arithmatex">\(Q(\mathrm{B})\)</span></th>
+<th><span class="arithmatex">\(Q(\mathrm{C})\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B, 1</td>
+<td>1</td>
+<td><span class="arithmatex">\(0 + \frac{1}{1}(1 - 0) = 1\)</span></td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A, 0</td>
+<td>1</td>
+<td><span class="arithmatex">\(0 + \frac{1}{1}(0 - 0) = 0\)</span></td>
+<td><strong>0</strong></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B, 0</td>
+<td>2</td>
+<td><span class="arithmatex">\(1 + \frac{1}{2}(0 - 1) = 0.5\)</span></td>
+<td>0</td>
+<td><strong>0.5</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B, 0</td>
+<td>3</td>
+<td><span class="arithmatex">\(0.5 + \frac{1}{3}(0 - 0.5) = 0.333\)</span></td>
+<td>0</td>
+<td><strong>0.333</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>B, 0</td>
+<td>4</td>
+<td><span class="arithmatex">\(0.333 + \frac{1}{4}(0 - 0.333) = 0.25\)</span></td>
+<td>0</td>
+<td><strong>0.25</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B, 1</td>
+<td>5</td>
+<td><span class="arithmatex">\(0.25 + \frac{1}{5}(1 - 0.25) = 0.4\)</span></td>
+<td>0</td>
+<td><strong>0.4</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>B, 1</td>
+<td>6</td>
+<td><span class="arithmatex">\(0.4 + \frac{1}{6}(1 - 0.4) = 0.5\)</span></td>
+<td>0</td>
+<td><strong>0.5</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B, 0</td>
+<td>7</td>
+<td><span class="arithmatex">\(0.5 + \frac{1}{7}(0 - 0.5) = 0.429\)</span></td>
+<td>0</td>
+<td><strong>0.429</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B, 1</td>
+<td>8</td>
+<td><span class="arithmatex">\(0.429 + \frac{1}{8}(1 - 0.429) = 0.5\)</span></td>
+<td>0</td>
+<td><strong>0.5</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>C, 1</td>
+<td>1</td>
+<td><span class="arithmatex">\(0 + \frac{1}{1}(1 - 0) = 1\)</span></td>
+<td>0</td>
+<td>0.5</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>열 번 뒤의 추정값은 <span class="arithmatex">\(Q = (0,\ 0.5,\ 1)\)</span>입니다. 통 B는 8번 눌러 간식 4개를 받았으니 보통의 평균 <span class="arithmatex">\(4/8 = 0.5\)</span>와 같습니다. 11번째에 탐욕 정책이 고를 통은 추정값이 가장 큰 통 C입니다. 통 C는 한 번밖에 눌러 보지 않았는데도 가장 좋아 보입니다. 한 번의 운이 그대로 추정값이 된 것으로, 4절에서 말한 '적게 해 볼수록 추정값은 운에 크게 흔들린다'가 이것입니다.</p>
+<p>이 기록은 지어낸 것이 아닙니다. 6절 그림의 아래 칸(ε = 0.1) 실험, 곧 <code>run_bandit([0.2, 0.5, 0.8], 300, 0.1, seed=0)</code>의 처음 열 걸음입니다.</p>
+</details>
 <h2 id="6-늘-최고만-고르면--탐욕의-함정">6. 늘 최고만 고르면 — 탐욕의 함정<a class="headerlink" href="#6-늘-최고만-고르면--탐욕의-함정" title="Permanent link">&para;</a></h2>
 <p>이제 실험입니다. 보리가 탐욕 정책만 쓰면 어떻게 될까요? 모든 통의 추정값을 0으로 두고 출발해, 같은 씨앗(seed=0)으로 300번 눌러 보았습니다. 아래 그림의 위쪽 칸입니다.</p>
 <p><img alt="같은 씨앗으로 300걸음씩 한 실험 두 개. 위 '늘 최고만 고르기(ε = 0) — 간식 130개 / 300번': 1번째에 통 B에서 첫 간식을 받아 Q_B가 1이 된 뒤 통 B만 고른다. Q_B는 8번째에 0.125까지 떨어졌다가 0.43 근처에 머문다. 통 A와 C는 한 번도 열지 않아 Q가 0이다(참값 0.2, 0.8). 아래 띠에는 300번 모두 통 B를 고른 표시가 있다. 아래 '가끔 아무 통이나 고르기(ε = 0.1) — 간식 221개 / 300번': 10번째에 처음 통 C를 열어 간식을 받은 뒤로 주로 통 C를 고르고, 300걸음 뒤 Q는 A 0.20, B 0.47, C 0.77로 참값 0.2, 0.5, 0.8에 가깝다. 아래 띠에는 대부분 통 C이고 가끔 통 A, B를 고른 표시가 흩어져 있다" src="images/fig05_greedy_vs_epsilon.png" /></p>
-<p>보리는 첫 걸음에 통 B를 눌렀고(셋 다 0이라 무작위로 골랐습니다), 운 좋게 간식을 받았습니다. <span class="arithmatex">\(Q(\mathrm{B}) = 1\)</span>이 되었고 나머지는 0입니다. 그 뒤로 통 B는 간식을 자주 주지 않아서 8번째 걸음에는 <span class="arithmatex">\(Q(\mathrm{B})\)</span>가 0.125까지 떨어집니다. 그래도 0보다 크므로 탐욕 정책은 여전히 통 B를 고릅니다. 결국 보리는 300번 모두 통 B를 눌러 간식 130개를 받았고, 간식이 가장 잘 나오는 통 C는 <strong>한 번도 열어 보지 않았습니다.</strong></p>
+<p>보리는 첫걸음에 통 B를 눌렀고(셋 다 0이라 무작위로 골랐습니다), 운 좋게 간식을 받았습니다. <span class="arithmatex">\(Q(\mathrm{B}) = 1\)</span>이 되었고 나머지는 0입니다. 그 뒤로 통 B는 간식을 자주 주지 않아서 8번째 걸음에는 <span class="arithmatex">\(Q(\mathrm{B})\)</span>가 0.125까지 떨어집니다. 그래도 0보다 크므로 탐욕 정책은 여전히 통 B를 고릅니다. 결국 보리는 300번 모두 통 B를 눌러 간식 130개를 받았고, 간식이 가장 잘 나오는 통 C는 <strong>한 번도 열어 보지 않았습니다.</strong></p>
 <p>이것은 운 나쁜 한 번이 아닙니다. 처음에는 모든 추정값이 0이니 보리는 아무 통이나 누릅니다. 그러다 어느 통에서 처음 간식이 나오면 그 통의 추정값은 0보다 커지고, 그 뒤로는 절대 0으로 돌아가지 않습니다(간식을 한 번이라도 받은 통의 평균은 0보다 큽니다). 다른 통은 0에 머무르니, <strong>처음 간식을 준 통에 영원히 갇힙니다.</strong></p>
 <p>그렇다면 처음 간식을 주는 통이 통 C일 확률은 얼마일까요? 셋 중 하나를 고르는 확률은 같으니, 간식이 잘 나오는 통일수록 먼저 간식을 줄 가능성이 큽니다. 계산하면 <span class="arithmatex">\(0.8 / (0.2 + 0.5 + 0.8) = 0.533\)</span>입니다. 같은 실험을 씨앗만 바꿔 2,000번 되풀이했더니 52.4%가 통 C에, 나머지 47.6%는 더 나쁜 통에 갇혔습니다. 걸음마다 받은 평균 보상은 0.616으로, 이론값 <span class="arithmatex">\((0.2^2 + 0.5^2 + 0.8^2)/1.5 = 0.62\)</span>와 맞습니다. 늘 통 C를 고를 때의 0.8에 한참 못 미칩니다.</p>
 <blockquote>
@@ -1771,15 +1971,38 @@ a_t = \begin{cases} \arg\max_{a} Q(a) &amp; \text{with probability } 1 - \vareps
 <li>첫 줄: <span class="arithmatex">\(1 - \varepsilon\)</span>의 확률로 추정값이 가장 큰 행동을 고릅니다(활용).</li>
 <li>둘째 줄: <span class="arithmatex">\(\varepsilon\)</span>의 확률로 모든 행동 가운데 무작위로 하나를 고릅니다(탐험). 이때 가장 좋아 보이는 행동이 뽑힐 수도 있습니다.</li>
 </ul>
-<p><strong>③ 말로 읽기</strong> — "대부분은 지금 가장 좋아 보이는 것을 고르고, 열 번에 한 번쯤은(ε = 0.1) 눈을 감고 아무거나 고른다."</p>
+<p><strong>③ 말로 읽기</strong> — "대부분은 지금 가장 좋아 보이는 것을 고르고, 열 번에 한 번쯤은(ε = 0.1) 눈을 감고 아무거나 고른다." 보리로 치면, 대개는 지금까지 가장 믿음직했던 통으로 가지만 열 번에 한 번쯤은 호기심에 아무 통에나 코를 대 보는 셈입니다.</p>
 <p><strong>④ 숫자 예시</strong> — 통이 세 개이고 <span class="arithmatex">\(\varepsilon = 0.1\)</span>이며 지금 추정값이 <span class="arithmatex">\(Q = (0.2, 0.47, 0.77)\)</span>이라고 합시다. 통 C가 뽑힐 확률은 <span class="arithmatex">\(0.9 + 0.1 \times \frac{1}{3} = 0.933\)</span>, 통 A와 B는 각각 <span class="arithmatex">\(0.1 \times \frac{1}{3} = 0.033\)</span>입니다. 추정값이 참값과 똑같아진 뒤에도 6.7%는 손해 보는 통에 쓰므로, 걸음마다 받는 평균 보상의 한계는 <span class="arithmatex">\(0.9 \times 0.8 + 0.1 \times 0.5 = 0.77\)</span>입니다. <span class="arithmatex">\(\varepsilon = 0.01\)</span>이면 한계가 통 C 99.3%, 평균 보상 0.797로 올라갑니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">eps</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">Q</span> <span class="o">==</span> <span class="n">Q</span><span class="o">.</span><span class="n">max</span><span class="p">())))</span>
 </code></pre></div>
-<p><strong>ε-탐욕</strong>(ε-greedy) 정책은 탐욕 정책에 탐험을 조금 섞은 정책입니다. 행동을 확률로 고르므로 2절의 <span class="arithmatex">\(\pi(a \mid s)\)</span> 꼴의 정책입니다. 탐험의 몫 <span class="arithmatex">\(\varepsilon\)</span> 덕분에 어떤 통도 끝없이 버려지지 않습니다. 오래 하면 모든 통을 충분히 눌러 보게 되고, 추정값은 참값에 다가가며, 탐욕으로 고르는 통은 결국 통 C가 됩니다. 6절 그림의 아래 칸이 그 모습입니다. 첫 걸음에 통 B에서 간식을 받은 것은 위 칸과 같지만, 10번째 걸음에 탐험으로 처음 통 C를 눌러 간식을 받자 <span class="arithmatex">\(Q(\mathrm{C})\)</span>가 1이 되어 그 뒤로 주로 통 C를 고릅니다. 300번 동안 간식은 221개로, 탐욕 정책의 130개보다 훨씬 많습니다.</p>
+<p>④의 계산을 그림으로 그리면 다음과 같습니다. ε-탐욕은 두 번 뽑습니다. 먼저 '탐험할까?'를 뽑고, 탐험이라면 세 통 가운데 하나를 다시 뽑습니다. 가장 커 보이는 통은 두 갈래 모두에서 뽑힐 수 있으므로 두 갈래의 확률을 더합니다.</p>
+<p><img alt="ε-탐욕이 통을 고르는 두 갈래 길(ε = 0.1). 왼쪽 상자 '지금의 추정값'에 Q(A) = 0.2(회색 막대), Q(B) = 0.47(보라 막대), Q(C) = 0.77(청록 막대, 굵은 글씨)이 있고, 아래에 '가장 커 보이는 통: C'라고 적혀 있다. 화살표를 따라 회색 상자 '첫 번째 뽑기: 탐험할까?'로 가고, 거기서 두 갈래로 나뉜다. 위로 가는 보라 실선 화살표 '아니오, 확률 1 − ε = 0.9'는 보라 상자 '활용: 가장 커 보이는 통 C'를 거쳐 청록 테두리 상자 '통 C 0.9'에 닿는다. 아래로 가는 회색 점선 화살표 '예, 확률 ε = 0.1'은 흰 상자 '탐험(두 번째 뽑기): 세 통 가운데 아무거나(1/3씩)'로 가고, 거기서 점선 화살표 셋이 '통 A 0.1 × 1/3 ≈ 0.033', '통 B 0.1 × 1/3 ≈ 0.033', '통 C 0.1 × 1/3 ≈ 0.033'으로 갈라진다. 오른쪽 '합치면: 통마다 뽑힐 확률'에는 막대 셋이 있다. 통 A 0.033과 통 B 0.033은 아주 짧은 막대이고, 통 C는 '0.9 + 0.033 = 0.933'으로 거의 꽉 찬 청록 막대다. 맨 아래에 '탐험 갈래에서도 가장 커 보이는 통이 1/3의 확률로 다시 뽑힌다. 세 통의 확률을 더하면 1이다'라고 적혀 있다" src="images/fig06_epsilon_tree.png" /></p>
+<p><strong>ε-탐욕</strong>(ε-greedy) 정책은 탐욕 정책에 탐험을 조금 섞은 정책입니다. 행동을 확률로 고르므로 2절의 <span class="arithmatex">\(\pi(a \mid s)\)</span> 꼴의 정책입니다. 탐험의 몫 <span class="arithmatex">\(\varepsilon\)</span> 덕분에 어떤 통도 끝없이 버려지지 않습니다. 오래 하면 모든 통을 충분히 눌러 보게 되고, 추정값은 참값에 다가가며, 탐욕으로 고르는 통은 결국 통 C가 됩니다. 6절 그림의 아래 칸이 그 모습입니다. 첫걸음에 통 B에서 간식을 받은 것은 위 칸과 같지만, 10번째 걸음에 탐험으로 처음 통 C를 눌러 간식을 받자 <span class="arithmatex">\(Q(\mathrm{C})\)</span>가 1이 되어 그 뒤로 주로 통 C를 고릅니다. 300번 동안 간식은 221개로, 탐욕 정책의 130개보다 훨씬 많습니다.</p>
+<p><strong>직접 계산해 보기 2</strong> — 직접 계산해 보기 1의 열 번(B 1, A 0, B 0, B 0, B 0, B 1, B 1, B 0, B 1, C 1)이 바로 이 실험(ε = 0.1)의 처음 열 걸음입니다. (1) 탐욕 정책이었다면 나올 수 없어서, 탐험이었던 것이 분명한 걸음은 몇 번째일까요? (2) 3번째 걸음 직전의 추정값은 <span class="arithmatex">\(Q = (0,\ 1,\ 0)\)</span>입니다. 이 걸음에서 통 C를 누를 확률은 얼마일까요? 통 B가 줄곧 가장 커 보인다면, 통 C를 처음 열기까지 평균 몇 걸음쯤 걸릴까요? (3) 10번째 걸음 뒤 추정값은 <span class="arithmatex">\(Q = (0,\ 0.5,\ 1)\)</span>입니다. 통 C가 줄곧 가장 커 보인다면, 남은 290걸음 동안 통 A는 평균 몇 번쯤 누를까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<p>(1) 걸음마다 '누르기 전에 가장 커 보이던 통'과 실제로 누른 통을 견줍니다.</p>
+<ul>
+<li>2번째 걸음: 누르기 전 <span class="arithmatex">\(Q = (0,\ 1,\ 0)\)</span>이라 탐욕이면 통 B인데, 통 A를 눌렀습니다. 탐험입니다.</li>
+<li>10번째 걸음: 누르기 전 <span class="arithmatex">\(Q = (0,\ 0.5,\ 0)\)</span>이라 탐욕이면 통 B인데, 통 C를 눌렀습니다. 탐험입니다.</li>
+<li>1번째 걸음은 셋 다 0인 동점이라 어느 통을 눌러도 탐욕과 어긋나지 않습니다. 3~9번째 걸음은 가장 커 보이던 통 B를 눌렀으니 기록만으로는 알 수 없습니다.</li>
+</ul>
+<p>실제로 코드 속 난수를 들여다보면 6번째 걸음도 탐험이었는데, 마침 통 B가 뽑혔습니다. 앞의 두 갈래 그림에서 보았듯이, 탐험 갈래에서도 가장 커 보이는 통이 1/3의 확률로 뽑히기 때문입니다.</p>
+<p>(2) 통 C는 탐험 갈래에서만 뽑힙니다.</p>
+<div class="arithmatex">\[
+P(\mathrm{C}) = 0.1 \times \frac{1}{3} = \frac{1}{30} \approx 0.033
+\]</div>
+<p>한 걸음에 <span class="arithmatex">\(1/30\)</span>의 확률로 일어나는 일은 평균 30걸음에 한 번 일어납니다. 그러니 통 C를 처음 열기까지 평균 30걸음쯤 걸립니다. 이 실험에서는 운 좋게 10번째 걸음에 열었습니다. <span class="arithmatex">\(\varepsilon = 0.01\)</span>이면 <span class="arithmatex">\(0.01 \times \frac{1}{3} = \frac{1}{300}\)</span>이라 평균 300걸음쯤 걸립니다. 아래 표에서 ε = 0.01이 느리게 오르는(100걸음에 62%) 까닭이 여기 있습니다.</p>
+<p>(3) 통 A도 탐험 갈래에서만 뽑히므로 한 걸음에 <span class="arithmatex">\(1/30\)</span>입니다.</p>
+<div class="arithmatex">\[
+290 \times \frac{1}{30} \approx 9.7
+\]</div>
+<p>통 B도 같은 9.7번, 통 C는 <span class="arithmatex">\(290 \times (0.9 + \frac{1}{30}) \approx 270.7\)</span>번입니다. 실제 실험에서는 11~300번째 걸음 내내 통 C가 가장 커 보였고, 통 A를 9번, 통 B를 7번, 통 C를 274번 눌렀습니다. 계산과 가깝습니다. 300걸음 동안 탐험한 걸음은 모두 32번(기대 30번)이었습니다.</p>
+</details>
 <h3 id="2000번-되풀이한-평균">2,000번 되풀이한 평균<a class="headerlink" href="#2000번-되풀이한-평균" title="Permanent link">&para;</a></h3>
 <p>한 번의 실험은 운에 흔들리므로, <span class="arithmatex">\(\varepsilon\)</span> = 0, 0.01, 0.1마다 2,000걸음씩 하는 실험을 씨앗을 바꿔 2,000번 되풀이하고 걸음마다 평균을 냈습니다(<code>rlstudy.bandit.average_curve</code>).</p>
-<p><img alt="2,000걸음씩 2,000번 되풀이한 평균. 왼쪽은 걸음마다 받은 평균 보상(20걸음 이동 평균). ε = 0.1(보라)은 200걸음 안에 0.77 근처까지 빠르게 오르고 그대로 머문다. ε = 0.01(청록)은 천천히 올라 1,000걸음 무렵 ε = 0.1을 따라잡고 2,000걸음에서 0.79에 이른다. ε = 0(주황)은 처음부터 0.62 근처에 머문다. 점선은 늘 통 C를 고를 때의 0.8과 아무 통이나 고를 때의 0.5. 오른쪽은 가장 좋은 통 C를 고른 비율. 첫 걸음은 셋 다 33%이고, ε = 0.1은 200걸음에 92%까지 오른 뒤 93% 근처에 머물고, ε = 0.01은 1,100걸음 무렵 ε = 0.1을 넘어 2,000걸음에 97%에 이른다. ε = 0은 52%에서 평평하다" src="images/fig06_epsilon_curves.png" /></p>
+<p><img alt="2,000걸음씩 2,000번 되풀이한 평균. 왼쪽은 걸음마다 받은 평균 보상(20걸음 이동 평균). ε = 0.1(보라)은 200걸음 안에 0.77 근처까지 빠르게 오르고 그대로 머문다. ε = 0.01(청록)은 천천히 올라 1,000걸음 무렵 ε = 0.1을 따라잡고 2,000걸음에서 0.79에 이른다. ε = 0(주황)은 처음부터 0.62 근처에 머문다. 점선은 늘 통 C를 고를 때의 0.8과 아무 통이나 고를 때의 0.5. 오른쪽은 가장 좋은 통 C를 고른 비율. 첫걸음은 셋 다 33%이고, ε = 0.1은 200걸음에 92%까지 오른 뒤 93% 근처에 머물고, ε = 0.01은 1,100걸음 무렵 ε = 0.1을 넘어 2,000걸음에 97%에 이른다. ε = 0은 52%에서 평평하다" src="images/fig07_epsilon_curves.png" /></p>
 <table>
 <thead>
 <tr>
@@ -1826,12 +2049,77 @@ a_t = \begin{cases} \arg\max_{a} Q(a) &amp; \text{with probability } 1 - \vareps
 <li><strong>ε = 0.01은 느리지만 더 높이 오릅니다.</strong> 100걸음에는 62%에 그치지만, 1,100걸음 무렵 ε = 0.1을 앞지르고 2,000걸음에 97.3%에 이릅니다. 마지막 100걸음의 평균 보상은 0.791로 ε = 0.1보다 높습니다.</li>
 </ul>
 <p>그런데 2,000걸음 동안 받은 간식을 모두 세면 ε = 0.1이 1,531개로 ε = 0.01(1,515개)보다 조금 많습니다. 일찍 배운 덕에 앞부분에서 번 간식이 많기 때문입니다. 어느 <span class="arithmatex">\(\varepsilon\)</span>이 좋은지는 <strong>얼마나 오래 할 것인가</strong>에 달려 있습니다. 짧게 할 거라면 빨리 탐험하고, 오래 할 거라면 탐험을 줄이는 편이 낫습니다. 그래서 실제로는 처음에 <span class="arithmatex">\(\varepsilon\)</span>을 크게 두었다가 점점 줄이는 방법도 많이 씁니다. 2.1의 MFEC는 <span class="arithmatex">\(\varepsilon = 0.005\)</span>로, 200번에 한 번만 탐험합니다.</p>
+<h3 id="처음-추정값을-크게-잡으면">처음 추정값을 크게 잡으면<a class="headerlink" href="#처음-추정값을-크게-잡으면" title="Permanent link">&para;</a></h3>
+<p>탐험을 부추기는 방법이 ε-탐욕만 있는 것은 아닙니다. 6절의 탐욕 정책이 갇힌 까닭은 안 눌러 본 통의 추정값 0이 '나쁜 통'처럼 보였기 때문이었습니다. 그렇다면 처음 추정값을 0 대신 일부러 크게, 예를 들어 1로 잡으면 어떨까요? 간식 통에서 1은 받을 수 있는 가장 큰 보상이라, 어떤 통의 평균도 1을 넘지 못합니다. 그래서 안 눌러 본 통은 늘 '아직 모르지만 가장 좋을지도 모르는 통'으로 남습니다. 이렇게 처음 추정값을 일부러 높게 잡아 탐험을 부추기는 방법을 <strong>낙관적 초깃값</strong>(optimistic initial values)이라고 합니다.</p>
+<p><strong>직접 계산해 보기 3</strong> — 처음 추정값을 모두 1로 두고, 탐험 없이(<span class="arithmatex">\(\varepsilon = 0\)</span>) 탐욕 정책으로만 고릅니다. 처음 다섯 번의 기록은 B 1, A 0, C 1, C 0, B 1입니다. 걸음마다 누르기 전에 가장 커 보이던 통(동점이면 그중에서 무작위로 고릅니다)과, 누른 뒤의 <span class="arithmatex">\(Q(\mathrm{A})\)</span>, <span class="arithmatex">\(Q(\mathrm{B})\)</span>, <span class="arithmatex">\(Q(\mathrm{C})\)</span>를 적어 보세요. 처음 추정값이 0이었다면 첫걸음 뒤에 무슨 일이 생겼을까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<p>추정값은 (A, B, C) 순서로 적습니다. 처음 누르는 통은 학습률이 <span class="arithmatex">\(1/1\)</span>이라, 처음의 1이 첫 보상으로 완전히 덮입니다(5절).</p>
+<table>
+<thead>
+<tr>
+<th>걸음</th>
+<th>누르기 전 <span class="arithmatex">\(Q\)</span></th>
+<th>가장 커 보이는 통</th>
+<th>누른 통, 간식</th>
+<th>계산</th>
+<th>누른 뒤 <span class="arithmatex">\(Q\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>(1, 1, 1)</td>
+<td>A, B, C 동점</td>
+<td>B, 1</td>
+<td><span class="arithmatex">\(1 + \frac{1}{1}(1 - 1) = 1\)</span></td>
+<td>(1, 1, 1)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(1, 1, 1)</td>
+<td>A, B, C 동점</td>
+<td>A, 0</td>
+<td><span class="arithmatex">\(1 + \frac{1}{1}(0 - 1) = 0\)</span></td>
+<td>(0, 1, 1)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>(0, 1, 1)</td>
+<td>B, C 동점</td>
+<td>C, 1</td>
+<td><span class="arithmatex">\(1 + \frac{1}{1}(1 - 1) = 1\)</span></td>
+<td>(0, 1, 1)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>(0, 1, 1)</td>
+<td>B, C 동점</td>
+<td>C, 0</td>
+<td><span class="arithmatex">\(1 + \frac{1}{2}(0 - 1) = 0.5\)</span></td>
+<td>(0, 1, 0.5)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>(0, 1, 0.5)</td>
+<td>B</td>
+<td>B, 1</td>
+<td><span class="arithmatex">\(1 + \frac{1}{2}(1 - 1) = 1\)</span></td>
+<td>(0, 1, 0.5)</td>
+</tr>
+</tbody>
+</table>
+<p>탐험을 한 번도 하지 않았는데 세 걸음 만에 세 통을 모두 눌러 봤습니다. 안 눌러 본 통은 추정값 1을 지키므로, 간식을 한 번이라도 놓친 통보다 언제나 앞에 섭니다.</p>
+<p>처음 추정값이 0이었다면 이야기가 달라집니다. 첫걸음에 통 B에서 간식을 받으면 <span class="arithmatex">\(Q = (0,\ 1,\ 0)\)</span>이 되어, 그 뒤로는 통 B만 고릅니다. 6절의 '처음 간식을 준 통에 갇히기'입니다. 두 실험의 갈림길은 2번째 걸음입니다. 처음 값이 1이면 그때도 <span class="arithmatex">\(Q = (1,\ 1,\ 1)\)</span>로 셋이 동점입니다.</p>
+<p>이 기록도 실제 실험 <code>run_bandit([0.2, 0.5, 0.8], 300, 0.0, seed=0, init=1.0)</code>의 처음 다섯 걸음입니다. 같은 씨앗으로 300걸음 끝까지 하면, 처음 값이 0일 때는 6절 그림의 위 칸처럼 통 B만 300번 눌러 간식 130개를 받고, 처음 값이 1일 때는 통 C를 256번 눌러 간식 213개를 받습니다.</p>
+</details>
+<p>낙관적 초깃값이 탐험을 부추기는 것은 처음 몇 걸음뿐이고, 그 뒤로는 보통의 탐욕 정책과 같습니다. 이것으로 탐험 문제가 다 풀리는지는 '스스로 확인하기' 5번에서 따져 봅니다.</p>
 <p>ε-탐욕은 탐험할 때 이미 형편없다고 드러난 통과 거의 안 눌러 본 통을 구별하지 않고 똑같이 고릅니다. 더 영리한 탐험법(덜 눌러 본 통에 가산점을 주는 방법, 톰프슨이 1933년에 제안한 확률 뽑기 등)도 많습니다. 이 책의 1막과 2막은 가장 단순한 ε-탐욕을 씁니다. 2.1의 MFEC도 ε-탐욕을 씁니다.</p>
 <h2 id="8-강화학습이-해낸-일과-남은-숙제">8. 강화학습이 해낸 일과 남은 숙제<a class="headerlink" href="#8-강화학습이-해낸-일과-남은-숙제" title="Permanent link">&para;</a></h2>
 <p>간식 통 실험은 장난감처럼 보이지만, 그 안의 생각(해 보고, 가치를 어림하고, 가치가 큰 쪽을 고르되 가끔 탐험하기)은 강화학습이 거둔 큰 성과에도 그대로 들어 있습니다.</p>
 <ul>
 <li><strong>TD-Gammon(1992)</strong>: IBM의 테사우로(Tesauro)는 백개먼을 두는 신경망이 자기 자신과 대국하며(자기 대국, self-play) 판세의 가치를 배우게 했습니다. 마지막 판(TD-Gammon 2.1)은 150만 판의 자기 대국으로 배워 세계 최정상급 선수에 가까운 실력에 이르렀습니다. 지금 판세의 가치를 '한 수 뒤 판세의 어림'에 맞춰 고치는 방법(1.4에서 다룰 시간차 학습)을 썼습니다.</li>
-<li><strong>DQN(2013/2015)</strong>: 딥마인드의 므니(Mnih) 등은 아타리 2600 게임 49개를 화면의 픽셀과 점수만 보고 배우게 했습니다. 게임마다 따로 학습하되 신경망 구조와 설정은 모두 같았고, 절반이 넘는 29개 게임에서 전문 게임 테스터 점수의 75% 이상을 냈습니다. 화면을 상태로 쓰는 법은 1.5에서 다룹니다.</li>
+<li><strong>DQN(2013/2015)</strong>: 딥마인드의 므니(Mnih) 등은 아타리 2600 게임 49개를 화면의 픽셀과 점수만 보고 배우게 했습니다. 게임마다 따로 학습하되 신경망 구조와 설정은 모두 같았고, 절반이 넘는 29개 게임에서 전문 게임 테스터 점수의 75% 이상을 냈습니다. 화면을 상태로 쓰는 법은 1.6에서 다룹니다.</li>
 <li><strong>AlphaGo(2016)</strong>: 딥마인드의 실버(Silver) 등은 사람의 기보에서 뽑은 약 3천만 개의 수로 먼저 흉내 내기를 배운 뒤(지도학습), 스스로 대국하며 강화학습으로 더 강해지는 바둑 프로그램을 만들었습니다. 2016년 3월 이세돌 9단을 4 대 1로 이겼습니다.</li>
 </ul>
 <p>그런데 이 성과에는 숨은 값이 있습니다. DQN은 게임마다 <strong>5천만 프레임</strong>으로 학습했고, 논문은 이것을 '약 38일치 게임 경험'이라고 적었습니다. 비교 대상이었던 사람 테스터는 게임마다 2시간쯤 연습한 뒤 점수를 냈습니다. TD-Gammon의 150만 판도 사람이 평생 두기 어려운 양입니다. 보리는 몇 번 만에 '앉아'를 배웠습니다. 이 장의 간식 통 실험도 그렇습니다. 통 세 개짜리 쉬운 문제인데도 ε = 0.01로는 1,000걸음을 눌러야 92%의 실험이 통 C를 찾았습니다.</p>
@@ -1840,7 +2128,7 @@ a_t = \begin{cases} \arg\max_{a} Q(a) &amp; \text{with probability } 1 - \vareps
 <p><strong>이 책의 질문: 몇 판 만에 배우는가?</strong></p>
 </blockquote>
 <h2 id="9-이-책의-길">9. 이 책의 길<a class="headerlink" href="#9-이-책의-길" title="Permanent link">&para;</a></h2>
-<p>이 질문에 답하려면 먼저 도구를 갖춰야 합니다. 1막은 모든 강화학습 계보가 함께 쓰는 바탕을 쌓고, 2막에서 첫 번째 답을 봅니다.</p>
+<p>이 질문에 답하려면 먼저 도구를 갖춰야 합니다. 1막은 모든 강화학습 계보가 함께 쓰는 바탕을 여섯 장에 걸쳐 쌓고, 2막에서 첫 번째 답을 봅니다. 1.2~1.4는 내디딘 대로 가는 <strong>미끄럽지 않은 빙판길</strong>에서 한 흐름(세상을 적기 → 가치를 계산하기 → 해 보며 배우기)을 끝까지 갑니다. 숫자가 깔끔해서 한 판을 걸음마다 손으로 따라 계산할 수 있습니다. 그다음 1.5에서 같은 길이 <strong>미끄러워지면</strong> 무엇이 달라지는지 보고, 1.6에서 무대를 게임 화면으로 넓힙니다.</p>
 <table>
 <thead>
 <tr>
@@ -1860,24 +2148,30 @@ a_t = \begin{cases} \arg\max_{a} Q(a) &amp; \text{with probability } 1 - \vareps
 <tr>
 <td></td>
 <td><a href="../ch02-gridworld-and-mdp/">1.2 빙판길과 MDP</a></td>
-<td>상태가 있는 세상을 상태·행동·전이·보상으로 적기, 환경을 코드로 다루기</td>
+<td>미끄럽지 않은 빙판길을 상태·행동·전이·보상으로 적기, 한 판을 손으로 따라가기, 환경을 코드로 다루기</td>
 <td>(무대를 차린다)</td>
 </tr>
 <tr>
 <td></td>
 <td><a href="../ch03-return-and-value/">1.3 리턴과 가치</a></td>
-<td>할인된 리턴, 가치 함수, 벨만 방정식, 정책 평가와 개선</td>
-<td>세상의 규칙(전이 확률)을 알 때 계산으로 평가</td>
+<td>미끄럽지 않은 길에서 할인된 리턴, 가치 함수, 벨만 방정식, 정책 평가와 개선, 가치 반복</td>
+<td>세상의 규칙(지도)을 알 때 계산으로 평가</td>
 </tr>
 <tr>
 <td></td>
 <td><a href="../ch04-monte-carlo-and-td/">1.4 몬테카를로와 Q-학습</a></td>
-<td>규칙을 모른 채 해 보며 가치를 어림하기</td>
+<td>미끄럽지 않은 길에서 규칙을 모른 채 해 보며 가치를 어림하기</td>
 <td>겪은 리턴, 한 걸음 앞의 추정으로 평가</td>
 </tr>
 <tr>
 <td></td>
-<td><a href="../ch05-atari-environment/">1.5 아타리</a></td>
+<td><a href="../ch05-stochastic-lake/">1.5 미끄러운 빙판길</a></td>
+<td>같은 행동에도 결과가 달라지는 길: 전이 확률, 기댓값, 평균 내며 배우기</td>
+<td>운이 섞인 결과를 확률로 가중한 평균(기댓값)으로 평가</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="../ch06-atari-environment/">1.6 아타리 오락실</a></td>
 <td>게임 화면을 환경으로 다루기</td>
 <td>(무대를 화면으로 넓힌다)</td>
 </tr>
@@ -1908,7 +2202,7 @@ a_t = \begin{cases} \arg\max_{a} Q(a) &amp; \text{with probability } 1 - \vareps
 </tbody>
 </table>
 <p>2막의 MFEC가 내놓는 답은 보리에게 친숙한 생각입니다. "한 번 잘 된 일을 기억해 두면 훨씬 빨리 배운다." 보리는 간식이 나온 자리를 한 번만 겪어도 기억합니다. 평균을 내며 수천 번 되풀이하지 않습니다. 2.1에서 이 생각이 아타리 게임에서 얼마나 통하는지, 그리고 어디서 무너지는지 확인합니다.</p>
-<p>다음 장부터는 매 장이 같은 시험장을 건넙니다. <strong>빙판길</strong>(FrozenLake 4×4)입니다. 16칸짜리 얼음판에서 구멍을 피해 목표 칸까지 가야 하고, 얼음이 미끄러워 고른 방향으로 가지 않을 때가 많습니다. 아무렇게나 걸으면 100판에 한두 판(1.4%)밖에 건너지 못합니다. 장마다 그 장의 방법으로 빙판길을 건너 보고 <strong>빙판길 기록표</strong>에 줄을 하나씩 더해, 도구가 늘수록 기록이 어떻게 바뀌는지 봅니다. 첫 줄은 1.2에서 채웁니다.</p>
+<p>다음 장부터 1.5까지 네 장은 같은 시험장을 건넙니다. 겨울이 와서 보리네 집 뒤 호수가 얼었습니다. 호수 건너편 끝에서 주인이 간식을 들고 보리를 부릅니다. 이것이 <strong>빙판길</strong>(FrozenLake 4×4)입니다. 16칸짜리 얼음판에서 군데군데 깨진 구멍을 피해 목표 칸까지 가야 하고, 간식(보상)은 목표 칸에 닿았을 때 한 번만 나옵니다. 1.2~1.4에서는 얼음 위에 첫눈이 소복이 덮여 미끄럽지 않습니다. 보리는 내디딘 방향으로 정확히 한 칸 갑니다. 그래도 아무렇게나 걸으면 100판에 한두 판(1.4%)밖에 건너지 못합니다. 1.5에서는 밤새 바람이 눈을 쓸어 가 맨얼음이 드러나고, 같은 방향으로 내디뎌도 옆으로 미끄러지곤 합니다. 장마다 그 장의 방법으로 빙판길을 건너 보고 <strong>빙판길 기록표</strong>에 줄을 하나씩 더해, 도구가 늘수록 기록이 어떻게 바뀌는지 봅니다. 첫 줄은 1.2에서 채웁니다.</p>
 <hr />
 <h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
 <h3 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h3>
@@ -1934,7 +2228,7 @@ a_t = \begin{cases} \arg\max_{a} Q(a) &amp; \text{with probability } 1 - \vareps
 <tr>
 <td>③</td>
 <td><span class="arithmatex">\(Q_{n+1} = Q_n + \frac{1}{n}(r_n - Q_n)\)</span></td>
-<td>평균을 숫자 두 개로 고쳐 간다. 새 추정 = 옛 추정 + 보폭 × (목표 − 옛 추정)</td>
+<td>평균을 숫자 두 개로 고쳐 간다. 새 추정 = 옛 추정 + 학습률 × (목표 − 옛 추정)</td>
 </tr>
 <tr>
 <td>④</td>
@@ -1949,16 +2243,16 @@ a_t = \begin{cases} \arg\max_{a} Q(a) &amp; \text{with probability } 1 - \vareps
 <li>보리가 앉을 때마다 간식을 주었더니, 보리가 앉았다 일어났다를 되풀이합니다. 보상을 어떻게 바꾸면 좋을까요? 이 일은 3절의 어떤 현상과 같을까요?</li>
 <li>통 B를 다섯 번 눌러 보상 0, 1, 1, 0, 1을 받았습니다. <span class="arithmatex">\(Q_1 = 0\)</span>에서 출발해 점진적 평균으로 추정값을 차례로 구해 보세요. 마지막 값은 보통의 평균과 같은가요?</li>
 <li>통 세 개에서 <span class="arithmatex">\(\varepsilon = 0.2\)</span>인 ε-탐욕을 씁니다. 추정값이 참값과 같아진 뒤, 통 C를 고를 확률과 걸음마다 받는 평균 보상은 얼마일까요?</li>
-<li>탐욕 정책(<span class="arithmatex">\(\varepsilon = 0\)</span>)을 쓰되, 모든 통의 추정값을 0 대신 1에서 출발시키면 어떻게 될까요? 이것으로 탐험 문제가 완전히 풀릴까요?</li>
+<li>7절의 낙관적 초깃값처럼, 탐욕 정책(<span class="arithmatex">\(\varepsilon = 0\)</span>)을 쓰되 모든 통의 추정값을 0 대신 1에서 출발시키면 탐험 문제가 완전히 풀릴까요? 어떤 때 여전히 더 나쁜 통에 갇힐까요?</li>
 </ol>
 <details>
 <summary>답 보기</summary>
 <ol>
 <li>(가) 지도학습: 사진마다 정답 숫자가 붙어 있습니다. (나) 강화학습: 정답 조작은 아무도 모르고 점수(보상)만 받습니다. (다) 비지도학습: 정답 없이 비슷한 것끼리 묶습니다. (라) 지도학습: 다음 단어라는 정답이 글에 이미 적혀 있습니다.</li>
 <li>'앉는 순간'이 아니라 '앉은 채로 정해진 시간을 기다렸을 때' 간식을 주면 됩니다. 보상에는 바라는 결과 자체를 적어야 합니다. 에이전트가 보상의 허점을 파고들어 바라지 않은 방식으로 보상을 올린 것이므로 보상 해킹과 같은 현상입니다.</li>
-<li><span class="arithmatex">\(Q\)</span>는 0 → 0(<span class="arithmatex">\(0 + \frac{1}{1}(0 - 0)\)</span>) → 0.5(<span class="arithmatex">\(0 + \frac{1}{2}(1 - 0)\)</span>) → 0.667(<span class="arithmatex">\(0.5 + \frac{1}{3}(1 - 0.5)\)</span>) → 0.5(<span class="arithmatex">\(0.667 + \frac{1}{4}(0 - 0.667)\)</span>) → 0.6(<span class="arithmatex">\(0.5 + \frac{1}{5}(1 - 0.5)\)</span>)입니다. 마지막 값 0.6은 보통의 평균 <span class="arithmatex">\(3/5\)</span>와 같습니다.</li>
+<li><span class="arithmatex">\(Q\)</span>는 0 → 0(<span class="arithmatex">\(0 + \frac{1}{1}(0 - 0)\)</span>) → 0.5(<span class="arithmatex">\(0 + \frac{1}{2}(1 - 0)\)</span>) → 0.667(<span class="arithmatex">\(0.5 + \frac{1}{3}(1 - 0.5)\)</span>) → 0.5(<span class="arithmatex">\(0.667 + \frac{1}{4}(0 - 0.667)\)</span>) → 0.6(<span class="arithmatex">\(0.5 + \frac{1}{5}(1 - 0.5)\)</span>)입니다. 마지막 값 0.6은 보통의 평균 <span class="arithmatex">\(3/5\)</span>과 같습니다.</li>
 <li>통 C를 고를 확률은 <span class="arithmatex">\(0.8 + 0.2 \times \frac{1}{3} \approx 0.867\)</span>이고, 평균 보상은 <span class="arithmatex">\(0.8 \times 0.8 + 0.2 \times 0.5 = 0.74\)</span>입니다. ε = 0.1의 한계(93.3%, 0.77)보다 낮습니다. 탐험을 많이 할수록 빨리 배우지만 천장이 낮아집니다.</li>
-<li>안 눌러 본 통은 추정값이 1이라 어떤 평균보다 작지 않으므로, 보리는 모든 통을 적어도 한 번씩 눌러 봅니다. 이렇게 처음 추정값을 일부러 크게 잡는 것을 <strong>낙관적 초깃값</strong>(optimistic initial values)이라고 합니다. <code>run_bandit([0.2, 0.5, 0.8], 1000, 0.0, seed=s, init=1.0)</code>을 씨앗 2,000개로 돌려 보면, 통 C를 가장 많이 고른 실험이 52.4%에서 82.4%로, 평균 보상이 0.616에서 0.737로 오릅니다. 하지만 완전히 풀리지는 않습니다. 보폭이 <span class="arithmatex">\(1/n\)</span>이라 처음의 1은 첫 보상으로 덮입니다. 통 C를 처음 눌렀을 때 운 나쁘게 간식이 안 나오면 <span class="arithmatex">\(Q(\mathrm{C}) = 0\)</span>이 되어, 다른 통이 0보다 큰 한 다시는 고르지 않습니다.</li>
+<li>안 눌러 본 통은 추정값이 1이라 어떤 평균보다 작지 않으므로, 보리는 모든 통을 적어도 한 번씩 눌러 봅니다(직접 계산해 보기 3). <code>run_bandit([0.2, 0.5, 0.8], 1000, 0.0, seed=s, init=1.0)</code>을 씨앗 2,000개로 돌려 보면, 통 C를 가장 많이 고른 실험이 52.4%에서 82.4%로, 평균 보상이 0.616에서 0.737로 오릅니다. 하지만 완전히 풀리지는 않습니다. 학습률이 <span class="arithmatex">\(1/n\)</span>이라 처음의 1은 첫 보상으로 덮입니다. 통 C를 처음 눌렀을 때 운 나쁘게 간식이 안 나오면 <span class="arithmatex">\(Q(\mathrm{C}) = 0\)</span>이 되어, 다른 통이 0보다 큰 한 다시는 고르지 않습니다.</li>
 </ol>
 </details>
 <h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
@@ -1970,8 +2264,8 @@ a_t = \begin{cases} \arg\max_{a} Q(a) &amp; \text{with probability } 1 - \vareps
 </ul>
 </blockquote>
 <p>보리는 정답을 듣지 않고도 간식만으로 배웠습니다. 기계에게도 같은 길이 있습니다. 행동마다 받은 보상의 평균으로 가치를 어림하고, 가치가 가장 큰 행동을 고르되, 가끔은 일부러 다른 행동도 해 봅니다. 늘 최고만 고르면 처음 운 좋았던 통에 갇히고(2,000번 중 47.6%가 더 나쁜 통에 갇혔습니다), 조금만 탐험해도 가장 좋은 통을 찾아냈습니다.</p>
-<p>하지만 간식 통 실험은 일부러 두 가지를 덜어 낸 세상이었습니다. 첫째, 상황이 하나뿐이었습니다. 실제 보리는 '앉아'를 들으면 앉고 '기다려'를 들으면 멈춰야 합니다. 들은 말(상태)에 따라 좋은 행동이 다릅니다. 둘째, 보상이 바로 왔습니다. 산책길에서 집까지 가는 길을 배우는 보리는 여러 걸음을 걸은 뒤에야 현관에서 간식을 받습니다. 어느 걸음이 잘한 것이었는지는 아무도 알려 주지 않습니다.</p>
-<p>다음 장은 이 두 가지가 다시 들어온 세상을 다룹니다. 빙판길의 칸마다 좋은 방향이 다르고, 보상은 목표 칸에 닿았을 때 한 번만 나옵니다. 이런 세상을 상태, 행동, 전이, 보상으로 적는 틀, 곧 마르코프 결정 과정(Markov decision process, MDP)을 세우고, 빙판길을 코드로 직접 걸어 봅니다.</p>
+<p>하지만 간식 통 실험은 일부러 두 가지를 덜어 낸 세상이었습니다. 첫째, 상황이 하나뿐이었습니다. 실제 보리는 '앉아'를 들으면 앉고 '기다려'를 들으면 멈춰야 합니다. 들은 말(상태)에 따라 좋은 행동이 다릅니다. 둘째, 보상이 바로 왔습니다. 겨울이 와 얼어붙은 호수를 건너 주인에게 가는 보리는 얼음 위를 여러 걸음 걸은 뒤에야 간식을 받습니다. 어느 걸음이 잘한 것이었는지는 아무도 알려 주지 않습니다.</p>
+<p>다음 장은 이 두 가지가 다시 들어온 세상, 곧 첫눈 덮인 빙판길을 다룹니다. 빙판길의 칸마다 좋은 방향이 다르고, 보상은 목표 칸에 닿았을 때 한 번만 나옵니다. 이런 세상을 상태, 행동, 전이, 보상으로 적는 틀, 곧 마르코프 결정 과정(Markov decision process, MDP)을 세우고, 빙판길을 코드로 직접 걸어 봅니다.</p>
 <p>→ 다음: <a href="../ch02-gridworld-and-mdp/">1.2 빙판길 위의 결정 — 상태, 행동, 환경</a></p>
 <hr />
 <details class="appendix">
@@ -1986,25 +2280,28 @@ a_t = \begin{cases} \arg\max_{a} Q(a) &amp; \text{with probability } 1 - \vareps
 <li><strong>Mnih et al. (2015)</strong>. <a href="https://doi.org/10.1038/nature14236">Human-level Control through Deep Reinforcement Learning</a>. <em>Nature</em>. — 아타리 게임 49개를 같은 신경망과 설정으로 학습. 게임마다 5천만 프레임</li>
 <li><strong>Silver et al. (2016)</strong>. <a href="https://doi.org/10.1038/nature16961">Mastering the Game of Go with Deep Neural Networks and Tree Search</a>. <em>Nature</em>. — 지도학습, 자기 대국 강화학습, 탐색을 묶은 AlphaGo</li>
 <li><strong>Clark &amp; Amodei (2016)</strong>. <a href="https://openai.com/index/faulty-reward-functions/">Faulty Reward Functions in the Wild</a>. OpenAI 블로그 글. — CoastRunners 보트의 보상 해킹</li>
-<li><strong>Sutton &amp; Barto (2018)</strong>. <a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction (2nd ed.)</a>. <em>MIT Press</em>. — 강화학습의 표준 교과서(1판 1998). 2장이 멀티암드 밴딧과 ε-탐욕, 3장이 에이전트와 환경, 보상 가설. 저자 누리집에서 무료로 읽을 수 있음</li>
+<li><strong>Sutton &amp; Barto (2018)</strong>. <a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction (2nd ed.)</a>. <em>MIT Press</em>. — 강화학습의 표준 교과서(1판 1998). 2장이 멀티암드 밴딧과 ε-탐욕, 점진적 평균(2.4절), 낙관적 초깃값(2.6절), 3장이 에이전트와 환경, 보상 가설. 저자 누리집에서 무료로 읽을 수 있음</li>
 </ul>
 </details>
 <details class="appendix">
 <summary>그림</summary>
-<p>이 장의 그림 여섯 장은 모두 <a href="https://github.com/MinBang/RL-STUDY/blob/main/act1-foundations/ch01-what-is-rl/images/make_figures.py"><code>images/make_figures.py</code></a>가 그립니다. 그림 1~4는 개념 그림이고, 그림 5~6과 본문의 숫자는 <code>rlstudy.bandit</code>으로 계산합니다. 저장소 최상위 폴더에서 다음을 실행합니다.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>act1-foundations/ch01-what-is-rl/images/make_figures.py<span class="w">           </span><span class="c1"># 그림 여섯 장 + 숫자(몇 분 걸림)</span>
+<p>이 장의 그림 일곱 장은 모두 <a href="https://github.com/MinBang/RL-STUDY/blob/main/act1-foundations/ch01-what-is-rl/images/make_figures.py"><code>images/make_figures.py</code></a>가 그립니다. 그림 1~4는 개념 그림, 그림 6은 구조 그림이고, 그림 5·7과 본문의 숫자(직접 계산해 보기의 기록 포함)는 <code>rlstudy.bandit</code>으로 계산합니다. 저장소 최상위 폴더에서 다음을 실행합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>act1-foundations/ch01-what-is-rl/images/make_figures.py<span class="w">           </span><span class="c1"># 그림 일곱 장 + 숫자(몇 분 걸림)</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>act1-foundations/ch01-what-is-rl/images/make_figures.py<span class="w"> </span>numbers<span class="w">   </span><span class="c1"># 숫자만</span>
 </code></pre></div>
 <ul>
 <li>간식 통: 확률 <code>[0.2, 0.5, 0.8]</code>, 처음 추정값 0</li>
 <li>그림 5(한 번의 실험): <code>run_bandit([0.2, 0.5, 0.8], 300, eps, seed=0)</code>, ε = 0과 0.1</li>
-<li>그림 6과 7절의 표: <code>average_curve([0.2, 0.5, 0.8], 2000, eps, runs=2000, seed=0)</code>, ε = 0, 0.01, 0.1</li>
+<li>직접 계산해 보기 1·2: 그림 5 아래 칸 실험(ε = 0.1, seed=0)의 처음 열 걸음과, 11~300번째 걸음에서 통마다 누른 횟수(9, 7, 274번). <code>run_bandit</code>과 같은 난수 순서로 걸음마다 기록하는 <code>steps_table</code>로 뽑았습니다</li>
+<li>직접 계산해 보기 3: <code>run_bandit([0.2, 0.5, 0.8], 300, 0.0, seed=0, init=1.0)</code>의 처음 다섯 걸음과 300걸음 결과(통 C 256번, 간식 213개)</li>
+<li>그림 6: ε = 0.1, 추정값 (0.2, 0.47, 0.77)일 때 통마다 뽑힐 확률(계산). 같은 비율을 <code>run_bandit([0.0, 1.0, 0.0], 30000, 0.1, seed=0)</code>으로 확인하면 3.4%, 93.2%, 3.4%입니다</li>
+<li>그림 7과 7절의 표: <code>average_curve([0.2, 0.5, 0.8], 2000, eps, runs=2000, seed=0)</code>, ε = 0, 0.01, 0.1</li>
 <li>6절의 52.4%·0.616과 스스로 확인하기 5번의 82.4%·0.737: <code>run_bandit([0.2, 0.5, 0.8], 1000, 0.0, seed=s, init=0.0 또는 1.0)</code>, 씨앗 <code>s</code> = 0~1999</li>
 </ul>
 </details>
 <details class="appendix">
 <summary>새로 나오는 용어</summary>
-<p>강화학습(Reinforcement Learning) · 기계학습(Machine Learning) · 지도학습(Supervised Learning) · 비지도학습(Unsupervised Learning) · 에이전트(Agent) · 환경(Environment) · 상태(State) · 행동(Action) · 보상(Reward) · 걸음(Step) · 에피소드(Episode) · 정책(Policy) · 효과의 법칙(Law of Effect) · 조작적 조건화(Operant Conditioning) · 기댓값(Expected Value) · 보상 가설(Reward Hypothesis) · 리턴(Return) · 보상 해킹(Reward Hacking) · 멀티암드 밴딧(Multi-armed Bandit) · 행동 가치(Action Value) · 탐욕 정책(Greedy Policy) · 점진적 평균(Incremental Mean) · 보폭(Step Size) · 활용(Exploitation) · 탐험(Exploration) · 탐험과 활용의 딜레마(Exploration-Exploitation Dilemma) · ε-탐욕(ε-greedy) · 낙관적 초깃값(Optimistic Initial Values) · 자기 대국(Self-play) · 표본 효율(Sample Efficiency)</p>
+<p>강화학습(Reinforcement Learning) · 기계학습(Machine Learning) · 지도학습(Supervised Learning) · 비지도학습(Unsupervised Learning) · 에이전트(Agent) · 환경(Environment) · 상태(State) · 행동(Action) · 보상(Reward) · 걸음(Step) · 에피소드(Episode) · 정책(Policy) · 효과의 법칙(Law of Effect) · 조작적 조건화(Operant Conditioning) · 기댓값(Expected Value) · 보상 가설(Reward Hypothesis) · 리턴(Return) · 보상 해킹(Reward Hacking) · 멀티암드 밴딧(Multi-armed Bandit) · 행동 가치(Action Value) · 탐욕 정책(Greedy Policy) · 점진적 평균(Incremental Mean) · 학습률(Learning Rate) · 활용(Exploitation) · 탐험(Exploration) · 탐험과 활용의 딜레마(Exploration-Exploitation Dilemma) · ε-탐욕(ε-greedy) · 낙관적 초깃값(Optimistic Initial Values) · 자기 대국(Self-play) · 표본 효율(Sample Efficiency)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>

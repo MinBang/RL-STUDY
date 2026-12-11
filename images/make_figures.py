@@ -23,7 +23,8 @@ plt.rcParams.update({"font.family": ["NanumGothic", "DejaVu Sans"], "savefig.dpi
 # 막 번호, 막 이름, [(장 번호, 짧은 이름, 이번에 쓴 장인가)]
 COURSE = [
     ("1", "1막\n기초", DATA, DATA_SOFT, [("1.1", "강화학습이란", True), ("1.2", "빙판길·MDP", True), ("1.3", "리턴·가치", True),
-                                        ("1.4", "MC·Q-학습", True), ("1.5", "아타리", True)]),
+                                        ("1.4", "MC·Q-학습", True), ("1.5", "미끄러운 길", True),
+                                        ("1.6", "아타리", True)]),
     ("2", "2막\n에피소드 기억", GOOD, GOOD_SOFT, [("2.1", "MFEC", True), ("2.2", "NEC", False)]),
     ("3", "3막\n가치 근사", BLUE, BLUE_SOFT, [("3.1", "DQN", False), ("3.2", "Double DQN", False)]),
     ("4", "4막\n정책 경사", ACCENT, ACCENT_SOFT, [("4.1", "A2C", False), ("4.2", "A3C", False)]),
@@ -103,7 +104,7 @@ def fig_milestones():
 
 
 def fig01_course_map():
-    """첫 화면의 강의 지도: 1막(기초) 다섯 장에서 세 계보로 갈라진다. 이번에 쓴 장은 막의 색, 준비 중인 장은 점선."""
+    """첫 화면의 강의 지도: 1막(기초) 여섯 장에서 세 계보로 갈라진다. 이번에 쓴 장은 막의 색, 준비 중인 장은 점선."""
     W, H, STEP, X0 = 1.15, 0.62, 1.27, 1.75
     fig, ax = plt.subplots(figsize=(9.6, 5.3))
     ax.set_xlim(0, 9.6)

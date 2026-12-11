@@ -2,46 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://minbang.github.io/RL-STUDY/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://minbang.github.io/RL-STUDY/GLOSSARY/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://minbang.github.io/RL-STUDY/STYLE_GUIDE/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://minbang.github.io/RL-STUDY/act1-foundations/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://minbang.github.io/RL-STUDY/act1-foundations/ch01-what-is-rl/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://minbang.github.io/RL-STUDY/act1-foundations/ch02-gridworld-and-mdp/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://minbang.github.io/RL-STUDY/act1-foundations/ch03-return-and-value/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://minbang.github.io/RL-STUDY/act1-foundations/ch04-monte-carlo-and-td/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
-         <loc>https://minbang.github.io/RL-STUDY/act1-foundations/ch05-atari-environment/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <loc>https://minbang.github.io/RL-STUDY/act1-foundations/ch05-stochastic-lake/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://minbang.github.io/RL-STUDY/act1-foundations/ch06-atari-environment/</loc>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://minbang.github.io/RL-STUDY/act2-episodic-control/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://minbang.github.io/RL-STUDY/act2-episodic-control/ch01-mfec/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
 </urlset>

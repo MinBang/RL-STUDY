@@ -2,12 +2,14 @@
 
 실행(저장소 최상위 폴더에서):
     pip install koreanize-matplotlib
-    python act1-foundations/ch01-what-is-rl/images/make_figures.py          # 그림 여섯 장 + 숫자
+    python act1-foundations/ch01-what-is-rl/images/make_figures.py          # 그림 일곱 장 + 숫자
     python act1-foundations/ch01-what-is-rl/images/make_figures.py numbers  # 숫자만
 
 개념 그림: fig01(보리의 '앉아' 훈련), fig02(에이전트와 환경의 고리), fig03(보상 해킹 보트), fig04(간식 통 세 개)
-수치 그림: fig05(한 번의 실험에서 본 탐욕과 ε-탐욕), fig06(2,000번 되풀이한 평균 곡선)
+구조 그림: fig06(ε-탐욕이 통을 고르는 두 갈래 길과 통마다 뽑힐 확률)
+수치 그림: fig05(한 번의 실험에서 본 탐욕과 ε-탐욕), fig07(2,000번 되풀이한 평균 곡선)
 간식 통 실험은 rlstudy.bandit(run_bandit, average_curve)을 그대로 씁니다. 씨앗을 고정했으므로 다시 실행해도 같은 숫자가 나옵니다.
+'직접 계산해 보기'의 기록(누른 통과 받은 간식)도 run_bandit과 같은 난수 순서로 뽑은 실제 기록입니다(steps_table).
 색은 STYLE_GUIDE.md 6절의 색표를 따릅니다.
 """
 import sys
@@ -306,6 +308,27 @@ def trajectory(probs, steps, eps, seed=0, init=0.0):
     return Q_hist, choices, rewards, N
 
 
+def steps_table(probs, steps, eps, seed=0, init=0.0):
+    """'직접 계산해 보기'용 걸음별 기록. run_bandit과 같은 난수 순서로 고르고, 걸음마다
+    (걸음, 누르기 전 Q, 동점 후보, 탐험했나, 누른 통, 간식, 누른 뒤 Q)를 돌려준다."""
+    rng = np.random.default_rng(seed)
+    k = len(probs)
+    Q, N = np.full(k, float(init)), np.zeros(k)
+    rows = []
+    for t in range(steps):
+        before = Q.copy()
+        best = np.flatnonzero(Q == Q.max())
+        explore = rng.random() < eps
+        a = int(rng.integers(k)) if explore else int(rng.choice(best))
+        r = float(rng.random() < probs[a])
+        N[a] += 1
+        Q[a] += (r - Q[a]) / N[a]
+        rows.append((t + 1, before, [JARS[b] for b in best], bool(explore), JARS[a], int(r), Q.copy()))
+    Q2, N2, _ = run_bandit(probs, steps, eps, seed=seed, init=init)
+    assert np.allclose(Q, Q2) and np.allclose(N, N2)
+    return rows
+
+
 def fig05_greedy_vs_epsilon(seed=0, steps=300):
     """같은 씨앗으로 한 번씩: 늘 최고만 고르기(ε=0)와 ε=0.1. 통마다의 추정값 Q와 고른 통."""
     fig = plt.figure(figsize=(12, 7.2))
@@ -353,6 +376,74 @@ def fig05_greedy_vs_epsilon(seed=0, steps=300):
     save(fig, "fig05_greedy_vs_epsilon.png")
 
 
+def fig06_epsilon_tree(eps=0.1, Q=(0.2, 0.47, 0.77)):
+    """ε-탐욕이 통을 고르는 두 갈래 길: 먼저 '탐험할까?'를 뽑고, 탐험이면 세 통 가운데 아무거나 뽑는다."""
+    greedy = int(np.argmax(Q))
+    p = np.full(3, eps / 3)
+    p[greedy] += 1 - eps
+    fig, ax = plt.subplots(figsize=(15, 5.4))
+    ax.set_xlim(0, 15.4)
+    ax.set_ylim(-0.75, 5.4)
+    ax.axis("off")
+
+    # 1) 지금의 추정값
+    box(ax, 0.1, 1.7, 2.9, 2.3, fc="white", ec=INK_2, lw=1.2, r=0.1)
+    ax.text(1.55, 3.65, "지금의 추정값", ha="center", va="center", fontsize=11.5, color=INK, weight="bold")
+    for j in range(3):
+        y = 3.2 - j * 0.4
+        ax.text(0.4, y, f"Q({JARS[j]}) = {Q[j]}", ha="left", va="center", fontsize=10.5,
+                color=INK, weight="bold" if j == greedy else "normal")
+        ax.add_patch(Rectangle((1.85, y - 0.1), 1.0 * Q[j], 0.2, fc=JAR_COLORS[j], ec="none"))
+    ax.text(1.55, 1.98, f"가장 커 보이는 통: {JARS[greedy]}", ha="center", va="center", fontsize=10, color=INK_2)
+    arrow(ax, (3.05, 2.85), (3.55, 2.85), color=INK_2, lw=1.4)
+
+    # 2) 첫 번째 뽑기: 탐험할까?
+    box(ax, 3.6, 2.3, 1.9, 1.1, fc=NEUTRAL_FILL, ec=INK_2, lw=1.2, r=0.1)
+    ax.text(4.55, 3.02, "첫 번째 뽑기", ha="center", va="center", fontsize=10, color=INK_2)
+    ax.text(4.55, 2.63, "탐험할까?", ha="center", va="center", fontsize=11.5, color=INK, weight="bold")
+    arrow(ax, (5.5, 3.15), (7.15, 4.3), color=AGENT, lw=1.8, ms=14)
+    arrow(ax, (5.5, 2.55), (7.15, 1.4), color=INK_2, lw=1.8, ms=14, ls=(0, (4, 3)))
+    ax.text(6.05, 4.05, "아니오", ha="right", va="bottom", fontsize=10.5, color=INK, weight="bold")
+    ax.text(6.05, 3.8, f"확률 $1 - \\varepsilon$ = {1 - eps:g}", ha="right", va="bottom", fontsize=10.5, color=INK)
+    ax.text(6.05, 1.65, "예", ha="right", va="top", fontsize=10.5, color=INK, weight="bold")
+    ax.text(6.05, 1.4, f"확률 $\\varepsilon$ = {eps:g}", ha="right", va="top", fontsize=10.5, color=INK)
+
+    # 3) 갈래 끝: 활용과 탐험
+    box(ax, 7.2, 3.8, 2.7, 1.0, fc=AGENT_LIGHT, ec=AGENT, lw=1.4, r=0.1)
+    ax.text(8.55, 4.47, "활용", ha="center", va="center", fontsize=11.5, color=INK, weight="bold")
+    ax.text(8.55, 4.1, f"가장 커 보이는 통 {JARS[greedy]}", ha="center", va="center", fontsize=10, color=INK)
+    box(ax, 7.2, 0.9, 2.7, 1.0, fc="white", ec=INK_2, lw=1.4, r=0.1)
+    ax.text(8.55, 1.57, "탐험(두 번째 뽑기)", ha="center", va="center", fontsize=11.5, color=INK, weight="bold")
+    ax.text(8.55, 1.2, "세 통 가운데 아무거나(1/3씩)", ha="center", va="center", fontsize=10, color=INK)
+
+    # 4) 잎: 갈래마다 통이 뽑힐 확률
+    leaves = [(4.3, greedy, f"{1 - eps:g}", True)]
+    for j, y in zip(range(3), (2.0, 1.4, 0.8)):
+        leaves.append((y, j, f"{eps:g} × 1/3 ≈ {eps / 3:.3f}", False))
+    for y, j, txt, exploit in leaves:
+        start = (9.9, 4.3) if exploit else (9.9, 1.4)
+        arrow(ax, start, (10.45, y), color=AGENT if exploit else INK_2, lw=1.2, ms=10,
+              ls="-" if exploit else (0, (3, 2)))
+        box(ax, 10.5, y - 0.24, 2.6, 0.48, fc="white", ec=JAR_COLORS[j], lw=1.4, r=0.06)
+        ax.text(10.65, y, f"통 {JARS[j]}", ha="left", va="center", fontsize=10.5, color=INK, weight="bold")
+        ax.text(12.98, y, txt, ha="right", va="center", fontsize=10, color=INK)
+
+    # 5) 합치기: 통마다 뽑힐 확률
+    ax.text(13.55, 4.95, "합치면: 통마다 뽑힐 확률", ha="left", va="center", fontsize=11, color=INK, weight="bold")
+    for j in range(3):
+        y = 4.1 - j * 1.1
+        h = 0.3
+        ax.add_patch(Rectangle((13.55, y - h / 2), 1.7 * p[j], h, fc=JAR_COLORS[j], ec="none"))
+        ax.add_patch(Rectangle((13.55, y - h / 2), 1.7, h, fc="none", ec=FADED, lw=0.8))
+        label = (f"통 {JARS[j]}: {1 - eps:g} + {eps / 3:.3f} = {p[j]:.3f}" if j == greedy
+                 else f"통 {JARS[j]}: {p[j]:.3f}")
+        ax.text(13.55, y + 0.38, label, ha="left", va="center", fontsize=10, color=INK,
+                weight="bold" if j == greedy else "normal")
+    ax.text(7.7, -0.5, f"ε = {eps:g}, 통 세 개. 탐험 갈래에서도 가장 커 보이는 통이 1/3의 확률로 다시 뽑힌다. "
+            f"세 통의 확률을 더하면 {p.sum():g}이다.", ha="center", va="center", fontsize=10.5, color=INK_2)
+    save(fig, "fig06_epsilon_tree.png")
+
+
 def curves():
     """ε마다 2,000번 되풀이한 평균 곡선(rlstudy.bandit.average_curve). 시간이 좀 걸리므로 한 번만 계산한다."""
     if not hasattr(curves, "cache"):
@@ -360,7 +451,7 @@ def curves():
     return curves.cache
 
 
-def fig06_epsilon_curves():
+def fig07_epsilon_curves():
     """2,000번 되풀이한 평균: 걸음마다 받은 평균 보상, 가장 좋은 통(C)을 고른 비율."""
     cs = curves()
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
@@ -404,7 +495,7 @@ def fig06_epsilon_curves():
                      bbox=dict(fc="white", ec=EPS_COLORS[eps], lw=1.2, boxstyle="round,pad=0.25"))
     fig.text(0.5, -0.04, "통 세 개(간식 확률 0.2, 0.5, 0.8), 2,000걸음씩 2,000번 되풀이한 평균. "
              "rlstudy.bandit.average_curve(seed=0)", ha="center", fontsize=10, color=INK_2)
-    save(fig, "fig06_epsilon_curves.png")
+    save(fig, "fig07_epsilon_curves.png")
 
 
 # ---------------------------------------------------------------- 본문의 숫자
@@ -439,6 +530,29 @@ def numbers():
     for eps in (0.0, 0.1):
         Qh, A, R, N = trajectory(PROBS, 300, eps, seed=0)
         print(f"그림 5, ε={eps}, seed=0, 300걸음: 고른 횟수 {N.astype(int)}, 마지막 Q {np.round(Qh[-1], 2)}, 간식 {int(R.sum())}개")
+    # 직접 계산해 보기 1·2: ε = 0.1, seed=0의 처음 열 걸음(그림 5 아래 칸과 같은 실험)
+    rows = steps_table(PROBS, 300, 0.1, seed=0)
+    print("직접 계산해 보기 1·2: ε=0.1, seed=0의 처음 열 걸음")
+    for t, before, best, explore, a, r, after in rows[:10]:
+        print(f"   걸음 {t:2d}: 누르기 전 Q {np.round(before, 3)}, 가장 커 보이는 통 {best}, "
+              f"{'탐험' if explore else '탐욕'}, 통 {a}, 간식 {r} → Q {np.round(after, 3)}")
+    rest = rows[10:]
+    print(f"   걸음 11~300에서 가장 커 보이는 통이 늘 C 하나인가: {all(row[2] == ['C'] for row in rest)}")
+    print(f"   걸음 11~300({len(rest)}걸음)에서 누른 횟수:",
+          {j: sum(row[4] == j for row in rest) for j in JARS},
+          f"(기대: C {len(rest) * (0.9 + 0.1 / 3):.1f}, A·B 각 {len(rest) * 0.1 / 3:.1f})")
+    print(f"   300걸음 동안 탐험한 걸음: {sum(row[3] for row in rows)}번(기대 30번)")
+    Q, N, _ = run_bandit([0.0, 1.0, 0.0], 30000, 0.1, seed=0)   # 통 B만 가장 커 보이게 고정해 비율 확인
+    print(f"   통 B가 늘 가장 커 보일 때(ε=0.1, 30,000걸음) 통마다 고른 비율: {np.round(N / N.sum(), 4)} "
+          f"(이론 {0.1 / 3:.4f}, {0.9 + 0.1 / 3:.4f}, {0.1 / 3:.4f})")
+    # 직접 계산해 보기 3: 낙관적 초깃값(처음 Q = 1, ε = 0), seed=0
+    rows = steps_table(PROBS, 300, 0.0, seed=0, init=1.0)
+    print("직접 계산해 보기 3: ε=0, 처음 Q=1, seed=0의 처음 다섯 걸음")
+    for t, before, best, explore, a, r, after in rows[:5]:
+        print(f"   걸음 {t}: 누르기 전 Q {np.round(before, 3)}, 후보 {best}, 통 {a}, 간식 {r} → Q {np.round(after, 3)}")
+    for init in (0.0, 1.0):
+        Q, N, R = run_bandit(PROBS, 300, 0.0, seed=0, init=init)
+        print(f"   처음 Q={init}, seed=0, 300걸음: 고른 횟수 {N.astype(int)}, 간식 {int(R.sum())}개, 마지막 Q {np.round(Q, 2)}")
 
 
 if __name__ == "__main__":
@@ -450,5 +564,6 @@ if __name__ == "__main__":
         fig03_reward_hacking_boat()
         fig04_treat_jars()
         fig05_greedy_vs_epsilon()
-        fig06_epsilon_curves()
+        fig06_epsilon_tree()
+        fig07_epsilon_curves()
         numbers()

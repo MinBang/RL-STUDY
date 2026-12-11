@@ -19,9 +19,14 @@
   "download": "RL-STUDY_1.4-monte-carlo-and-td.pdf",
   "label": "이 장을 PDF로 내려받기"
  },
- "act1-foundations/ch05-atari-environment": {
-  "file": "1.5-atari-environment.pdf",
-  "download": "RL-STUDY_1.5-atari-environment.pdf",
+ "act1-foundations/ch05-stochastic-lake": {
+  "file": "1.5-stochastic-lake.pdf",
+  "download": "RL-STUDY_1.5-stochastic-lake.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-foundations/ch06-atari-environment": {
+  "file": "1.6-atari-environment.pdf",
+  "download": "RL-STUDY_1.6-atari-environment.pdf",
   "label": "이 장을 PDF로 내려받기"
  },
  "act2-episodic-control/ch01-mfec": {
