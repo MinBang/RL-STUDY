@@ -376,8 +376,8 @@ def fig04_flicker(rgb, gray, k):
     pooled = np.maximum(prev, last)
     g_prev, g_last = ghosts_in(rgb[k - 1]), ghosts_in(rgb[k])
     fig, axes = plt.subplots(1, 3, figsize=(12.5, 6.2))
-    panels = [(prev, g_prev, f"프레임 t$-$1: 유령 {len(g_prev)}마리"),
-              (last, g_last, f"프레임 t: 다른 유령 {len(g_last)}마리"),
+    panels = [(prev, g_prev, f"앞 프레임: 유령 {len(g_prev)}마리"),
+              (last, g_last, f"마지막 프레임: 다른 유령 {len(g_last)}마리"),
               (pooled, {**g_prev, **g_last}, f"두 프레임의 최댓값: 유령 {len({**g_prev, **g_last})}마리")]
     every = {**g_prev, **g_last}
     for ax, (img, shown, title) in zip(axes, panels):

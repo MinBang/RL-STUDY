@@ -128,7 +128,7 @@ def fig01_course_map():
         y = 4.0 - r * 1.32
         ax.plot([X0 - 0.28, X0 - 0.28], [4.0, y + H / 2], color="#bdbdbd", lw=1.0, zorder=0)
         arrow(ax, (X0 - 0.28, y + H / 2), (X0 - 0.01, y + H / 2), color="#bdbdbd")
-    ax.text(X0 + 2.6, 2.68 + H / 2, "한 번 잘 된 일을 기억해 빨리 배운다", fontsize=10.5, va="center", color=GOOD)
+    ax.text(X0 + 2.6, 2.68 + H / 2, "한 번 잘된 일을 기억해 빨리 배운다", fontsize=10.5, va="center", color=GOOD)
     ax.text(X0 + 2.6, 1.36 + H / 2, "신경망으로 가치를 일반화한다", fontsize=10.5, va="center", color=FUT_TX)
     ax.text(X0 + 2.6, 0.04 + H / 2, "정책을 직접 고친다", fontsize=10.5, va="center", color=FUT_TX)
     ax.text(X0, -0.55, "1막은 모든 계보가 함께 쓰는 바탕이고, 2~4막은 계보마다 하나씩입니다. 점선은 아직 쓰지 않은 장입니다.",

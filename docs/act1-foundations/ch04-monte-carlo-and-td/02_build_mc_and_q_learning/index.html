@@ -1346,7 +1346,7 @@
   <span class="md-ellipsis">
     
   
-    2.1 MFEC — 한 번 잘 된 일을 기억하는 에이전트
+    2.1 MFEC — 한 번 잘된 일을 기억하는 에이전트
   
 
     
@@ -1363,7 +1363,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    2.1 MFEC — 한 번 잘 된 일을 기억하는 에이전트
+    2.1 MFEC — 한 번 잘된 일을 기억하는 에이전트
   
 
           </label>
@@ -2660,7 +2660,7 @@ plt.show()</div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>판이 짧습니다. 절반이 6걸음 안에 끝나고, 10만 판 가운데 가장 긴 판도 67걸음이라 100걸음에서 잘린 판은 하나도 없습니다. 초원길에서는 판이 끝나기를 기다려도 잃는 것이 거의 없습니다.</p>
-<p>강화학습의 과제가 모두 이렇게 짧지는 않습니다. 1.6의 아타리 게임 Ms. Pac-Man은 무작위로 두어도 한 판이 평균 486걸음이고, 27,000걸음에서야 잘립니다. 화면을 84×84로 줄여도 한 장에 숫자가 7,056개입니다. 판이 끝나야 배우는 방법이 한 판 동안 들고 있어야 하는 숫자를 세어 봅시다.</p>
+<p>강화학습의 과제가 모두 이렇게 짧지는 않습니다. 1.6의 아타리 게임 Ms. Pac-Man은 버튼을 아무렇게나 눌러도 한 판이 평균 486걸음이고, 27,000걸음에서야 잘립니다. 화면을 84×84로 줄여도 한 장에 숫자가 7,056개입니다. 판이 끝나야 배우는 방법이 한 판 동안 들고 있어야 하는 숫자를 세어 봅시다.</p>
 </div>
 </div>
 </div>
@@ -3053,7 +3053,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3">3. 점진적 평균 — 숫자 두 개만 기억하기<a class="anchor-link" href="#3">¶</a></h2><p>2절에서는 칸마다 합과 개수를 셌습니다. 평균 자체를 고쳐 가도 됩니다. 지금까지의 평균과 개수, 숫자 두 개만 있으면 새 리턴이 올 때마다 평균을 고칠 수 있습니다. 행동을 고르려면 Q가 필요하므로, 이제부터는 칸 대신 (칸, 행동)마다 평균을 냅니다.</p>
+<h2 id="3">3. 점진적 평균 — 숫자 두 개만 기억하기<a class="anchor-link" href="#3">¶</a></h2><p>2절에서는 칸마다 합과 개수를 셌습니다. 평균 자체를 고쳐 가도 됩니다. 지금까지의 평균과 개수, 숫자 두 개만 있으면 새 리턴이 올 때마다 평균을 고칠 수 있습니다. 이것이 <strong>점진적 평균</strong>입니다. 행동을 고르려면 Q가 필요하므로, 이제부터는 칸 대신 (칸, 행동)마다 평균을 냅니다.</p>
 <p><div class="arithmatex">\[N(s,a) \leftarrow N(s,a) + 1, \qquad Q(s,a) \leftarrow Q(s,a) + \frac{1}{N(s,a)}\bigl(G_t - Q(s,a)\bigr)\]</div></p>
 <p>README의 숫자 예시는 (4번 칸, ↓)를 지난 세 판입니다. 판 A(리턴 0), 판 B(리턴 0.59049), 6걸음 최단 길(리턴 0.6561)입니다.</p>
 </div>
@@ -3468,7 +3468,7 @@ print(f"1만 번의 리턴 합: → {right.sum():,.0f}, ↓ {down.sum():,.0f}")<
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5-rlstudy">5. 몬테카를로 제어 직접 만들기 — <code>rlstudy</code>와 맞춰 보기<a class="anchor-link" href="#5-rlstudy">¶</a></h2><p>이제 정해 둔 정책을 평가하는 데서 그치지 않고 정책을 고쳐 갑니다. 1.3의 GPI 고리를 판마다 한 번씩 돕니다.</p>
+<h2 id="5-rlstudy">5. 몬테카를로 제어 직접 만들기 — <code>rlstudy</code>와 맞춰 보기<a class="anchor-link" href="#5-rlstudy">¶</a></h2><p>이제 정해 둔 정책을 평가하는 데서 그치지 않고 정책을 고쳐 갑니다. 1.3의 GPI 고리를 판마다 한 바퀴씩 돌립니다.</p>
 <ol>
 <li><strong>개선</strong>: 지금의 Q 표로 ε-탐욕 정책을 만들어 한 판을 걷습니다.</li>
 <li><strong>평가</strong>: 그 판의 리턴으로 Q 표를 고칩니다. 평균으로 고치면 몬테카를로 제어, 가장 좋은 기록으로 고치면 1.2의 방법입니다.</li>
@@ -4755,7 +4755,8 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Q-학습은 탐험을 섞어 걸었지만 탐욕 정책의 가치(<span class="arithmatex">\(Q^*\)</span>)를 배웠습니다. 실제로 행동하는 정책(행동 정책)과 가치를 배우는 정책(목표 정책)이 다르므로 <strong>오프-폴리시</strong>(off-policy)입니다. 몬테카를로의 숫자는 작지만 틀린 것이 아닙니다. 길 위에서는 지도로 계산한 ε-탐욕 정책의 가치와 거의 같습니다. 자기가 실제로 걸은 정책의 가치를 배우는 <strong>온-폴리시</strong>(on-policy)입니다. 출발 칸이 0.501 대 0.506으로 조금 더 차이 나는 것은, 정책이 엉망이던 초반의 리턴이 <span class="arithmatex">\(1/N\)</span> 평균에 아직 남아 있기 때문입니다. 길에서 먼 1·2·3번 칸은 리턴이 적게 모여 특히 작습니다.</p>
+<p>Q-학습은 탐험을 섞어 걸었지만 탐욕 정책의 가치(<span class="arithmatex">\(Q^*\)</span>)를 배웠습니다. 실제로 행동하는 정책(행동 정책)과 가치를 배우는 정책(목표 정책)이 다르므로 <strong>오프-폴리시</strong>(off-policy)입니다.</p>
+<p>몬테카를로의 숫자는 작지만 틀린 것이 아닙니다. 길 위에서는 지도로 계산한 ε-탐욕 정책의 가치와 거의 같습니다. 자기가 실제로 걸은 정책의 가치를 배우는 <strong>온-폴리시</strong>(on-policy)입니다. 출발 칸이 0.501 대 0.506으로 조금 더 차이 나는 것은, 정책이 엉망이던 초반의 리턴이 <span class="arithmatex">\(1/N\)</span> 평균에 아직 남아 있기 때문입니다. 길에서 먼 1·2·3번 칸은 리턴이 적게 모여 특히 작습니다.</p>
 <p>1.2의 가장 좋은 기록은 탐험의 실수를 기록에 남기지 않으므로, 결정론적인 초원에서는 Q-학습처럼 <span class="arithmatex">\(Q^*\)</span>에 닿습니다. 같은 조건(씨앗 4, γ = 0.9, ε = 0.1)으로 몇 판 만에 64줄이 모두 <span class="arithmatex">\(Q^*\)</span>가 되는지 잽니다.</p>
 </div>
 </div>
@@ -5252,9 +5253,9 @@ plt.show()</div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li><strong>처음 성공하기 전에는 아무것도 배우지 않습니다.</strong> 리턴이 모두 0이라 Q 표가 0 그대로이고, 세 방법 모두 무작위로 걷기와 똑같이 걷습니다. 그래서 같은 씨앗이면 처음 성공한 판이 네 방법 모두 같습니다.</li>
+<li><strong>처음 성공하기 전에는 아무것도 배우지 않습니다.</strong> 리턴이 모두 0이라 Q 표가 0 그대로이고, 네 방법 모두 무작위로 걷기와 똑같이 걷습니다. 그래서 같은 씨앗이면 처음 성공한 판이 네 방법 모두 같습니다.</li>
 <li><strong>가장 좋은 기록은 처음 성공한 바로 그 판에 길을 익힙니다.</strong> 200번 모두 그렇습니다(오른쪽 그림의 맨 위 줄).</li>
-<li><strong>몬테카를로는 지난 실패의 0과 평균하느라 천천히 믿습니다.</strong></li>
+<li><strong>몬테카를로는 지난 실패의 0과 함께 평균 내느라 천천히 믿습니다.</strong></li>
 <li><strong>Q-학습은 성공의 소식이 한 칸씩 거꾸로 번집니다.</strong> 7절과 8절에서 본 그대로입니다. 처음 성공한 바로 그 판에 길을 익힌 적은 한 번도 없습니다.</li>
 <li><strong>Q-학습은 α = 1이든 α = 0.1이든 거의 똑같습니다.</strong> 결정론적인 초원에서 α는 숫자의 크기만 바꾸고, 칸마다 어느 행동이 가장 큰지는 거의 바꾸지 않기 때문입니다.</li>
 </ul>

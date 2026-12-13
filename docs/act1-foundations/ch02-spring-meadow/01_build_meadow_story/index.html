@@ -1175,7 +1175,7 @@
   <span class="md-ellipsis">
     
   
-    2.1 MFEC — 한 번 잘 된 일을 기억하는 에이전트
+    2.1 MFEC — 한 번 잘된 일을 기억하는 에이전트
   
 
     
@@ -1192,7 +1192,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    2.1 MFEC — 한 번 잘 된 일을 기억하는 에이전트
+    2.1 MFEC — 한 번 잘된 일을 기억하는 에이전트
   
 
           </label>
@@ -1712,7 +1712,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </code></pre>
 </blockquote>
 <p>내 컴퓨터에서는 저장소를 받은 폴더에서 이 노트북(<code>act1-foundations/ch02-spring-meadow/</code> 안)을 열고 그대로 실행하면 됩니다. <code>rlstudy</code>를 따로 설치하지 않아도, 아래 칸이 저장소 맨 위 폴더를 찾아 그 안의 <code>rlstudy</code>를 불러옵니다. NumPy, matplotlib, koreanize-matplotlib, Gymnasium이 없다면 저장소 맨 위 폴더에서 <code>pip install -r requirements.txt</code>를 한 번 실행하세요.</p>
-<p>이 노트북의 숫자는 README와 같은 씨앗(seed)으로 계산합니다. 실험마다 <code>np.random.default_rng(씨앗)</code>을 따로 만들어 쓰므로, 몇 번을 다시 실행해도 README와 같은 숫자가 나옵니다. 이야기에 쓰는 씨앗은 아래 칸에 모아 두었습니다.</p>
+<p>이 노트북의 숫자는 README와 같은 씨앗(seed)으로 계산합니다. 씨앗은 컴퓨터가 '무작위' 선택의 순서를 정하는 번호로, 씨앗이 같으면 똑같은 판이 다시 나옵니다. 실험마다 <code>np.random.default_rng(씨앗)</code>을 따로 만들어 쓰므로, 몇 번을 다시 실행해도 README와 같은 숫자가 나옵니다. 이야기에 쓰는 씨앗은 아래 칸에 모아 두었습니다.</p>
 </div>
 </div>
 </div>
@@ -2452,7 +2452,7 @@ t=5: 14번 칸에서 →  →  다음 칸 15, 보상 1.0, 끝났나 True, 잘렸
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>첫째 판은 넷째 걸음에 9번 칸에서 위로 가 5번 구덩이에 빠졌습니다. 둘째 판은 여섯째 걸음에 14번 칸에서 →로 주인에게 닿아 보상 1을 받고 끝났습니다. 보상이 나온 것은 그 한 걸음뿐입니다.</p>
+<p>첫째 판은 넷째 걸음에 9번 칸에서 위로 가 5번 구덩이에 빠졌습니다. 둘째 판은 여섯째 걸음에 14번 칸에서 →으로 주인에게 닿아 보상 1을 받고 끝났습니다. 보상이 나온 것은 그 한 걸음뿐입니다.</p>
 <p>몇 번을 다시 실행해도 결과는 같습니다. 같은 칸에서 같은 방향으로 내디디면 언제나 같은 칸에 닿는 <strong>결정론적</strong>(deterministic) 환경이기 때문입니다.</p>
 </div>
 </div>
@@ -2740,7 +2740,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>1.2 README 2절의 ①, ②, ③ 그대로입니다. 세 길은 모두 14번 칸에서 →로 주인에게 닿습니다. 주인 칸의 이웃은 14번 칸과 11번 구덩이뿐이기 때문입니다. "최적 경로는 아마 이렇겠죠?" 지도를 보는 우리에게 이 문제는 쉽습니다.</p>
+<p>1.2 README 2절의 ①, ②, ③ 그대로입니다. 세 길은 모두 14번 칸에서 →으로 주인에게 닿습니다. 주인 칸의 이웃은 14번 칸과 11번 구덩이뿐이기 때문입니다. "최적 경로는 아마 이렇겠죠?" 지도를 보는 우리에게 이 문제는 쉽습니다.</p>
 </div>
 </div>
 </div>
@@ -3369,11 +3369,12 @@ plt.show()</div>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>손으로 따라가 보면 세 가지가 보입니다.</p>
 <ol>
-<li><strong>보상이 나온 곳은 딱 한 군데입니다.</strong> 14번 칸에서 →로 간 마지막 걸음만 보상 1을 받았고, 앞의 열한 걸음은 모두 0입니다.</li>
+<li><strong>보상이 나온 곳은 딱 한 군데입니다.</strong> 14번 칸에서 →으로 간 마지막 걸음만 보상 1을 받았고, 앞의 열한 걸음은 모두 0입니다.</li>
 <li><strong>헤맨 걸음이 섞여 있습니다.</strong> 울타리를 두 번 밀었고(0번 칸 ←, 1번 칸 ↑, 그림의 ⊥), 6번과 10번 칸을 오갔고(×2), 10번 칸에서 주인 쪽(↓) 대신 왼쪽으로 돌아갔습니다.</li>
 <li><strong>그래도 앞의 걸음들이 길을 열었습니다.</strong> 0번 칸의 →, 2번 칸의 ↓처럼 구덩이를 피해 주인 쪽으로 다가간 걸음이 없었다면 마지막 걸음도 없었습니다.</li>
 </ol>
 <p>간식은 마지막에 한 번 왔는데, 어느 걸음이 잘한 것이었는지는 보리가 스스로 따져야 합니다.</p>
+<p>README 5절처럼 앞으로 자주 쓸 기호를 정해 둡니다. 걸음 <span class="arithmatex">\(t\)</span>에서 받은 보상은 <span class="arithmatex">\(r_t\)</span>로 적습니다. 이 판에서는 <span class="arithmatex">\(r_{11} = 1\)</span>이고 나머지는 0입니다. 한 판에서 받은 보상을 모두 더한 값은 <strong>총보상</strong>(total reward)이라 하고 <span class="arithmatex">\(G\)</span>로 적습니다. 이 판은 <span class="arithmatex">\(G = 1\)</span>, 구덩이에 빠진 판은 <span class="arithmatex">\(G = 0\)</span>입니다. 판이 끝난 뒤 걸음마다 따져 볼 것은 '이 걸음부터 판이 끝날 때까지 받은 보상의 합'이고, 이것을 <span class="arithmatex">\(G_t\)</span>로 적습니다. 첫걸음부터 센 <span class="arithmatex">\(G_0\)</span>이 곧 총보상 <span class="arithmatex">\(G\)</span>입니다. 이 판은 보상이 마지막에 1 한 번뿐이라, 어느 걸음에서 세어도 <span class="arithmatex">\(G_t = 1\)</span>입니다.</p>
 </div>
 </div>
 </div>
@@ -3552,7 +3553,7 @@ print("1,000판 뒤 점수가 적힌 자리:", filled(Q), "· 성공률", wins /
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="7">7. 지나온 걸음 모두에 점수: 가장 좋은 기록<a class="anchor-link" href="#7">¶</a></h2><p>앞의 걸음들도 길을 열었습니다. 그렇다면 <strong>지나온 걸음 모두에 점수를 적으면</strong> 어떨까요? 바꾸는 것은 보상이 아니라 점수입니다. 보상은 그대로 마지막 걸음만 1입니다. 걸음마다 '그 걸음 뒤에 결국 받은 보상'을 계산해 그 칸, 그 방향의 점수로 적습니다.</p>
-<p>끝에서부터 거꾸로 보상을 더해 오면, 걸음마다 '그 걸음 뒤에 결국 받은 것' <span class="arithmatex">\(G_t\)</span>가 나옵니다. 판이 여러 번 쌓이면 같은 자리에 적을 값이 여럿 생기므로, <strong>이미 적힌 값보다 크면 바꿔 적고 아니면 그대로 둡니다.</strong> 늘 가장 좋은 기록을 남기는 셈이라, 이 규칙을 <strong>가장 좋은 기록</strong> 규칙이라고 부릅니다.</p>
+<p>끝에서부터 거꾸로 보상을 더해 오면, 걸음마다 '그 걸음 뒤에 결국 받은 보상', 곧 5절의 <span class="arithmatex">\(G_t\)</span>(걸음 <span class="arithmatex">\(t\)</span>부터 판이 끝날 때까지 받은 보상의 합)가 나옵니다. 판이 여러 번 쌓이면 같은 자리에 적을 값이 여럿 생기므로, <strong>이미 적힌 값보다 크면 바꿔 적고 아니면 그대로 둡니다.</strong> 늘 가장 좋은 기록을 남기는 셈이라, 이 규칙을 <strong>가장 좋은 기록</strong> 규칙이라고 부릅니다.</p>
 <p><div class="arithmatex">\[Q(s_t, a_t) \leftarrow \max\big(Q(s_t, a_t),\ G_t\big)\]</div></p>
 <p>함수의 <code>gamma</code>는 9절에서 다룰 할인율입니다. 지금은 1, 곧 깎지 않고 그대로 더합니다.</p>
 </div>
@@ -3661,7 +3662,7 @@ rlstudy.meadow.write_scores와 같은 점수표: 확인
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>성공한 판에서 지나온 칸과 방향, 모두 11개 자리에 1점이 적혔습니다. 6번 칸의 ↓는 두 번 지났지만 한 자리입니다. 실패한 29판은 '결국 받은 것'이 모두 0이라 <span class="arithmatex">\(\max(0, 0) = 0\)</span>, 점수표를 바꾸지 못합니다.</p>
+<p>성공한 판에서 지나온 칸과 방향, 모두 11개 자리에 1점이 적혔습니다. 6번 칸의 ↓는 두 번 지났지만 한 자리입니다. 실패한 29판은 <span class="arithmatex">\(G_t\)</span>가 모두 0이라 <span class="arithmatex">\(\max(0, 0) = 0\)</span>이 되어 점수표를 바꾸지 못합니다.</p>
 <p>결정론적인 초원길에서는 이 규칙을 믿어도 됩니다. 같은 칸에서 같은 방향으로 가면 언제나 같은 일이 생기므로, 한 번 겪은 가장 좋은 기록은 운이 아니라 그 방향으로 가면 정말로 다시 얻을 수 있는 결과입니다. 이 규칙은 2막 2.1의 MFEC가 아타리 게임에서 쓰는 규칙과 같습니다.</p>
 </div>
 </div>
@@ -3878,7 +3879,7 @@ plt.show()</div>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>보리는 언제나 주인에게 닿습니다. 무작위로 걸을 때의 1.4%에 비하면 놀라운 발전입니다. 점수표만 있으면 정책은 저절로 나오니, 보리는 정책을 따로 배우지 않고 점수표만 고쳐 나가면 됩니다.</p>
 <p>하지만 평균 12.0걸음(11.96걸음)이 걸리고, 가장 짧아도 8걸음입니다. 8걸음에 닿은 판은 12.6%로, 동전 세 번(0번, 1번, 10번 칸)이 모두 헤매지 않는 쪽으로 나올 확률 1/8 = 12.5%와 거의 같습니다(README의 <strong>직접 계산해 보기 3</strong>). 6걸음은 한 번도 나오지 않습니다. 10번 칸에서 ↓를 고를 일이 없기 때문입니다.</p>
-<p>왜 헤맬까요? 0번 칸의 ←(울타리 밀기)와 →(나아가기)가 둘 다 1점이고, 10번 칸의 ↑(되돌아가기)와 ←(나아가기)도 둘 다 1점이기 때문입니다. 헤맨 걸음도 결국 간식으로 이어졌으니 같은 점수를 받았습니다. <strong>빨리 닿든 헤매다 닿든, 지금의 점수 매기기로는 두 궤적이 구별되지 않습니다.</strong></p>
+<p>왜 헤맬까요? 0번 칸에서는 울타리를 미는 ←과 앞으로 나아가는 →이 둘 다 1점이고, 10번 칸에서도 되돌아가는 ↑와 나아가는 ←이 둘 다 1점이기 때문입니다. 헤맨 걸음도 결국 간식으로 이어졌으니 같은 점수를 받았습니다. <strong>빨리 닿든 헤매다 닿든, 지금의 점수 매기기로는 두 궤적이 구별되지 않습니다.</strong></p>
 </div>
 </div>
 </div>
@@ -3889,7 +3890,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9-09">9. 할인율 0.9로 다시 정산하기<a class="anchor-link" href="#9-09">¶</a></h2><p>같은 간식이라도 빨리 받는 편이 낫습니다. 그래서 <strong>주인에게서 한 걸음 멀어질 때마다 점수를 0.9배씩</strong> 깎습니다. 마지막 걸음은 1점, 그 앞은 0.9점, 그 앞은 0.81점입니다. 이 0.9를 <strong>할인율</strong>(discount factor) <span class="arithmatex">\(\gamma\)</span>(감마)라고 합니다. 끝에서부터 거꾸로 셈하면 '내 점수 = 내가 받은 보상 + 0.9 × 바로 뒤 걸음의 점수'입니다.</p>
+<h2 id="9-09">9. 할인율 0.9로 다시 정산하기<a class="anchor-link" href="#9-09">¶</a></h2><p>같은 간식이라도 빨리 받는 편이 낫습니다. 그래서 <strong>주인에게서 한 걸음 멀어질 때마다 점수를 0.9배씩</strong> 깎습니다. 마지막 걸음은 1점, 그 앞은 0.9점, 그 앞은 0.81점입니다. 이 0.9를 <strong>할인율</strong>(discount factor)이라 하고, 그리스 문자 <span class="arithmatex">\(\gamma\)</span>(감마)로 적습니다. 끝에서부터 거꾸로 셈하면 '내 점수 = 내가 받은 보상 + 0.9 × 바로 뒤 걸음의 점수'입니다.</p>
 <p><div class="arithmatex">\[G_t = r_t + \gamma\, G_{t+1}\]</div></p>
 <p>7절의 <code>my_write_scores</code>에 <code>gamma=0.9</code>만 넣으면 됩니다. 걸음마다의 점수는 <code>rlstudy.meadow.discounted_returns</code>로 꺼내 봅니다(15절에서 직접 만듭니다).</p>
 </div>
@@ -4062,7 +4063,7 @@ rlstudy.meadow.write_scores와 같은 점수표: 확인
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="10-8">10. 이 정책을 평가해 보면: 8걸음 길<a class="anchor-link" href="#10-8">¶</a></h2><p>이제 점수 1등은 칸마다 하나뿐입니다. 동점이 없으니 점수를 따라 걸으면 언제나 같은 길입니다. <code>rlstudy.meadow.greedy_path</code>가 그 길을 칸 번호로 돌려줍니다. 정책대로 걸어 보고 그 정책이 얼마나 좋은지 재는 일을 <strong>정책 평가</strong>(policy evaluation)라고 합니다.</p>
+<h2 id="10-8">10. 이 정책을 평가해 보면: 8걸음 길<a class="anchor-link" href="#10-8">¶</a></h2><p>이제 점수 1등은 칸마다 하나뿐입니다. 동점이 없으니 점수를 따라 걸으면 언제나 같은 길입니다. <code>rlstudy.meadow.greedy_path</code>가 그 길을 칸 번호로 돌려줍니다. 이렇게 정책대로 걸어 보고 그 정책이 얼마나 좋은지 재는 일을 <strong>정책 평가</strong>(policy evaluation)라고 합니다.</p>
 </div>
 </div>
 </div>
@@ -4230,7 +4231,7 @@ print(f"0번 칸 →의 점수: {Q9[0, R]:.4f} → {Q_more[0, R]:.4f}   (길이 
 <li>새 방향을 시험해 보는 것을 <strong>탐험</strong>(exploration)이라고 합니다.</li>
 <li>지금까지 알아낸 가장 좋은 방향을 따르는 것을 <strong>활용</strong>(exploitation)이라고 합니다. '착취'라고 옮기기도 합니다.</li>
 </ul>
-<p>이렇게 걷는 법이 <strong>ε-탐욕</strong>(ε-greedy)입니다. ε가 0이면 탐욕 정책, 1이면 4절의 무작위 걷기입니다.</p>
+<p>이렇게 걷는 법이 <strong>ε-탐욕</strong>(ε-greedy)입니다. 탐욕 정책에 ε만큼의 탐험을 섞었다는 뜻입니다. ε가 0이면 탐욕 정책, 1이면 4절의 무작위 걷기입니다.</p>
 </div>
 </div>
 </div>
@@ -4515,7 +4516,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>README 11절 그대로입니다. 탐험을 섞은 지 23판째(처음부터 53번째 판), 보리는 10번 칸에서 점수 1등인 ← 대신 탐험으로 ↓를 골랐고, 14번 칸을 거쳐 6걸음 만에 주인에게 닿았습니다. 이 판을 적자 10번 칸의 ↓가 0.9로 ←의 0.729를 넘었고, 출발 칸까지 거슬러 올라가며 길 위의 점수도 모두 커졌습니다. 이제 점수를 따라가면 ③ 길(0-1-2-6-10-14-15)입니다. 그동안 6판은 탐험하다 구덩이에 빠졌습니다. 탐험의 값입니다.</p>
+<p>README 11절 그대로입니다. 탐험을 섞은 지 23판째(처음부터 53번째 판), 보리는 10번 칸에서 점수 1등인 ← 대신 탐험으로 ↓를 골랐고, 14번 칸을 거쳐 6걸음 만에 주인에게 닿았습니다. 이 판을 적자 10번 칸의 ↓가 0.9로 ←의 0.729를 넘었고, 출발 칸까지 거슬러 올라가며 길 위의 점수도 모두 커졌습니다. 이제 점수를 따라가면 ③ 길(0-1-2-6-10-14-15)입니다. 그동안 6판은 탐험하다 구덩이에 빠졌습니다. 탐험의 대가입니다.</p>
 <p>이 한 번의 이야기는 운이었을까요? 씨앗만 바꿔(1000~1199) 200번 되풀이해, 6걸음 길을 얻기까지 걸린 판 수를 셉니다. ε = 0.2도 함께 봅니다. 몇 초 걸립니다.</p>
 </div>
 </div>
@@ -4616,7 +4617,7 @@ for eps in (0.1, 0.2):
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="12">12. 경험이 쌓이면 덜 헤매기: ε 줄이기<a class="anchor-link" href="#12">¶</a></h2><p>보리는 이제 가장 짧은 길을 압니다. 그런데 여전히 열 번에 한 번은 아무 방향으로나 가서, 가끔은 출발 칸 옆 구덩이에 빠집니다. 사람은 길이 익으면 아는 길로 다닙니다. 보리에게도 <strong>처음에는 탐험을 많이, 경험이 쌓일수록 적게</strong> 하게 합시다. ε를 1.0(완전히 무작위)에서 시작해 200판에 걸쳐 0.05까지 곧게 줄이고, 그 뒤로는 0.05에 머물게 합니다. <span class="arithmatex">\(n\)</span>은 판 번호입니다.</p>
+<h2 id="12">12. 경험이 쌓이면 덜 헤매기: ε 줄이기<a class="anchor-link" href="#12">¶</a></h2><p>보리는 이제 가장 짧은 길을 압니다. 그런데 여전히 열 번에 한 번은 아무 방향으로나 가서, 가끔은 출발 칸 옆 구덩이에 빠집니다. 사람은 길이 익으면 아는 길로 다닙니다. 보리에게도 <strong>처음에는 탐험을 많이, 경험이 쌓일수록 적게</strong> 하게 합시다. ε를 1.0(완전히 무작위)에서 시작해 200판에 걸쳐 0.05까지 곧게(판마다 같은 폭씩) 줄이고, 그 뒤로는 0.05에 머물게 합니다. <span class="arithmatex">\(n\)</span>은 판 번호입니다.</p>
 <p><div class="arithmatex">\[\varepsilon_n = 1.0 - (1.0 - 0.05) \times \frac{n - 1}{199} \quad (n \le 200), \qquad \varepsilon_n = 0.05 \quad (n &gt; 200)\]</div></p>
 </div>
 </div>
@@ -5048,7 +5049,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>이 보리는 55번째 판에 처음 주인에게 닿았고, 그 한 판을 적자마자 점수를 따라가는 길이 ③ 6걸음 길이 되었습니다. 마지막 50판은 98%를 성공했습니다. 길 위의 점수는 0.5905, 0.6561, 0.729, 0.81, 0.9, 1입니다. 주인까지 남은 걸음이 <span class="arithmatex">\(d\)</span>인 칸에서 <span class="arithmatex">\(0.9^{d-1}\)</span>이고, 출발 칸은 <span class="arithmatex">\(0.9^5 = 0.59049\)</span>입니다. 지도를 다 보는 우리가 계산해도 더 커질 수 없는 값입니다(17절에서 확인합니다). 이 점수표를 따르는 탐욕 정책이 <strong>최적 정책</strong>(optimal policy)입니다. 보리는 지도도, 정답도 없이 여기까지 왔습니다.</p>
+<p>이 보리는 55번째 판에 처음 주인에게 닿았고, 그 한 판을 적자마자 점수를 따라가는 길이 ③ 6걸음 길이 되었습니다. 마지막 50판은 98%를 성공했습니다. 길 위의 점수는 0.5905, 0.6561, 0.729, 0.81, 0.9, 1입니다. 주인까지 남은 걸음이 <span class="arithmatex">\(d\)</span>인 칸에서는 <span class="arithmatex">\(0.9^{d-1}\)</span>이고, 출발 칸은 <span class="arithmatex">\(0.9^5 = 0.59049\)</span>입니다. 지도를 다 보는 우리가 계산해도 더 커질 수 없는 값입니다(17절에서 확인합니다). 이 점수표를 따르는 탐욕 정책이 <strong>최적 정책</strong>(optimal policy)입니다. 보리는 지도도, 정답도 없이 여기까지 왔습니다.</p>
 <p>다만 이 말에는 테두리가 있습니다.</p>
 <ul>
 <li><strong>길 밖의 점수까지 최적은 아닙니다.</strong> 그림 (가)에서 0번 칸 ↓는 0.4783, 9번 칸 ↓는 0.2059입니다. 둘 다 참값(0.59049, 0.81)보다 작습니다. 보리가 그 방향으로 가서 잘 걸어 본 적이 없을 뿐입니다. 길을 찾는 데는 길 위의 점수만 맞으면 됩니다.</li>
@@ -5081,7 +5082,7 @@ plt.show()</div>
 <td>14절</td>
 </tr>
 <tr>
-<td>걸음 뒤에 결국 받은 할인된 보상</td>
+<td>걸음 <span class="arithmatex">\(t\)</span>부터 끝까지 받은 할인된 보상의 합 <span class="arithmatex">\(G_t\)</span></td>
 <td>리턴 <span class="arithmatex">\(G_t\)</span>, 할인율 <span class="arithmatex">\(\gamma\)</span></td>
 <td>15절</td>
 </tr>
@@ -5504,7 +5505,7 @@ print("겉을 감싼 래퍼들:", genv, "· 걸음 한도:", genv.spec.max_episo
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="15">15. 리턴과 할인율<a class="anchor-link" href="#15">¶</a></h2><p>1.2에서 판이 끝난 뒤 걸음마다 계산한 '그 걸음 뒤에 결국 받은 할인된 보상'의 정식 이름이 <strong>리턴</strong>(return)입니다.</p>
+<h2 id="15">15. 리턴과 할인율<a class="anchor-link" href="#15">¶</a></h2><p>1.2에서 판이 끝난 뒤 걸음마다 계산한 <span class="arithmatex">\(G_t\)</span>, 곧 '걸음 <span class="arithmatex">\(t\)</span>부터 판이 끝날 때까지 받은 (할인된) 보상의 합'의 정식 이름이 <strong>리턴</strong>(return)입니다. 첫걸음부터 센 리턴 <span class="arithmatex">\(G_0\)</span>은 그 판의 (할인된) 총보상입니다.</p>
 <p><div class="arithmatex">\[G_t = r_t + \gamma\, r_{t+1} + \gamma^2 r_{t+2} + \cdots + \gamma^{T-1-t}\, r_{T-1} = r_t + \gamma\, G_{t+1}\]</div></p>
 <p><span class="arithmatex">\(T\)</span>는 판의 걸음 수이고, 판이 끝난 뒤의 리턴은 0입니다(<span class="arithmatex">\(G_T = 0\)</span>). 오른쪽 꼴이 계산 순서를 알려 줍니다. 마지막 걸음부터 거꾸로, 한 줄에 곱셈 한 번씩입니다. 이번에는 보상 목록만 받는 함수로 짭니다.</p>
 </div>
@@ -5824,7 +5825,7 @@ for s, a in bad:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>길 밖에는 식이 맞지 않는 자리가 남아 있습니다. 9번 칸 ↓는 0.2059로 적혀 있지만, 13번 칸의 가장 큰 점수가 0.729이니 식대로라면 <span class="arithmatex">\(0.9 \times 0.729 = 0.6561\)</span>이어야 합니다. 13번 칸 →는 한 번도 해 보지 않아 0이지만 식대로라면 0.9입니다. 점수표에 적힌 것은 보리가 <strong>겪어 본</strong> 리턴 가운데 가장 큰 값이라, 경험이 모자란 곳은 아직 식을 지키지 못합니다. 1.2의 점수표는 행동 가치 그 자체가 아니라, 겪어 본 판으로 어림한 값입니다.</p>
+<p>길 밖에는 식이 맞지 않는 자리가 남아 있습니다. 9번 칸 ↓는 0.2059로 적혀 있지만, 13번 칸의 가장 큰 점수가 0.729이니 식대로라면 <span class="arithmatex">\(0.9 \times 0.729 = 0.6561\)</span>이어야 합니다. 13번 칸 →은 한 번도 해 보지 않아 0이지만 식대로라면 0.9입니다. 점수표에 적힌 것은 보리가 <strong>겪어 본</strong> 리턴 가운데 가장 큰 값이라, 경험이 모자란 곳은 아직 식을 지키지 못합니다. 1.2의 점수표는 행동 가치 그 자체가 아니라, 겪어 본 판으로 어림한 값입니다.</p>
 <p>모든 자리에서 식을 지키는 표가 바로 <span class="arithmatex">\(Q^{*}\)</span>입니다. 이 식을 한 걸음마다 써서 점수를 고치는 방법이 1.4의 Q-학습이고, 지도를 들고 모든 칸에서 되풀이해 푸는 방법이 다음 절의 가치 반복입니다.</p>
 </div>
 </div>

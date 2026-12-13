@@ -4,14 +4,14 @@
   "download": "RL-STUDY_1.1-what-is-rl.pdf",
   "label": "이 장을 PDF로 내려받기"
  },
- "act1-foundations/ch02-gridworld-and-mdp": {
-  "file": "1.2-gridworld-and-mdp.pdf",
-  "download": "RL-STUDY_1.2-gridworld-and-mdp.pdf",
+ "act1-foundations/ch02-spring-meadow": {
+  "file": "1.2-spring-meadow.pdf",
+  "download": "RL-STUDY_1.2-spring-meadow.pdf",
   "label": "이 장을 PDF로 내려받기"
  },
- "act1-foundations/ch03-return-and-value": {
-  "file": "1.3-return-and-value.pdf",
-  "download": "RL-STUDY_1.3-return-and-value.pdf",
+ "act1-foundations/ch03-rl-concepts": {
+  "file": "1.3-rl-concepts.pdf",
+  "download": "RL-STUDY_1.3-rl-concepts.pdf",
   "label": "이 장을 PDF로 내려받기"
  },
  "act1-foundations/ch04-monte-carlo-and-td": {

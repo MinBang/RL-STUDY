@@ -181,7 +181,7 @@ def q_learning_episode(env, Q, N, rng, gamma=0.99, eps=0.1, alpha=0.1):
 
 
 def episodic_max_episode(env, Q, N, rng, gamma=0.99, eps=0.1):
-    """표로 만든 MFEC: 한 판이 끝나면 Q(s,a) ← max(Q(s,a), G). 한 번이라도 잘 된 기록을 그대로 믿는다."""
+    """표로 만든 MFEC: 한 판이 끝나면 Q(s,a) ← max(Q(s,a), G). 한 번이라도 잘된 기록을 그대로 믿는다."""
     traj = run_episode(env, epsilon_greedy(Q, eps), rng)
     for (s, a, _), g in zip(traj, returns_of(traj, gamma)):
         Q[s, a] = max(Q[s, a], g)
