@@ -6,14 +6,17 @@
     python act1-foundations/ch05-stochastic-lake/images/make_figures.py --numbers     # 본문의 숫자
     python act1-foundations/ch05-stochastic-lake/images/make_figures.py --recompute   # 오래 걸리는 계산을 다시 한다
 
-오래 걸리는 계산(미끄러운 길에서 1만 판 학습 × 방법 3개 × 씨앗 5개, 10만 판으로 잰 성공률)은 결과를
+오래 걸리는 계산(겨울 빙판길에서 1만 판 학습 × 방법 4개 × 씨앗 5개, 10만 판으로 잰 성공률)은 결과를
 images/slow_results.json에 저장해 두고 다시 씁니다. 파일이 없거나 --recompute를 붙이면 새로 계산합니다
-(CPU 4개로 10분 안팎). 씨앗을 고정했으므로 다시 계산해도 같은 값이 나옵니다.
+(CPU 4개로 10분 안팎). 파일에 없는 계산만 있으면 그것만 새로 해서 더합니다. 씨앗을 고정했으므로 다시 계산해도
+같은 값이 나옵니다.
 
 숫자는 모두 rlstudy.frozenlake의 함수(FrozenLake, value_iteration, q_from_v, policy_evaluation, success_rate,
-run_episode, returns_of, train, greedy_from_q, random_policy)로 계산합니다. 빙판길을 그리는 draw_lake는
-1.2의 그림과 생김새를 맞추려고 1.2의 make_figures.py에서 가져왔고, 미끄럽지 않은 길(눈 덮인 길)은 얼음 칸에
-눈 무늬를 얹고 미끄러운 길(맨얼음)은 무늬 없이 그립니다. 색은 STYLE_GUIDE.md 6절의 색표를 따릅니다.
+run_episode, returns_of, train, greedy_from_q, random_policy)로 계산합니다. 봄 초원길은 미끄럽지 않은 빙판길
+(FrozenLake(slippery=False) = rlstudy.meadow.Meadow())이고, 겨울 빙판길은 미끄러운 빙판길(slippery=True)입니다.
+지도를 그리는 draw_lake는 1.2의 그림과 생김새를 맞추려고 옛 1.2의 make_figures.py에서 가져왔고, 봄 초원길
+(meadow=True)은 풀밭 칸을 연한 풀색에 풀잎 무늬로, 구덩이를 갈색으로 그리며, 겨울 빙판길은 얼음 칸을 무늬 없는
+얼음색으로, 구덩이 자리의 얼음 구멍을 짙은 회색으로 그립니다. 색은 STYLE_GUIDE.md 6절의 색표를 따릅니다.
 """
 import json
 import sys
@@ -40,8 +43,11 @@ AGENT, AGENT_MID = "#6a4ce2", "#9a85ec"
 REWARD = "#00b894"
 DANGER, DANGER_LIGHT = "#f47230", "#fde3d6"
 BLUE, BLUE_LIGHT = "#0e3d7e", "#dce6f3"
-CELL_FILL = {"S": "#efefef", "F": "#e3f0fb", "H": "#2f3640", "G": "#00b894"}
+CELL_FILL = {"S": "#efefef", "F": "#e3f0fb", "H": "#2f3640", "G": "#00b894"}            # 겨울 빙판길
+CELL_FILL_MEADOW = {"S": "#efefef", "F": "#e6f4d7", "H": "#5b4636", "G": "#00b894"}     # 봄 초원길
+GRASS = "#8dbf6a"                                                                      # 풀잎 무늬
 CELL_NAME = {"S": "출발", "F": "얼음", "H": "구멍", "G": "목표"}
+CELL_NAME_MEADOW = {"S": "출발", "F": "풀밭", "H": "구덩이", "G": "목표"}
 VALUE_CMAP = LinearSegmentedColormap.from_list("value", ["#ffffff", BLUE])
 VEC = {LEFT: (-1, 0), DOWN: (0, -1), RIGHT: (1, 0), UP: (0, 1)}  # 그림 좌표(위가 +y)
 CELLS = "".join(MAP_4x4)
@@ -59,9 +65,13 @@ GAMMA = 0.99                 # 코드 실험의 할인율(1.3·1.4와 같다). �
 SLIP = FrozenLake(slippery=True)
 FLAT = FrozenLake(slippery=False)
 
-# '어제의 계획': 1.3에서 구한 미끄럽지 않은 길의 최적 정책. 기준 한 판의 길(0-4-8-9-13-14-15)은 그대로 두고,
-# 그 밖의 칸은 Q*(γ=0.9)가 가장 큰 행동(1 오른쪽, 2 아래, 3 왼쪽, 6 아래, 10 아래)이다.
-YESTERDAY = {0: DOWN, 1: RIGHT, 2: DOWN, 3: LEFT, 4: DOWN, 6: DOWN, 8: RIGHT, 9: DOWN, 10: DOWN, 13: RIGHT, 14: RIGHT}
+# '봄에 익힌 길'(봄의 계획): 1.2의 6걸음 최단 길 ①(0-4-8-9-13-14-15)은 그대로 두고, 미끄러져 닿을 수 있는
+# 길 밖의 칸은 봄 초원길의 최적 점수 Q*(γ=0.9, 1.3의 가치 반복)가 가장 큰 행동(1 오른쪽, 2 아래, 3 왼쪽, 6 아래,
+# 10 아래)이다. ③번 길(0-1-2-6-10-14-15)은 출발 칸만 '오른쪽'으로 다른데, 빙판에서는 출발 칸의 '아래'와
+# '오른쪽'이 똑같이 4번 칸·1번 칸·제자리로 1/3씩 퍼지므로 겨울의 결과(성공 확률)가 ①번 길과 똑같다.
+SPRING_PLAN = {0: DOWN, 1: RIGHT, 2: DOWN, 3: LEFT, 4: DOWN, 6: DOWN, 8: RIGHT, 9: DOWN, 10: DOWN, 13: RIGHT,
+               14: RIGHT}
+SPRING_PLAN_3 = {**SPRING_PLAN, 0: RIGHT}           # ③번 길로 익혔을 때(확인용)
 BASE_PATH = [0, 4, 8, 9, 13, 14, 15]
 
 # 주사위로 미끄러짐 정하기: 1·2는 고른 방향, 3·4는 고른 방향을 바라볼 때 왼손 쪽(시계 반대로 90°),
@@ -72,11 +82,13 @@ DICE_EXERCISE = {"가": [3, 1, 2, 1, 2, 1], "나": [1, 1, 6]}   # 직접 계산�
 
 SEEDS = range(5)
 SLOW_FILE = OUT / "slow_results.json"
-LEARNERS = {"q_alpha1": ("q", {"alpha": 1.0}), "q": ("q", {"alpha": 0.1}), "mc": ("mc", {})}
+LEARNERS = {"emax": ("emax", {}), "q_alpha1": ("q", {"alpha": 1.0}), "q": ("q", {"alpha": 0.1}), "mc": ("mc", {})}
+RATE_JOBS = ("random_slip", "random_flat", "spring_plan_slip", "spring_plan_flat",
+             "opt_0.9_slip", "opt_0.99_slip", "opt_0.9999_slip", "opt_0.99_flat")
 
 
-def yesterday_policy(s, rng):
-    return YESTERDAY.get(s, LEFT)
+def spring_policy(s, rng):
+    return SPRING_PLAN.get(s, LEFT)
 
 
 def probs_of(policy_dict):
@@ -88,7 +100,7 @@ def probs_of(policy_dict):
 
 
 # ------------------------------------------------------------------ 계산
-def dice_walk(dice, plan=YESTERDAY):
+def dice_walk(dice, plan=SPRING_PLAN):
     """주사위 눈 목록으로 미끄러운 길을 걷는다. [(t, 칸, 계획한 행동, 주사위, 실제 방향, 다음 칸)]과 끝 칸을 돌려준다."""
     s, rows = 0, []
     for t, d in enumerate(dice):
@@ -140,7 +152,7 @@ def value_iteration_history(env, gamma=GAMMA, tol=1e-10):
 
 def one_cell_updates(n=60, seed=3):
     """4번 칸의 두 행동 '아래'와 '왼쪽'을 n번씩 해 보며 Q-학습으로 고친다(α = 1과 0.1).
-    일지는 정답 Q*에서 출발하고, 다음 칸의 가치는 6절의 V*(γ=0.99)로 고정한다. 그래서 흔들림은 오직
+    점수표는 정답 Q*에서 출발하고, 다음 칸의 가치는 6절의 V*(γ=0.99)로 고정한다. 그래서 흔들림은 오직
     미끄러짐(환경의 운)에서만 온다. 두 α는 같은 주사위(같은 씨앗)를 쓴다."""
     V, Q, _ = optimal()
     out = {}
@@ -173,10 +185,10 @@ def _slow_job(job):
         return name, success_rate(FrozenLake(slippery=True), random_policy, 100_000, seed=1)
     if name == "random_flat":
         return name, success_rate(FrozenLake(slippery=False), random_policy, 100_000, seed=1)
-    if name == "yesterday_slip":
-        return name, success_rate(FrozenLake(slippery=True), yesterday_policy, 100_000, seed=2)
-    if name == "yesterday_flat":
-        return name, success_rate(FrozenLake(slippery=False), yesterday_policy, 100_000, seed=2)
+    if name == "spring_plan_slip":
+        return name, success_rate(FrozenLake(slippery=True), spring_policy, 100_000, seed=2)
+    if name == "spring_plan_flat":
+        return name, success_rate(FrozenLake(slippery=False), spring_policy, 100_000, seed=2)
     if name.startswith("opt"):            # opt_0.99_slip 꼴: 가치 반복(미끄러운 길)의 탐욕 정책을 어느 길에서 재나
         _, g, where = name.split("_")
         _, Q, _ = optimal(float(g))
@@ -185,20 +197,27 @@ def _slow_job(job):
 
 
 def slow_results(recompute=False):
-    """오래 걸리는 계산. slow_results.json이 있으면 읽고, 없거나 recompute이면 계산해 저장한다."""
+    """오래 걸리는 계산. slow_results.json이 있으면 읽고, 없거나 recompute이면 계산해 저장한다.
+    파일에 없는 계산(예: 나중에 더한 방법)만 있으면 그것만 새로 해서 더한다."""
+    out = {"runs": {}, "rates": {}}
     if SLOW_FILE.exists() and not recompute:
-        return json.loads(SLOW_FILE.read_text(encoding="utf-8"))
-    jobs = [("train", n, s) for n in LEARNERS for s in SEEDS]
-    jobs += [("rate", n) for n in ("random_slip", "random_flat", "yesterday_slip", "yesterday_flat",
-                                   "opt_0.9_slip", "opt_0.99_slip", "opt_0.9999_slip", "opt_0.99_flat")]
-    with ProcessPoolExecutor() as ex:
-        res = dict(ex.map(_slow_job, jobs))
-    out = {"note": "make_figures.py --recompute로 만든 값. runs: train(FrozenLake(slippery=True, seed=s), method, "
-                   "10000, seed=s, eval_every=500, eval_episodes=1000). rates: success_rate(..., 100000, seed)",
-           "runs": {k: v for k, v in res.items() if "/" in k},
-           "rates": {k: v for k, v in res.items() if "/" not in k}}
-    SLOW_FILE.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    print("saved", SLOW_FILE.name)
+        out = json.loads(SLOW_FILE.read_text(encoding="utf-8"))
+    renamed = {"yesterday_slip": "spring_plan_slip", "yesterday_flat": "spring_plan_flat"}   # 옛 이름
+    migrated = any(k in renamed for k in out["rates"])
+    out["rates"] = {renamed.get(k, k): v for k, v in out["rates"].items()}
+    jobs = [("train", n, s) for n in LEARNERS for s in SEEDS if f"{n}/{s}" not in out["runs"]]
+    jobs += [("rate", n) for n in RATE_JOBS if n not in out["rates"]]
+    if jobs:
+        with ProcessPoolExecutor() as ex:
+            res = dict(ex.map(_slow_job, jobs))
+        out["runs"].update({k: v for k, v in res.items() if "/" in k})
+        out["rates"].update({k: v for k, v in res.items() if "/" not in k})
+    out["note"] = ("make_figures.py가 만든 값. runs: train(FrozenLake(slippery=True, seed=s), method, 10000, seed=s, "
+                   "eval_every=500, eval_episodes=1000), method = emax(가장 좋은 기록), q(alpha=1.0, 0.1), mc. "
+                   "rates: success_rate(..., 100000, seed)")
+    if jobs or migrated:
+        SLOW_FILE.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+        print("saved", SLOW_FILE.name)
     return out
 
 
@@ -224,30 +243,38 @@ def center(s, x0=0.0, y0=0.0, size=1.0):
     return x0 + (c + 0.5) * size, y0 + (3 - r + 0.5) * size
 
 
-SNOW_DOTS = [(0.16, 0.30), (0.30, 0.12), (0.84, 0.36), (0.70, 0.14), (0.88, 0.70), (0.14, 0.66), (0.50, 0.08),
-             (0.62, 0.88), (0.36, 0.86)]
+GRASS_TUFTS = [(0.18, 0.12), (0.82, 0.14), (0.86, 0.74), (0.14, 0.62), (0.56, 0.84)]   # 칸 안의 풀잎 자리
+
+
+def grass_tuft(ax, x, y, size):
+    """풀잎 세 가닥(가운데는 곧게, 양옆은 비스듬히)을 (x, y)를 밑동으로 그린다."""
+    h = 0.11 * size
+    for dx in (-0.045, 0.0, 0.045):
+        ax.plot([x + dx * size * 0.3, x + dx * size], [y, y + h * (1.0 if dx == 0 else 0.78)], color=GRASS,
+                lw=1.1 * min(size, 1) ** 0.5, solid_capstyle="round", zorder=1.5)
 
 
 def draw_lake(ax, x0=0.0, y0=0.0, size=1.0, letters=True, names=True, numbers=True, fs_letter=17, fs_name=9.5,
-              snow=False, values=None, vmax=None, fmt="{:.3f}", value_fs=11, only=None, value_y=0.5):
-    """4×4 빙판길(1.2의 그림과 같은 모양). 칸 (r, c)는 그림에서 x = x0 + c·size, y = y0 + (3 − r)·size 에 놓는다.
-    snow=True면 얼음 칸에 눈 무늬(미끄럽지 않은 길), False면 맨얼음(미끄러운 길).
-    values가 있으면 출발·얼음 칸을 가치 히트맵(파랑 진하기)으로 칠하고 값을 적는다."""
+              meadow=False, values=None, vmax=None, fmt="{:.3f}", value_fs=11, only=None, value_y=0.5):
+    """4×4 지도(1.2의 그림과 같은 모양). 칸 (r, c)는 그림에서 x = x0 + c·size, y = y0 + (3 − r)·size 에 놓는다.
+    meadow=True면 봄 초원길(연한 풀색 풀밭에 풀잎 무늬, 갈색 구덩이), False면 겨울 빙판길(무늬 없는 얼음,
+    구덩이 자리의 짙은 회색 얼음 구멍). values가 있으면 출발·풀밭(얼음) 칸을 가치 히트맵(파랑 진하기)으로
+    칠하고 값을 적는다."""
     vmax = vmax or (max(values) if values is not None else 1.0)
+    fills, cell_names = (CELL_FILL_MEADOW, CELL_NAME_MEADOW) if meadow else (CELL_FILL, CELL_NAME)
     for s, ch in enumerate(CELLS):
         if only is not None and s not in only:
             continue
         r, c = divmod(s, 4)
         x, y = x0 + c * size, y0 + (3 - r) * size
         use_v = values is not None and ch in "SF"
-        fc = VALUE_CMAP(values[s] / vmax) if use_v else CELL_FILL[ch]
+        fc = VALUE_CMAP(values[s] / vmax) if use_v else fills[ch]
         ax.add_patch(Rectangle((x, y), size, size, fc=fc, ec="white", lw=2.5 * min(size, 1) ** 0.5))
         dark = ch == "H" or (use_v and values[s] / vmax > 0.55)
         txt = "white" if ch in "HG" else INK
-        if snow and ch in "SF" and not use_v:
-            for dx, dy in SNOW_DOTS:
-                ax.add_patch(Circle((x + dx * size, y + dy * size), 0.035 * size, fc="white", ec="none", alpha=0.95,
-                                    zorder=1.5))
+        if meadow and ch == "F" and not use_v:
+            for dx, dy in GRASS_TUFTS:
+                grass_tuft(ax, x + dx * size, y + dy * size, size)
         if numbers:
             ax.text(x + 0.07 * size, y + 0.93 * size, str(s), ha="left", va="top", fontsize=8.5 * min(size, 1) ** 0.3,
                     color="#d0d0d0" if dark else ("white" if ch == "G" else INK_2), zorder=3)
@@ -266,7 +293,7 @@ def draw_lake(ax, x0=0.0, y0=0.0, size=1.0, letters=True, names=True, numbers=Tr
             ax.text(x + 0.93 * size, y + 0.93 * size, "S", ha="right", va="top", fontsize=9, color=INK_2,
                     weight="bold", zorder=3)
         if names and values is None:
-            ax.text(x + 0.5 * size, y + 0.22 * size, CELL_NAME[ch], ha="center", va="center", fontsize=fs_name,
+            ax.text(x + 0.5 * size, y + 0.22 * size, cell_names[ch], ha="center", va="center", fontsize=fs_name,
                     color=txt, zorder=3)
     if only is None:
         ax.add_patch(Rectangle((x0, y0), 4 * size, 4 * size, fill=False, ec=INK_2, lw=1.6))
@@ -345,25 +372,44 @@ def style_axes(ax, grid="y"):
 
 
 # ------------------------------------------------------------------ 그림 1: 비유
-def fig01_windswept_lake(rates):
-    """어제(눈 덮인 길)와 오늘(맨얼음)에 같은 계획을 그린다. 같은 계획, 다른 결과."""
+def snowflake(ax, x, y, r=0.07, color="#a9c3df"):
+    """눈송이(가지 여섯 개)를 (x, y)에 그린다."""
+    for k in range(3):
+        t = np.pi / 2 + k * np.pi / 3
+        ax.plot([x - r * np.cos(t), x + r * np.cos(t)], [y - r * np.sin(t), y + r * np.sin(t)], color=color, lw=1.2,
+                solid_capstyle="round", zorder=2)
+
+
+def hole_labels(ax, text, skip=()):
+    """구멍(구덩이) 칸의 'H' 글자 아래에 작은 이름표를 단다."""
+    for s, ch in enumerate(CELLS):
+        if ch == "H" and s not in skip:
+            x, y = center(s)
+            ax.text(x, y - 0.3, text, ha="center", va="center", fontsize=8.5, color="#e0e0e0", zorder=3)
+
+
+def fig01_winter_meadow(rates):
+    """봄 초원길과, 같은 초원이 얼어붙은 겨울 빙판길에 같은 길(봄에 익힌 6걸음 길)을 그린다. 같은 길, 다른 결과."""
     fig, axes = plt.subplots(1, 2, figsize=(12, 6.6), gridspec_kw={"wspace": 0.1})
     for ax in axes:
         lake_axes(ax, bottom=-1.25, top=4.6)
-    path_plan = {s: YESTERDAY[s] for s in BASE_PATH[:-1]}
+    path_plan = {s: SPRING_PLAN[s] for s in BASE_PATH[:-1]}
 
     ax = axes[0]
-    draw_lake(ax, snow=True, names=False, fs_letter=14, letters="HG")
+    draw_lake(ax, meadow=True, names=False, fs_letter=14, letters="HG")
+    hole_labels(ax, "구덩이")
     plan_arrows(ax, path_plan)
     walker(ax, (0.2, 3.5), r=0.11)
     ax.text(0.2, 3.32, "보리", ha="center", va="top", fontsize=9.5, color=AGENT, weight="bold", zorder=7)
-    ax.set_title("어제: 첫눈이 덮인 빙판길(미끄럽지 않음)", pad=8)
-    ax.text(2, -0.42, "내디딘 방향으로 정확히 한 칸. 6걸음 길을 걸으면", ha="center", fontsize=10.5, color=INK)
-    ax.text(2, -0.88, f"100판에 {100 * rates['yesterday_flat']:.0f}판 성공", ha="center", fontsize=12.5,
+    ax.set_title("봄: 풀밭 초원길(미끄럽지 않음)", pad=8)
+    ax.text(2, -0.42, "내디딘 방향으로 정확히 한 칸. 봄에 익힌 6걸음 길을 걸으면", ha="center", fontsize=10.5,
+            color=INK)
+    ax.text(2, -0.88, f"100판에 {100 * rates['spring_plan_flat']:.0f}판 성공", ha="center", fontsize=12.5,
             color=INK, weight="bold")
 
     ax = axes[1]
-    draw_lake(ax, snow=False, names=False, fs_letter=14, letters="HG")
+    draw_lake(ax, meadow=False, names=False, fs_letter=14, letters="HG")
+    hole_labels(ax, "얼음 구멍", skip=(5,))
     plan_arrows(ax, {k: v for k, v in path_plan.items() if k != 4}, alpha=0.35)
     walker(ax, (0.2, 3.5), r=0.11)
     ax.text(0.2, 3.32, "보리", ha="center", va="top", fontsize=9.5, color=AGENT, weight="bold", zorder=7)
@@ -379,31 +425,29 @@ def fig01_windswept_lake(rates):
             bbox=dict(boxstyle="round,pad=0.15", fc=DANGER_LIGHT, ec=DANGER, lw=0.8))
     ax.text(x - 0.26, y - 0.3, "벽\n1/3", ha="center", va="center", fontsize=9, color=INK, zorder=7,
             linespacing=1.1)
-    for k, yy in enumerate((4.22, 4.42)):                       # 밤새 분 바람
-        xs = np.linspace(0.3 + 0.6 * k, 3.7, 60)
-        ax.plot(xs, yy + 0.05 * np.sin(xs * 5 + k), color=INK_3, lw=1.2)
-    ax.text(3.95, 4.32, "바람", ha="left", va="center", fontsize=9, color=INK_2)
-    ax.set_title("오늘: 눈이 쓸려 간 맨얼음(미끄러움)", pad=8)
-    ax.text(2, -0.42, "같은 계획(흐린 화살표)인데 한 걸음이 세 갈래로 퍼진다", ha="center", fontsize=10.5, color=INK)
-    ax.text(2, -0.88, f"100판에 {100 * rates['yesterday_slip']:.2f}판 성공", ha="center", fontsize=12.5,
+    for k, (sx, sy) in enumerate([(0.35, 4.3), (0.95, 4.45), (1.55, 4.25), (2.2, 4.42), (2.85, 4.28), (3.5, 4.45)]):
+        snowflake(ax, sx, sy, r=0.07 if k % 2 else 0.055)               # 겨울
+    ax.set_title("겨울: 초원이 꽁꽁 언 빙판길(미끄러움)", pad=8)
+    ax.text(2, -0.42, "같은 길(흐린 화살표)인데 한 걸음이 세 갈래로 퍼진다", ha="center", fontsize=10.5, color=INK)
+    ax.text(2, -0.88, f"100판에 {100 * rates['spring_plan_slip']:.2f}판 성공", ha="center", fontsize=12.5,
             color=INK, weight="bold")
-    fig.suptitle("같은 계획, 다른 결과", fontsize=14, color=INK, y=0.99)
-    save(fig, "fig01_windswept_lake.png")
+    fig.suptitle("같은 길, 다른 결과", fontsize=14, color=INK, y=0.99)
+    save(fig, "fig01_winter_meadow.png")
 
 
 # ------------------------------------------------------------------ 그림 2: 전이 확률
 def fig02_transition_fan():
-    """9번 칸에서 네 행동을 고를 때 다음 칸의 확률. 위: 미끄럽지 않은 길, 아래: 미끄러운 길."""
+    """9번 칸에서 네 행동을 고를 때 다음 칸의 확률. 위: 봄 초원길(미끄럽지 않음), 아래: 겨울 빙판길(미끄러움)."""
     fig, axes = plt.subplots(2, 4, figsize=(13, 7.0), gridspec_kw={"wspace": 0.06, "hspace": 0.16})
     local = [4, 5, 6, 8, 9, 10, 12, 13, 14]
-    for row, (env, snow, tag) in enumerate([(FLAT, True, "미끄럽지 않은 길(어제)"), (SLIP, False, "미끄러운 길(오늘)")]):
+    for row, (env, meadow, tag) in enumerate([(FLAT, True, "봄 초원길(미끄럽지 않음)"), (SLIP, False, "겨울 빙판길(미끄러움)")]):
         for col, a in enumerate((LEFT, DOWN, RIGHT, UP)):
             ax = axes[row, col]
             ax.set_xlim(-0.05, 3.05)
             ax.set_ylim(-0.45, 3.05)
             ax.set_aspect("equal")
             ax.axis("off")
-            draw_lake(ax, x0=0.0, y0=0.0, size=1.0, names=False, fs_letter=13, snow=snow, only=local, letters="HG")
+            draw_lake(ax, x0=0.0, y0=0.0, size=1.0, names=False, fs_letter=13, meadow=meadow, only=local, letters="HG")
             # 1~3행이 그림의 y 0~3에, 0~2열이 x 0~3에 온다
             cx, cy = center(9)
             walker(ax, (cx, cy), r=0.12)
@@ -424,16 +468,16 @@ def fig02_transition_fan():
                                              ec=DANGER if hole else AGENT, lw=0.8))
             if row == 0:
                 ax.set_title(f"9번 칸에서 '{ACTIONS[a]}'", fontsize=12, pad=6)
-            outs = ", ".join(f"{s2}번" + ("(구멍)" if CELLS[s2] == "H" else "")
+            outs = ", ".join(f"{s2}번" + (("(구덩이)" if meadow else "(구멍)") if CELLS[s2] == "H" else "")
                              for _, s2, _, _ in sorted(env.P[9][a], key=lambda o: o[1]))
             ax.text(1.5, -0.12, f"다음 칸: {outs}", ha="center", va="top", fontsize=9.5, color=INK_2)
         axes[row, 0].text(-0.25, 1.5, tag, ha="right", va="center", fontsize=12, color=INK, rotation=90,
                           weight="bold")
     handles = [Line2D([0], [0], color=AGENT, lw=2.4, label="고른 방향"),
                Line2D([0], [0], color=AGENT, lw=2, ls=(0, (4, 2)), label="양옆으로 미끄러짐"),
-               Line2D([0], [0], color=DANGER, lw=2, label="구멍으로 가는 갈래(주황)")]
+               Line2D([0], [0], color=DANGER, lw=2, label="구덩이·구멍으로 가는 갈래(주황)")]
     fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=10.5, bbox_to_anchor=(0.5, 0.0))
-    fig.text(0.5, -0.035, "미끄럽지 않은 길은 갈래가 하나(확률 1), 미끄러운 길은 셋(1/3씩)이다. 고른 방향의 정반대로는 가지 않는다",
+    fig.text(0.5, -0.035, "봄 초원길은 갈래가 하나(확률 1), 겨울 빙판길은 셋(1/3씩)이다. 고른 방향의 정반대로는 가지 않는다",
              ha="center", fontsize=10.5, color=INK_2)
     save(fig, "fig02_transition_fan.png")
 
@@ -445,10 +489,10 @@ def fig03_dice_episode():
     ax = fig.add_axes([0.0, 0.06, 0.42, 0.86])
     lake_axes(ax)
     draw_lake(ax, names=False, fs_letter=13, letters="HG")
-    plan_arrows(ax, YESTERDAY, color=AGENT_MID, lw=1.4, ms=10, alpha=0.45)
+    plan_arrows(ax, SPRING_PLAN, color=AGENT_MID, lw=1.4, ms=10, alpha=0.45)
     draw_path(ax, [(s, a, real, s2) for _, s, a, _, real, s2 in rows])
     walker(ax, (0.8, 3.2), r=0.1)
-    ax.set_title(f"어제의 계획(흐린 화살표)대로 걸은 한 판: {len(rows)}걸음 만에 {end}번 구멍", fontsize=11.5, pad=6)
+    ax.set_title(f"봄에 익힌 길(흐린 화살표)대로 빙판을 걸은 한 판: {len(rows)}걸음 만에 {end}번 구멍", fontsize=11.5, pad=6)
 
     a2 = fig.add_axes([0.45, 0.06, 0.55, 0.86])
     a2.set_xlim(0, 10)
@@ -490,7 +534,7 @@ def fig03_dice_episode():
 
 # ------------------------------------------------------------------ 그림 4: 리턴의 분포와 기댓값
 def fig04_return_distribution():
-    probs = probs_of(YESTERDAY)
+    probs = probs_of(SPRING_PLAN)
     goal = arrival_distribution(SLIP, probs)            # L걸음에 목표에 닿을 확률
     L = np.arange(1, 101)
     G = GAMMA ** (L - 1)
@@ -507,7 +551,7 @@ def fig04_return_distribution():
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_ylabel("확률(%)")
     ax.set_xlabel("한 판의 리턴 $G_0$ ($\\gamma$ = 0.99)")
-    ax.set_title("(가) 어제의 길: 리턴이 늘 같다", loc="left", fontsize=11)
+    ax.set_title("(가) 봄 초원길: 리턴이 늘 같다", loc="left", fontsize=11)
     style_axes(ax)
 
     ax = axes[1]
@@ -531,13 +575,13 @@ def fig04_return_distribution():
     ax.set_xlabel("한 판의 리턴 $G_0$ ($\\gamma$ = 0.99)")
     ax.set_ylabel("확률(%)")
     ax.legend(frameon=False, loc="upper right", fontsize=9.5)
-    ax.set_title("(나) 오늘의 길, 같은 계획: 리턴이 판마다 다르다", loc="left", fontsize=11)
+    ax.set_title("(나) 겨울 빙판길, 같은 길: 리턴이 판마다 다르다", loc="left", fontsize=11)
     style_axes(ax)
 
     ax = axes[2]
     for k, seed in enumerate((7, 8, 9)):
         env, rng = FrozenLake(slippery=True, seed=seed), np.random.default_rng(seed)
-        g = np.array([returns_of(run_episode(env, yesterday_policy, rng), GAMMA)[0] for _ in range(20_000)])
+        g = np.array([returns_of(run_episode(env, spring_policy, rng), GAMMA)[0] for _ in range(20_000)])
         run = np.cumsum(g) / np.arange(1, len(g) + 1)
         ax.plot(np.arange(1, len(g) + 1), run, color=[AGENT, AGENT_MID, "#b9acf2"][k], lw=1.4)
     ax.axhline(v_pi, color=BLUE, lw=1.8, ls="--")
@@ -629,7 +673,7 @@ def fig06_value_iteration():
         cy = y + 0.2
         arrow(ax, (x - 0.17 * dx, cy - 0.17 * dy), (x + 0.17 * dx, cy + 0.17 * dy), color="white" if dark else INK,
               lw=2.0, ms=13, zorder=6)
-    ax.set_title(f"미끄러운 길의 최적 가치 $V^*$와 최적 행동 ($\\gamma$ = 0.99)", fontsize=11.5, pad=6)
+    ax.set_title(f"겨울 빙판길의 최적 가치 $V^*$와 최적 행동 ($\\gamma$ = 0.99)", fontsize=11.5, pad=6)
     cax = fig.add_axes([0.385, 0.12, 0.01, 0.7])
     sm = plt.cm.ScalarMappable(cmap=VALUE_CMAP, norm=plt.Normalize(0, V.max()))
     cb = fig.colorbar(sm, cax=cax)
@@ -637,10 +681,10 @@ def fig06_value_iteration():
 
     a2 = fig.add_axes([0.5, 0.14, 0.48, 0.72])
     xs = np.arange(1, len(hist_s) + 1)
-    a2.plot(xs, [h[0] for h in hist_s], color=AGENT, lw=2.2, label=f"미끄러운 길: {len(hist_s)}번 훑기")
+    a2.plot(xs, [h[0] for h in hist_s], color=AGENT, lw=2.2, label=f"겨울 빙판길: {len(hist_s)}번 훑기")
     xf = np.arange(1, len(hist_f) + 1)
     a2.plot(xf, [h[0] for h in hist_f], color=INK_2, lw=2.0, marker="o", ms=4, ls="--",
-            label=f"미끄럽지 않은 길: {len(hist_f)}번 훑기")
+            label=f"봄 초원길: {len(hist_f)}번 훑기")
     a2.plot([len(hist_s)], [hist_s[-1][0]], "o", color=AGENT, ms=7)
     a2.annotate(f"{len(hist_s)}번째에 멈춤\n$V(S)$ = {hist_s[-1][0]:.3f}", (len(hist_s), hist_s[-1][0]),
                 xytext=(120, 0.2), fontsize=10, color=INK, arrowprops=dict(arrowstyle="-|>", color=INK_2, lw=1))
@@ -709,7 +753,7 @@ def fig07_back_to_the_hole():
 
     ax = axes[2]
     lake_axes(ax, pad=0.08, bottom=-0.95, top=4.45)
-    draw_lake(ax, snow=True, names=False, fs_letter=13, letters="HG")
+    draw_lake(ax, meadow=True, names=False, fs_letter=13, letters="HG")
     pi = Q.argmax(1)
     plan_arrows(ax, {s: int(pi[s]) for s in NONTERMINAL if s != 0}, color=AGENT, lw=1.8, ms=12)
     walker(ax, (0.62, 3.45), r=0.1)
@@ -720,7 +764,7 @@ def fig07_back_to_the_hole():
     ax.plot([0.0, 0.0], [3.1, 3.9], color=INK, lw=4, zorder=6)
     ax.text(2.0, -0.35, "출발 칸의 '왼쪽'은 벽에 막혀 늘 제자리", ha="center", fontsize=10, color=INK)
     ax.text(2.0, -0.75, "100걸음 뒤 잘린다: 성공률 0%", ha="center", fontsize=11, color=INK, weight="bold")
-    ax.set_title("거꾸로, 오늘의 최적 정책을\n어제의 길(눈 덮인 길)에서 쓰면", fontsize=11.5, pad=4)
+    ax.set_title("거꾸로, 겨울의 최적 정책을\n봄 초원길에서 쓰면", fontsize=11.5, pad=4)
     save(fig, "fig07_back_to_the_hole.png")
 
 
@@ -792,19 +836,24 @@ def fig09_overwrite_vs_average():
         ax.set_ylim(-0.03, 0.72)
         ax.set_xlabel("4번 칸에서 두 행동을 각각 해 본 횟수")
         style_axes(ax)
-    axes[0].set_ylabel("일지에 적힌 Q 값")
+    axes[0].set_ylabel("점수표에 적힌 Q 값")
     axes[1].legend(frameon=False, loc="lower right", fontsize=10.5, ncol=2)
-    fig.text(0.5, -0.06, "주황 바탕: 일지에서 '아래'의 값이 '왼쪽'보다 커서 탐욕 정책이 구멍 옆 '아래'를 고르는 때. "
+    fig.text(0.5, -0.06, "주황 바탕: 점수표에서 '아래'의 값이 '왼쪽'보다 커서 탐욕 정책이 구멍 옆 '아래'를 고르는 때. "
              "점선은 정답 $Q^*$. 다음 칸의 가치는 $V^*$로 고정했다", ha="center", fontsize=10, color=INK_2)
     save(fig, "fig09_overwrite_vs_average.png")
 
 
 # ------------------------------------------------------------------ 그림 10: 학습 곡선
 def fig10_learning_curves(slow):
+    """겨울 빙판길에서 1만 판 동안의 학습 곡선. 위 줄은 한 번의 결과를 믿는 두 방법(가장 좋은 기록, 덮어쓰기),
+    아래 줄은 평균을 내는 두 방법(Q-학습 α = 0.1, 몬테카를로)."""
     best = slow["rates"]["opt_0.99_slip"]
-    yest = slow["rates"]["yesterday_slip"]
-    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.6), sharey=True, gridspec_kw={"wspace": 0.14})
-    spec = [("q_alpha1", "Q-학습, $\\alpha$ = 1 (덮어쓰기)", DANGER),
+    spring = slow["rates"]["spring_plan_slip"]
+    fig, axes2 = plt.subplots(2, 2, figsize=(12.5, 8.4), sharey=True, sharex=True,
+                              gridspec_kw={"wspace": 0.08, "hspace": 0.22})
+    axes = axes2.ravel()
+    spec = [("emax", "가장 좋은 기록 (1.2에서 보리가 쓴 규칙)", DANGER),
+            ("q_alpha1", "Q-학습, $\\alpha$ = 1 (덮어쓰기)", DANGER),
             ("q", "Q-학습, $\\alpha$ = 0.1 (평균 내기)", AGENT),
             ("mc", "몬테카를로 (1/N 평균)", AGENT_MID)]
     for ax, (name, title, col) in zip(axes, spec):
@@ -813,7 +862,7 @@ def fig10_learning_curves(slow):
             ax.plot(x, c[s], color=col, lw=0.9, alpha=0.45, marker="o", ms=2)
         ax.plot(x, c.mean(0), color=col, lw=2.6)
         ax.axhline(best, color=REWARD, ls="--", lw=1.5)
-        ax.axhline(yest, color=INK_3, ls=":", lw=1.5)
+        ax.axhline(spring, color=INK_3, ls=":", lw=1.5)
         at = dict((int(e), i) for i, e in enumerate(x))
         fin = c[:, at[10_000]]
         ax.text(9_900, 0.93, f"1만 판 뒤 평균 {100 * fin.mean():.1f}%\n씨앗마다 {100 * fin.min():.1f}~{100 * fin.max():.1f}%",
@@ -821,15 +870,19 @@ def fig10_learning_curves(slow):
         ax.set_title(title, loc="left", fontsize=11.5)
         ax.set_xlim(0, 10_300)
         ax.set_ylim(0, 0.95)
-        ax.set_xlabel("학습한 판 수")
         ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}"))
+        ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{100 * v:.0f}%"))
         style_axes(ax)
+    for ax in axes2[1]:
+        ax.set_xlabel("학습한 판 수")
+    for ax in axes2[:, 0]:
+        ax.set_ylabel("탐욕 정책의 성공률(1,000판으로 잼)")
     axes[0].text(300, best + 0.015, f"가치 반복(지도를 앎) {100 * best:.1f}%", fontsize=9.5, color=INK, va="bottom")
-    axes[1].text(9_900, yest + 0.015, f"어제의 계획 {100 * yest:.2f}%", fontsize=9.5, color=INK_2, va="bottom",
-                 ha="right")
-    axes[0].set_ylabel("탐욕 정책의 성공률(1,000판으로 잼)")
-    axes[0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{100 * v:.0f}%"))
-    fig.text(0.5, -0.05, "가는 선: 씨앗 하나, 굵은 선: 씨앗 5개 평균. 500판마다 탐험 없이(탐욕 정책으로) 1,000판을 걸어 성공률을 쟀다",
+    axes[2].text(9_900, spring + 0.02, f"봄에 익힌 6걸음 길 {100 * spring:.2f}%", fontsize=9.5, color=INK_2,
+                 va="bottom", ha="right")
+    fig.text(0.5, 0.94, "위: 한 번의 결과를 믿는 두 방법   아래: 평균을 내는 두 방법", ha="center", fontsize=11.5,
+             color=INK, weight="bold")
+    fig.text(0.5, 0.0, "가는 선: 씨앗 하나, 굵은 선: 씨앗 5개 평균. 500판마다 탐험 없이(탐욕 정책으로) 1,000판을 걸어 성공률을 쟀다",
              ha="center", fontsize=10, color=INK_2)
     save(fig, "fig10_learning_curves.png")
 
@@ -841,14 +894,17 @@ def print_numbers(slow):
     print("== 성공률(100,000판). 무작위는 씨앗 1, 나머지는 씨앗 2 (slow_results.json)")
     for k, v in r.items():
         print(f"   {k}: {v}")
-    probs_y = probs_of(YESTERDAY)
-    print("== 어제의 계획(1.3의 최적 정책)")
+    probs_y = probs_of(SPRING_PLAN)
+    print("== 봄에 익힌 길(①번 길 + 길 밖은 봄의 최적 방향)")
     Vd, Qd, swd = value_iteration(FLAT, 0.9)
-    print("   미끄럽지 않은 길 Q*(γ=0.9)의 argmax와 같은가:",
-          all(Qd[s, a] >= Qd[s].max() - 1e-12 for s, a in YESTERDAY.items()))
+    print("   봄 초원길 Q*(γ=0.9)의 argmax와 같은가:",
+          all(Qd[s, a] >= Qd[s].max() - 1e-12 for s, a in SPRING_PLAN.items()))
+    print("   ③번 길로 익혔을 때 겨울의 정확한 성공 확률:", round(arrival_distribution(SLIP, probs_of(SPRING_PLAN_3)).sum(), 5),
+          "/ 출발 칸의 '아래'와 '오른쪽'의 갈래가 같은가:",
+          sorted((p, s2) for p, s2, _, _ in SLIP.P[0][DOWN]) == sorted((p, s2) for p, s2, _, _ in SLIP.P[0][RIGHT]))
     goal = arrival_distribution(SLIP, probs_y)
     hole = arrival_distribution(SLIP, probs_y, target="H")
-    print(f"   미끄러운 길, 정확한 값(100걸음): 성공 {goal.sum():.5f}, 구멍 {hole.sum():.5f}, "
+    print(f"   겨울 빙판길, 정확한 값(100걸음): 성공 {goal.sum():.5f}, 구멍 {hole.sum():.5f}, "
           f"잘림 {1 - goal.sum() - hole.sum():.2e}")
     print(f"   6걸음 만에 성공 {goal[5]:.5f}, 한 번도 안 미끄러지고 기준 길 그대로 (1/3)^6 = {(1 / 3) ** 6:.5f}")
     print(f"   구멍에 빠진 걸음 수: 2걸음 {hole[1]:.4f}, 3걸음 이내 {hole[:3].sum():.4f}, 5걸음 이내 {hole[:5].sum():.4f}")
@@ -874,7 +930,7 @@ def print_numbers(slow):
         med = L[np.searchsorted(np.cumsum(pg) / pg.sum(), 0.5)]
         print(f"      정확한 성공 {pg.sum():.4f}, 구멍 {ph.sum():.4f}, 잘림 {1 - pg.sum() - ph.sum():.4f}, "
               f"성공한 판의 걸음 수 중앙값 {med}, 평균 {(L * pg).sum() / pg.sum():.1f}")
-    print("   미끄럽지 않은 길(γ=0.99): 훑기", value_iteration(FLAT, 0.99)[2], "/ (γ=0.9):", value_iteration(FLAT, 0.9)[2])
+    print("   봄 초원길(γ=0.99): 훑기", value_iteration(FLAT, 0.99)[2], "/ (γ=0.9):", value_iteration(FLAT, 0.9)[2])
     V, Q, _ = optimal()
     print("   V*(γ=0.99)\n", V.reshape(4, 4).round(3))
     for s in (0, 4, 13, 14, 2, 6):
@@ -910,9 +966,22 @@ def print_numbers(slow):
             Qs = np.array(slow["runs"][f"{name}/{s}"]["Q"])
             wrong = [(c_, ACTIONS[int(Qs[c_].argmax())]) for c_ in NONTERMINAL if Q[c_, Qs[c_].argmax()] < Q[c_].max() - 1e-9]
             print(f"      씨앗 {s}: 출발 칸 max Q {Qs[0].max():.3f}, 최적과 다른 칸 {wrong}")
+    print("== 가장 좋은 기록이 1만 판 뒤 적어 둔 점수(씨앗 0~4)와 겨울의 참값 Q*(γ=0.99)")
+    for c_ in (0, 4, 10):
+        for s in SEEDS:
+            Qs = np.array(slow["runs"][f"emax/{s}"]["Q"])
+            ties = [ACTIONS[a] for a in np.flatnonzero(Qs[c_] == Qs[c_].max())]
+            print(f"   {c_}번 칸, 씨앗 {s}: 기록 {np.round(Qs[c_], 3)} (가장 큰 방향 {ties})")
+        print(f"   {c_}번 칸의 참값 Q*: {np.round(Q[c_], 3)}")
+    Vd99 = value_iteration(FLAT, 0.99)[0]
+    print("   봄 초원길의 최적 가치(γ=0.99) 0, 4, 10번 칸:", np.round(Vd99[[0, 4, 10]], 3))
+    rows, end = dice_walk(DICE_EXERCISE["가"])
+    G = 0.9 ** np.arange(len(rows) - 1, -1, -1)
+    print("   직접 계산해 보기 2(가)의 판을 가장 좋은 기록으로 적으면(γ=0.9):",
+          [(s, ACTIONS[a], round(g, 4)) for (_, s, a, _, _, _), g in zip(rows, G)])
     print("== 무작위 정책: 정확한 값(100걸음)")
     rnd = np.full((16, 4), 0.25)
-    print("   미끄러운 길", arrival_distribution(SLIP, rnd).sum(), "/ 미끄럽지 않은 길", arrival_distribution(FLAT, rnd).sum())
+    print("   겨울 빙판길", arrival_distribution(SLIP, rnd).sum(), "/ 봄 초원길", arrival_distribution(FLAT, rnd).sum())
     Pn = lambda env: np.einsum("sa,sat->st", rnd, np.array([[[sum(p for p, s2, _, _ in env.P[s][a] if s2 == t)  # noqa: E731
                                                               for t in range(16)] for a in range(4)] for s in range(16)]))
     print("   두 길의 '칸에서 칸으로' 확률표가 같은가:", np.allclose(Pn(SLIP), Pn(FLAT)))
@@ -925,7 +994,7 @@ def main():
         print_numbers(slow)
         return
     rates = slow["rates"]
-    fig01_windswept_lake(rates)
+    fig01_winter_meadow(rates)
     fig02_transition_fan()
     fig03_dice_episode()
     fig04_return_distribution()

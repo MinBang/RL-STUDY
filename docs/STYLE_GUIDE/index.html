@@ -542,6 +542,8 @@
           
         
       
+        
+      
     
     
     
@@ -559,14 +561,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../act1-foundations/ch02-gridworld-and-mdp/" class="md-nav__link ">
+            <a href="../act1-foundations/ch02-spring-meadow/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    1.2 빙판길 위의 결정 — 상태, 행동, 환경
+    1.2 봄날의 초원길 — 보리가 스스로 길을 찾기까지
   
 
     
@@ -576,6 +578,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
@@ -583,12 +590,40 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    1.2 빙판길 위의 결정 — 상태, 행동, 환경
+    1.2 봄날의 초원길 — 보리가 스스로 길을 찾기까지
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act1-foundations/ch02-spring-meadow/01_build_meadow_story/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 보리의 이야기를 코드로 한 칸씩 따라가기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -629,14 +664,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../act1-foundations/ch03-return-and-value/" class="md-nav__link ">
+            <a href="../act1-foundations/ch03-rl-concepts/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    1.3 멀리 보는 계산 — 리턴, 할인율, 가치
+    1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
   
 
     
@@ -653,7 +688,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    1.3 멀리 보는 계산 — 리턴, 할인율, 가치
+    1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
   
 
           </label>
@@ -682,6 +717,8 @@
           
         
       
+        
+      
     
     
     
@@ -706,7 +743,7 @@
   <span class="md-ellipsis">
     
   
-    1.4 해 보며 배우기 — 몬테카를로와 Q-학습
+    1.4 판이 길어지면 — 몬테카를로와 Q-학습
   
 
     
@@ -716,6 +753,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
@@ -723,12 +765,40 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    1.4 해 보며 배우기 — 몬테카를로와 Q-학습
+    1.4 판이 길어지면 — 몬테카를로와 Q-학습
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act1-foundations/ch04-monte-carlo-and-td/02_build_mc_and_q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 몬테카를로와 Q-학습 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -1569,7 +1639,7 @@
 <tr>
 <td>exploration / exploitation</td>
 <td>탐험 / 활용</td>
-<td></td>
+<td>처음 나올 때 "'착취'라고 옮기기도 합니다"를 붙인다</td>
 </tr>
 <tr>
 <td>ε-greedy</td>
@@ -1617,9 +1687,19 @@
 <td>표준 표기(사이시옷, 초깃값도 같다). <span class="arithmatex">\(\mathbb{E}[\cdot]\)</span>, '확률로 가중한 평균'</td>
 </tr>
 <tr>
-<td>non-slippery / slippery lake</td>
-<td>미끄럽지 않은 길(눈 덮인 빙판길) / 미끄러운 빙판길</td>
-<td>1.2~1.4는 미끄럽지 않은 길, 1.5부터 미끄러운 길</td>
+<td>(이야기의 무대)</td>
+<td>봄날의 초원길 / 겨울의 빙판길</td>
+<td>1.2~1.4는 봄 초원(결정론적, 구덩이), 1.5부터 얼어붙은 빙판길(확률적, 얼음 구멍). 같은 4×4 지도</td>
+</tr>
+<tr>
+<td>value function (이야기 속 말)</td>
+<td>점수표</td>
+<td>1.2의 이야기와 그 이야기를 되짚는 곳(1.5의 봄·겨울 비교 등)에서 쓰고, 정식 이름(가치 함수, 행동 가치 Q)은 처음 나올 때 함께 적는다. 점수(가치)와 보상을 섞지 않는다</td>
+</tr>
+<tr>
+<td>best-record update (max)</td>
+<td>가장 좋은 기록</td>
+<td>1.2의 규칙: 판이 끝나면 지나온 걸음의 할인된 리턴이 적힌 점수보다 크면 바꿔 적는다(= MFEC의 식 1)</td>
 </tr>
 <tr>
 <td>step size, learning rate</td>

@@ -2,7 +2,7 @@
 
     cd /home/user/rl-study
     python3 act2-episodic-control/ch01-mfec/images/make_figures.py frames       # 4~5절: 실제 화면으로 거리·투영 재기(1~2분)
-    python3 act2-episodic-control/ch01-mfec/images/make_figures.py frozenlake   # 9절: 빙판길 비교(몇 분)
+    python3 act2-episodic-control/ch01-mfec/images/make_figures.py frozenlake   # 9절: 초원길·빙판길 비교(몇 분)
     python3 act2-episodic-control/ch01-mfec/images/make_figures.py run_atari    # 13절: Ms. Pac-Man 짧은 학습(이 컴퓨터에서 약 20분)
     python3 act2-episodic-control/ch01-mfec/images/make_figures.py check SRC    # 11절: episodic-control(SRC = 저장소의 src)과 같은 어림값인지
     python3 act2-episodic-control/ch01-mfec/images/make_figures.py              # 그림 전부(위에서 만든 json 파일을 읽는다)
@@ -209,7 +209,7 @@ def check_against_episodic_control(src="/home/user/minbang/episodic-control/src"
     print(f"{n}번 물어본 어림값의 가장 큰 차이: {diff}")
 
 
-# ============================================================== 9절: 빙판길
+# ============================================================== 9절: 초원길(미끄럽지 않은 길)과 빙판길(미끄러운 길)
 LAKE_JSON = os.path.join(HERE, "frozenlake.json")
 
 
@@ -578,11 +578,11 @@ def fig04_projection(plt):
 
 
 def lake_colors():
-    return {"mc": (GRAY, "몬테카를로"), "q": (NAVY, "Q-학습"), "emax": (PURPLE, "최고 기록 기억(MFEC)")}
+    return {"mc": (GRAY, "몬테카를로"), "q": (NAVY, "Q-학습"), "emax": (PURPLE, "가장 좋은 기록(MFEC 식 1)")}
 
 
 def fig07_frozenlake(plt):
-    """빙판길: 미끄럽지 않은 길에서 몇 판 만에 익혔나, 미끄러운 길의 학습 곡선."""
+    """봄 초원길(미끄럽지 않은 길)에서 몇 판 만에 익혔나, 겨울 빙판길(미끄러운 길)의 학습 곡선. 1.4·1.5와 같은 숫자."""
     d = json.load(open(LAKE_JSON))
     C = lake_colors()
     fig, axs = plt.subplots(1, 2, figsize=(12.5, 4.3), gridspec_kw={"width_ratios": [1, 1.15]})
@@ -600,7 +600,7 @@ def fig07_frozenlake(plt):
     ax.set_yticklabels([C[m][1] for m in order])
     ax.set_ylim(-0.6, 2.85)
     ax.set_xlabel("길을 익힐 때까지 걸린 판 수 (200번 되풀이)")
-    ax.set_title("미끄럽지 않은 길: 몇 판 만에 길을 익혔나", fontsize=10.5)
+    ax.set_title("봄 초원길(결정론적): 몇 판 만에 길을 익혔나", fontsize=10.5)
     ax = axs[1]
     for m in ["q", "mc", "emax"]:
         arr = np.array([[p[1] for p in cv] for cv in d["curves"][m]])
@@ -618,20 +618,20 @@ def fig07_frozenlake(plt):
     ax.set_ylim(0, 0.85)
     ax.set_xlabel("학습한 판 수")
     ax.set_ylabel("탐욕 정책의 성공률 (1,000판)")
-    ax.set_title("미끄러운 길: 학습 곡선 (씨앗 5개의 평균, 띠는 최소~최대)", fontsize=10.5)
+    ax.set_title("겨울 빙판길(확률적): 학습 곡선 (씨앗 5개의 평균, 띠는 최소~최대)", fontsize=10.5)
     ax.grid(axis="y", color="#eeeeee")
     return fig
 
 
 def fig08_lucky_q(plt):
-    """미끄러운 길에서 배운 값: 참값 V*, Q-학습, 최고 기록 기억(MFEC)."""
+    """겨울 빙판길에서 배운 값: 참값 V*, Q-학습, 가장 좋은 기록(MFEC 식 1)."""
     d = json.load(open(LAKE_JSON))
     from matplotlib.colors import LinearSegmentedColormap
     cmap = LinearSegmentedColormap.from_list("v", ["#ffffff", NAVY])
     desc = ["SFFF", "FHFH", "FFFH", "HFFG"]
     panels = [(np.array(d["V_star"]).reshape(4, 4), "참값 $V^*(s)$ (지도로 계산)"),
               (np.array(d["Q"]["q"]).max(2).mean(0).reshape(4, 4), "Q-학습: $\\max_a Q(s,a)$"),
-              (np.array(d["Q"]["emax"]).max(2).mean(0).reshape(4, 4), "최고 기록 기억: $\\max_a Q(s,a)$")]
+              (np.array(d["Q"]["emax"]).max(2).mean(0).reshape(4, 4), "가장 좋은 기록: $\\max_a Q(s,a)$")]
     fig, axs = plt.subplots(1, 4, figsize=(13.4, 3.6), gridspec_kw={"width_ratios": [1, 1, 1, 1.15]})
     for ax, (M, t) in zip(axs[:3], panels):
         ax.imshow(M, cmap=cmap, vmin=0, vmax=1)
@@ -656,7 +656,7 @@ def fig08_lucky_q(plt):
     qe = np.array(d["Q"]["emax"])[:, 0, :].mean(0)
     xx = np.arange(4)
     ax.bar(xx - 0.2, qs, 0.38, color="white", edgecolor=NAVY, label="참값 $Q^*$")
-    ax.bar(xx + 0.2, qe, 0.38, color=PURPLE, edgecolor=PURPLE, label="최고 기록 기억")
+    ax.bar(xx + 0.2, qe, 0.38, color=PURPLE, edgecolor=PURPLE, label="가장 좋은 기록")
     for i in range(4):
         ax.text(i - 0.2, qs[i] + 0.02, f"{qs[i]:.2f}", ha="center", fontsize=8)
         ax.text(i + 0.2, qe[i] + 0.02, f"{qe[i]:.2f}", ha="center", fontsize=8)

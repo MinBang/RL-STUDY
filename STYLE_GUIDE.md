@@ -50,7 +50,7 @@
 | Bellman equation | 벨만 방정식 | |
 | Markov decision process | 마르코프 결정 과정(MDP) | |
 | transition probability | 전이 확률 | $`P(s' \mid s, a)`$ |
-| exploration / exploitation | 탐험 / 활용 | |
+| exploration / exploitation | 탐험 / 활용 | 처음 나올 때 "'착취'라고 옮기기도 합니다"를 붙인다 |
 | ε-greedy | ε-탐욕 | 엡실론-탐욕으로 읽는다 |
 | multi-armed bandit | 멀티암드 밴딧 | |
 | Monte Carlo | 몬테카를로 | |
@@ -60,7 +60,9 @@
 | tabular | 표 방식 | 상태·행동마다 칸 하나 |
 | deterministic / stochastic | 결정론적 / 확률적 | 환경의 성질. '결정론적 환경', '확률적 환경'. 정책의 무작위성(무작위 정책, ε-탐욕)과 구별한다 |
 | expected value | 기댓값 | 표준 표기(사이시옷, 초깃값도 같다). $`\mathbb{E}[\cdot]`$, '확률로 가중한 평균' |
-| non-slippery / slippery lake | 미끄럽지 않은 길(눈 덮인 빙판길) / 미끄러운 빙판길 | 1.2~1.4는 미끄럽지 않은 길, 1.5부터 미끄러운 길 |
+| (이야기의 무대) | 봄날의 초원길 / 겨울의 빙판길 | 1.2~1.4는 봄 초원(결정론적, 구덩이), 1.5부터 얼어붙은 빙판길(확률적, 얼음 구멍). 같은 4×4 지도 |
+| value function (이야기 속 말) | 점수표 | 1.2의 이야기와 그 이야기를 되짚는 곳(1.5의 봄·겨울 비교 등)에서 쓰고, 정식 이름(가치 함수, 행동 가치 Q)은 처음 나올 때 함께 적는다. 점수(가치)와 보상을 섞지 않는다 |
+| best-record update (max) | 가장 좋은 기록 | 1.2의 규칙: 판이 끝나면 지나온 걸음의 할인된 리턴이 적힌 점수보다 크면 바꿔 적는다(= MFEC의 식 1) |
 | step size, learning rate | 학습률 | $`\alpha`$ |
 | sample efficiency | 표본 효율 | 몇 판(몇 걸음) 만에 배우나 |
 | terminated / truncated | 종료 / 잘림 | Gymnasium의 두 가지 끝 |

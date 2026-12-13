@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rlstudy"
+version = "0.0.1"
+description = "강화학습 첫걸음: 장마다 함께 쓰는 작은 꾸러미(초원길·빙판길, 아타리 전처리, 최근접 이웃, MFEC)"
+requires-python = ">=3.10"
+license = { text = "MIT" }   # 코드는 MIT, 글과 그림은 CC BY 4.0 (README.md의 '공개와 라이선스')
+dependencies = ["numpy>=1.24", "matplotlib>=3.7", "koreanize-matplotlib>=0.1.1", "gymnasium>=1.0"]
+
+[project.optional-dependencies]
+atari = ["ale-py>=0.10", "pillow>=10.0"]
+
+[tool.setuptools]
+packages = ["rlstudy"]

@@ -444,7 +444,7 @@ def fig06_random_scores(scores, lengths):
 def fig07_state_count(ts, again, n_distinct):
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(13.5, 4.8), gridspec_kw={"width_ratios": [1, 1.1]})
     digits = [2, len(str(n_distinct)), math.floor(7056 * math.log10(256)) + 1]
-    labels = ["빙판길의 상태\n16가지", f"무작위 100판에서 본\n서로 다른 화면 {n_distinct:,}가지",
+    labels = ["초원길·빙판길의\n상태 16가지", f"무작위 100판에서 본\n서로 다른 화면 {n_distinct:,}가지",
               "84×84 흑백 화면이 될 수 있는\n가짓수 $256^{7056}$"]
     colors = [GRAY, PURPLE, ORANGE]
     ypos = [2, 1, 0]

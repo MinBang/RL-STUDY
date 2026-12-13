@@ -1,0 +1,2711 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="보상에서 기억까지 — 그림과 코드로 배우는 강화학습 강의">
+      
+      
+      
+        <link rel="canonical" href="https://minbang.github.io/RL-STUDY/act1-foundations/ch02-spring-meadow/">
+      
+      
+        <link rel="prev" href="../ch01-what-is-rl/">
+      
+      
+        <link rel="next" href="01_build_meadow_story/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>1.2 봄날의 초원길 — 보리가 스스로 길을 찾기까지 - 강화학습 첫걸음</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#12-봄날의-초원길--보리가-스스로-길을-찾기까지" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="강화학습 첫걸음" class="md-header__button md-logo" aria-label="강화학습 첫걸음" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            강화학습 첫걸음
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.2 봄날의 초원길 — 보리가 스스로 길을 찾기까지
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange"  aria-label="어두운 화면으로"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="어두운 화면으로" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange"  aria-label="밝은 화면으로"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="밝은 화면으로" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MinBang/RL-STUDY" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MinBang/RL-STUDY
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  처음
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  1막 · 강화학습의 기초
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../act2-episodic-control/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  2막 · 에피소드 기억
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../GLOSSARY/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  부록
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="강화학습 첫걸음" class="md-nav__button md-logo" aria-label="강화학습 첫걸음" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    강화학습 첫걸음
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MinBang/RL-STUDY" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MinBang/RL-STUDY
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    처음
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1막 · 강화학습의 기초
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1막 · 강화학습의 기초
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch01-what-is-rl/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 강화학습이란 — 보상으로 배우는 기계
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.1 강화학습이란 — 보상으로 배우는 기계
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 봄날의 초원길 — 보리가 스스로 길을 찾기까지
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.2 봄날의 초원길 — 보리가 스스로 길을 찾기까지
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="01_build_meadow_story/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 보리의 이야기를 코드로 한 칸씩 따라가기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch03-rl-concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch04-monte-carlo-and-td/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 판이 길어지면 — 몬테카를로와 Q-학습
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.4 판이 길어지면 — 몬테카를로와 Q-학습
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04-monte-carlo-and-td/02_build_mc_and_q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 몬테카를로와 Q-학습 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch05-stochastic-lake/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 미끄러운 빙판길 — 확률이 섞인 환경
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.5 미끄러운 빙판길 — 확률이 섞인 환경
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch06-atari-environment/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 아타리 오락실 — 게임 화면을 환경으로
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.6 아타리 오락실 — 게임 화면을 환경으로
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act2-episodic-control/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2막 · 에피소드 기억
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2막 · 에피소드 기억
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act2-episodic-control/ch01-mfec/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 MFEC — 한 번 잘 된 일을 기억하는 에이전트
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.1 MFEC — 한 번 잘 된 일을 기억하는 에이전트
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    부록
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    부록
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    용어 사전
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STYLE_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    집필 가이드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#개요" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#비유로-먼저-보기--봄날의-초원길" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        비유로 먼저 보기 — 봄날의 초원길
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#계보-속-위치" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        계보 속 위치
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#이-장에서-던지는-질문" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        이 장에서 던지는 질문
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#학습-목표" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        학습 목표
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#미리-알아-둘-것" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        미리 알아 둘 것
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-봄날의-초원길--문제-정하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 봄날의 초원길 — 문제 정하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-최적-경로는-아마-이렇겠죠--지도를-다-보는-우리의-눈" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 최적 경로는 아마 이렇겠죠? — 지도를 다 보는 우리의 눈
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-그런데-보리는-칸-번호밖에-못-봅니다--보리의-눈" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 그런데 보리는 칸 번호밖에 못 봅니다 — 보리의 눈
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-처음에는-무작위로--우연에-기대기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 처음에는 무작위로 — 우연에 기대기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-성공한-한-판을-손으로-정산하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 성공한 한 판을 손으로 정산하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-판이-끝난-뒤-무엇을-고칠까--점수표" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 판이 끝난 뒤, 무엇을 고칠까 — 점수표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-중간-걸음은-의미가-없었을까--아니다" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 중간 걸음은 의미가 없었을까? — 아니다!
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-점수를-따라-걷기--탐욕-정책" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 점수를 따라 걷기 — 탐욕 정책
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-빨리-가든-헤매든-같은-점수--할인율" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 빨리 가든 헤매든 같은 점수 — 할인율
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-이-정책을-평가해-보면" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 이 정책을 평가해 보면
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-탐험과-활용" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. 탐험과 활용
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-경험이-쌓이면-덜-헤매기--ε-줄이기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. 경험이 쌓이면 덜 헤매기 — ε 줄이기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-최적-정책에-닿다" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. 최적 정책에 닿다
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-지금까지의-이야기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. 지금까지의 이야기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. 지금까지의 이야기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#초원길빙판길-기록표--첫-두-줄" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        초원길·빙판길 기록표 — 첫 두 줄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#정리하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#이야기-한눈에-보기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        이야기 한눈에 보기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#스스로-확인하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        스스로 확인하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        남은 문제, 그리고 다음 장
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="12-봄날의-초원길--보리가-스스로-길을-찾기까지">1.2 봄날의 초원길 — 보리가 스스로 길을 찾기까지<a class="headerlink" href="#12-봄날의-초원길--보리가-스스로-길을-찾기까지" title="Permanent link">&para;</a></h1>
+<p><strong>한 줄 요약</strong> — 봄이 오자 강아지 보리는 집 앞 4×4 초원길에서 간식을 든 주인에게 가는 길을 스스로 찾아야 합니다. 보리는 자기가 선 칸의 번호밖에 모르고, 간식은 주인에게 닿는 마지막 걸음에서만 나옵니다. 처음에는 아무렇게나 걷다가 30번째 판에 처음 주인에게 닿습니다. 그 한 판을 손으로 되짚어 칸마다 네 방향의 점수를 적고(점수표), 점수가 가장 큰 방향을 따라 걷고(탐욕 정책), 먼 걸음일수록 점수를 0.9배씩 깎고(할인율), 가끔은 일부러 아무 방향으로나 가 보고(탐험), 배울수록 그 비율을 줄입니다. 그렇게 보리는 가장 짧은 6걸음 길에 닿습니다. 한 단계를 풀면 다음 문제가 보이고, 그 문제를 풀면 또 다음 문제가 보이는 이야기입니다. 수식은 거의 쓰지 않습니다. 이야기 속 생각들의 정식 이름과 식은 1.3에서 붙입니다.</p>
+<h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
+<h3 id="비유로-먼저-보기--봄날의-초원길">비유로 먼저 보기 — 봄날의 초원길<a class="headerlink" href="#비유로-먼저-보기--봄날의-초원길" title="Permanent link">&para;</a></h3>
+<p><img alt="봄날의 초원길을 위에서 내려다본 4×4 칸 지도. 가장자리를 갈색 울타리가 두르고 있고, 칸마다 왼쪽 위에 0부터 15까지 작은 번호가 있다. 왼쪽 위 0번 출발 칸(연회색)에 보라색 강아지 얼굴(보리)이 있고, 지도 왼쪽 바깥에 '보리네 집'이 있다. 풀밭 칸(연한 풀색)에는 풀포기 무늬가 몇 개씩 있고, 5·7·11·12번은 짙은 갈색 구덩이, 오른쪽 아래 15번은 청록 칸으로 회색 사람(주인)이 청록 간식을 들고 서 있다. 오른쪽 설명 상자: '출발(0번 칸): 판마다 여기서 시작한다', '풀밭: 미끄럽지 않다. 내디딘 방향으로 정확히 한 칸', '구덩이(5·7·11·12번): 빠지면 그 판이 끝난다', '보리(보라): 지금 몇 번 칸에 있는지만 안다', '주인(15번 칸): 간식을 들고 기다린다. 닿으면 보상 1'. 아래 글: 보리는 왼쪽·아래·오른쪽·위 가운데 한 방향으로 발을 내디디고, 가장자리는 울타리라서 그쪽으로 내디디면 제자리에 머문다. 구덩이에 빠지면 주인이 꺼내 주고, 보리는 출발 칸에서 새 판을 시작한다. 한 판은 100걸음까지" src="images/fig01_spring_meadow.png" /></p>
+<p>봄이 왔습니다. <a href="../ch01-what-is-rl/">1.1</a>에서 간식으로 '앉아'를 배운 강아지 보리는 이제 집 앞 초원으로 산책을 나갑니다. 주인은 초원을 가로세로 네 칸씩, 모두 열여섯 칸으로 나눠 산책길을 만들었습니다. 보리는 왼쪽 위 칸에서 출발하고, 주인은 오른쪽 아래 칸에서 간식을 들고 기다립니다. 군데군데 땅이 꺼진 구덩이가 네 개 있습니다. 구덩이에 빠지면 그 판은 거기서 끝입니다. 주인이 보리를 꺼내 출발 칸에 다시 내려놓으면, 보리는 새 판을 시작합니다.</p>
+<p>초원은 풀밭이라 미끄럽지 않습니다. 보리가 오른쪽으로 내디디면 정확히 오른쪽으로 한 칸 갑니다. 가장자리는 울타리라서, 울타리 쪽으로 내디디면 제자리에 머뭅니다. 주인은 보리에게 길을 가르쳐 주지 않습니다. "이리 와!" 하고 부를 뿐입니다. 보리는 이 길을 스스로 찾을 수 있을까요? 이 장은 그 질문을 보리와 함께 처음부터 끝까지 따라갑니다.</p>
+<blockquote>
+<p><strong>비유가 맞지 않는 곳</strong>
+- 진짜 보리는 눈으로 초원을 보고 냄새로 주인을 찾습니다. 이야기 속 보리는 '지금 몇 번 칸인가'라는 숫자 하나만 받습니다. 구덩이가 어디인지는 빠져 봐야 압니다(3절).
+- 진짜 풀밭은 조금씩 미끄럽거나 울퉁불퉁합니다. 이야기 속 초원은 언제나 내디딘 대로 정확히 한 칸 갑니다. 발이 미끄러지는 길은 겨울이 와 초원이 얼어붙는 1.5에서 만납니다.
+- 진짜 보리는 구덩이에 빠지면 놀라고 아픕니다. 이야기 속 구덩이에는 벌점이 없습니다. 보상은 0이고, 그 판이 끝나 간식을 받을 기회를 잃을 뿐입니다. 보리는 다치지 않고 다음 판을 시작합니다.
+- 진짜 강아지는 점수표를 적지 않습니다. 이 장의 '점수표'는 보리의 머릿속을 보여 주려고 꺼낸 장치입니다. 다만 컴퓨터 속 에이전트는 실제로 이런 표를 메모리에 들고 다닙니다.
+- 진짜 보리는 오래 걸으면 지칩니다. 초원길은 지치지 않는 대신, 한 판이 100걸음을 넘으면 그 판을 끊습니다.</p>
+</blockquote>
+<h3 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h3>
+<p><img alt="강의 전체 지도에서 1.2 초원길 이야기의 자리를 표시한 그림. 1.1 강화학습이란은 지나온 장으로 연보라색을 칠했고, 1.2 초원길 이야기에 진한 보라색과 '지금 여기' 표시가 있다. 1.3 개념 정리, 1.4 MC·Q-학습, 1.5 미끄러운 길, 1.6 아타리와 2.1 MFEC는 앞으로 갈 장으로 흐리게 그렸고, 2.2 NEC와 3막·4막은 준비 중인 장으로 점선을 그렸다. 오른쪽 아래에 '지금까지 쓴 7장 가운데 2번째 장'이라고 적혀 있다" src="../../images/milestones/m1-02.png" /></p>
+<table>
+<thead>
+<tr>
+<th>계보 속 위치</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시대·연구</td>
+<td>새뮤얼의 체커 프로그램(1959) → 미치의 성냥갑 기계 MENACE(1961) → 서튼과 바르토의 교과서(1998, 2판 2018) → DQN의 ε 줄이기(2015) → MFEC의 '가장 좋은 기록'(2016)</td>
+</tr>
+<tr>
+<td>풀어낸 문제</td>
+<td>지도도 정답도 없이, 끝에 한 번 오는 보상만으로 칸마다 좋은 방향을 스스로 찾는다</td>
+</tr>
+<tr>
+<td>남긴 문제</td>
+<td>이야기 속 생각들에 아직 정확한 이름과 식이 없다(1.3). 판이 끝나야 배운다(1.4). 결정론적인 길이라서 통한 방법이다(1.5)</td>
+</tr>
+</tbody>
+</table>
+<p>이 장의 이야기는 지어낸 것이지만, 이야기 속 생각들은 실제 연구의 역사에서 하나씩 나왔습니다. 1959년 새뮤얼(Samuel)은 스스로 두며 실력을 키우는 체커(서양 장기) 프로그램을 논문으로 발표했습니다. 이 프로그램은 겪은 판의 자리와 그 점수를 기억해 두었는데, 점수가 같으면 빨리 이기는 수와 늦게 이기는 수를 가리지 못했습니다. 새뮤얼은 점수를 한 수 거슬러 올라갈 때마다 조금씩 깎아 프로그램에 '방향 감각'을 주었습니다. 9절의 할인율과 닮은 생각입니다. 1961년 무렵 미치(Michie)는 성냥갑 300여 개와 색구슬로 틱택토를 배우는 기계 MENACE를 만들었습니다. 이긴 판에서는 마지막 수만이 아니라 그 판에 쓴 모든 성냥갑에 구슬을 더 넣었습니다. 지나온 걸음 모두에 공을 나눠 준다는 점에서, 7절에서 보리가 지나온 걸음 모두에 점수를 적는 것과 닮았습니다.</p>
+<p>가까운 예도 있습니다. 2015년 여러 아타리 게임에서 사람에 버금가는 점수를 낸 DQN은 ε를 처음 100만 프레임 동안 1.0에서 0.1까지 곧게 줄였습니다. 12절의 ε 줄이기입니다. 2016년의 MFEC는 7절의 '가장 좋은 기록' 규칙에 '비슷한 기억 찾기'를 더해 아타리 게임에 썼습니다. 이 책의 <a href="../../act2-episodic-control/ch01-mfec/">2.1</a>이 그 이야기입니다. 이 장은 이런 생각들을 이름 없이, 보리의 산책길 위에서 하나씩 다시 발견합니다. 이름은 1.3에서 붙입니다.</p>
+<h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
+<ol>
+<li>지도를 다 보는 우리는 가장 짧은 길을 바로 압니다. 칸 번호밖에 모르는 보리는 어떻게 그 길을 찾을까요?</li>
+<li>간식은 마지막 한 걸음에서만 나옵니다. 그 앞의 걸음들이 잘한 것이었는지는 무엇으로 따질까요?</li>
+<li>빨리 닿은 판과 한참 헤매다 닿은 판을 보리는 어떻게 구별할까요?</li>
+<li>아는 길만 걸으면 더 좋은 길을 영영 모릅니다. 언제, 얼마나 새 길을 시도해야 할까요?</li>
+<li>보리가 '가장 좋은 길'에 닿았다는 것은 무엇을 뜻하고, 그것을 누가 알 수 있을까요?</li>
+</ol>
+<h3 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h3>
+<p>이 장을 마치면 다음을 할 수 있습니다.</p>
+<ul>
+<li>초원길 문제의 상태(칸 번호), 행동(네 방향), 보상(주인에게 닿으면 1), 판이 끝나는 조건을 말할 수 있습니다.</li>
+<li>한 판을 걸음마다 표로 적고, 할인율 0.9로 걸음마다 점수를 정산할 수 있습니다.</li>
+<li>보상과 점수(가치)의 차이를 설명하고, '가장 좋은 기록' 규칙으로 점수표를 고칠 수 있습니다.</li>
+<li>점수표에서 칸마다 점수 1등 방향(탐욕 정책)을 고를 수 있습니다.</li>
+<li>할인율이 헤맨 걸음을 저절로 지우는 까닭을 설명할 수 있습니다.</li>
+<li>ε-탐욕으로 걸을 때 방향마다 고를 확률을 계산하고, ε를 줄여 가는 까닭을 설명할 수 있습니다.</li>
+<li>보리가 찾은 길이 '최적'이라는 말이 정확히 무엇을 뜻하는지, 어디까지 믿을 수 있는지 말할 수 있습니다.</li>
+</ul>
+<h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>앞선 내용</strong>: <a href="../ch01-what-is-rl/">1.1</a>에서 쉬운 말로 본 에이전트, 환경, 상태, 행동, 보상, 걸음, 에피소드(한 판), 정책. 그리고 1.1 1절 '강화학습만의 세 가지 특징' 가운데 '내 행동이 내 데이터를 정한다'와 '보상이 늦게 올 수 있다'.</li>
+<li><strong>수학</strong>: 곱하기, 그리고 같은 수를 여러 번 곱하기(<span class="arithmatex">\(0.9 \times 0.9 \times 0.9 = 0.729\)</span>)면 충분합니다. 확률은 '열 번에 한 번' 정도의 감각만 씁니다. 나머지 수학은 1.3에서 다룹니다.</li>
+<li><strong>코드</strong>: 몰라도 됩니다. 그림과 표만 따라가도 이야기를 끝까지 읽을 수 있습니다. 코드는 7절, 9절, 13절에 몇 줄 있습니다.</li>
+</ul>
+<hr />
+<h2 id="1-봄날의-초원길--문제-정하기">1. 봄날의 초원길 — 문제 정하기<a class="headerlink" href="#1-봄날의-초원길--문제-정하기" title="Permanent link">&para;</a></h2>
+<p>보리에게 길을 찾게 하려면, 먼저 문제를 정확히 정해야 합니다. 보리가 무엇을 보고, 무엇을 고르고, 언제 간식을 받고, 언제 한 판이 끝나는지입니다. 1.1에서 본 말로 정리하면 다음과 같습니다.</p>
+<p><img alt="초원길 문제를 세 칸에 그린 그림. (가) 상태: 4×4 지도의 칸마다 큰 숫자로 0부터 15까지 번호를 썼고 그 아래에 출발, 풀밭, 구덩이, 주인이라고 적었다. 왼쪽에 0행~3행, 위에 0열~3열. 아래 글은 '상태 = 지금 서 있는 칸의 번호(0~15)', '칸 번호 = 행 × 4 + 열 (예: 2행 1열은 9)'. (나) 행동: 풀밭 다섯 칸을 십자로 놓고 가운데 보리에게서 보라 화살표 네 개가 '← 왼쪽', '↓ 아래', '→ 오른쪽', '↑ 위'로 뻗는다. 아래 글은 '행동 = 네 방향 가운데 하나', '미끄럽지 않다: 내디딘 방향으로 정확히 한 칸'. (다) 울타리, 구덩이, 보상: 초원의 왼쪽 위 네 칸(0, 1, 4, 5번)과 갈색 울타리를 크게 그렸다. 0번 칸의 보리가 왼쪽으로 내디디면 울타리에 막혀 ⊥ 표시와 '← 제자리', 오른쪽으로 내디디면 보라 화살표와 '→ 1번 칸', 1번 칸에서 아래로 가는 주황 화살표는 '↓ 5번 구덩이: 판이 끝남'이다. 아래 글은 '보상 = 주인에게 닿는 걸음에서만 1', '그 밖의 걸음은 모두 0. 구덩이나 주인에게 닿으면 판이 끝난다'" src="images/fig02_problem.png" /></p>
+<table>
+<thead>
+<tr>
+<th>무엇</th>
+<th>초원길에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>상태</strong></td>
+<td>보리가 지금 선 칸의 번호(0~15). 출발은 언제나 0번 칸</td>
+</tr>
+<tr>
+<td><strong>행동</strong></td>
+<td>←(왼쪽), ↓(아래), →(오른쪽), ↑(위) 가운데 하나</td>
+</tr>
+<tr>
+<td><strong>보상</strong></td>
+<td>주인(15번 칸)에게 닿는 걸음에서 1. 그 밖의 걸음은 모두 0. 구덩이에 빠지는 걸음도 0</td>
+</tr>
+<tr>
+<td>판의 끝</td>
+<td>구덩이(5, 7, 11, 12번)나 주인에게 닿으면 그 판이 끝난다. 100걸음을 걸어도 끝나지 않으면 끊는다</td>
+</tr>
+<tr>
+<td>움직임</td>
+<td>내디딘 방향으로 정확히 한 칸. 울타리 쪽으로 내디디면 제자리</td>
+</tr>
+</tbody>
+</table>
+<p>칸 번호는 왼쪽 위가 0번이고, 오른쪽으로 한 칸 갈 때마다 1씩, 아래로 한 줄 내려갈 때마다 4씩 커집니다. 그래서 오른쪽으로 가면 +1, 왼쪽은 −1, 아래는 +4, 위는 −4입니다. 6번 칸에서 ↓로 가면 10번 칸, 10번 칸에서 ←으로 가면 9번 칸입니다.</p>
+<p>마지막 줄이 중요합니다. 이 초원에서는 같은 칸에서 같은 방향으로 내디디면 언제나 같은 칸에 닿습니다. 6번 칸에서 ↓를 백 번 고르면 백 번 모두 10번 칸에 갑니다. 이런 환경을 <strong>결정론적</strong>(deterministic) 환경이라고 합니다. 같은 행동에도 결과가 확률로 갈리는 <strong>확률적</strong>(stochastic) 환경은 1.5의 겨울에서 만납니다. 결과가 하나로 정해지니, 이 장의 모든 계산은 손으로 따라갈 수 있습니다.</p>
+<p>1.1에서 본 대로, 출발 칸에서 시작해 판이 끝날 때까지가 한 판, 곧 에피소드입니다. 한 번 발을 내디디고 결과를 받는 것이 한 걸음입니다. 울타리에 막혀 제자리에 머문 것도 한 걸음으로 칩니다.</p>
+<h2 id="2-최적-경로는-아마-이렇겠죠--지도를-다-보는-우리의-눈">2. 최적 경로는 아마 이렇겠죠? — 지도를 다 보는 우리의 눈<a class="headerlink" href="#2-최적-경로는-아마-이렇겠죠--지도를-다-보는-우리의-눈" title="Permanent link">&para;</a></h2>
+<p>문제를 정했으니, 답부터 구해 봅시다. 우리는 초원을 위에서 내려다봅니다. 구덩이가 어디인지, 주인이 어디 있는지 다 보입니다. 이렇게 모든 것을 내려다보는 자리를 이 장에서는 <strong>초월자의 눈</strong>이라고 부르겠습니다.</p>
+<p><img alt="지도를 다 보는 우리의 계산. (가) 4×4 지도의 칸마다 '그 칸에서 주인까지 가장 적은 걸음 수'를 크게 적었다. 0행은 6, 5, 4, 5, 1행은 5, 구덩이, 3, 구덩이, 2행은 4, 3, 2, 구덩이, 3행은 구덩이, 2, 1, 0(주인). 아래 글은 '출발 칸에서 주인까지 적어도 6걸음'. (나) 가장 짧은 길(6걸음) 세 개를 보라 계열의 선 세 가닥으로 그렸다. ①은 진한 보라 실선으로 0-4-8-9-13-14-15, ②는 짙은 남보라 파선으로 0-4-8-9-10-14-15, ③은 연보라 실선으로 0-1-2-6-10-14-15를 지나 15번 칸의 간식에 닿는다. 아래 글은 '① ↓↓→↓→→ ② ↓↓→→↓→ ③ →→↓↓↓→', '6걸음 길은 이 셋뿐이다. 셋 모두 14번 칸에서 → 로 주인에게 닿는다'" src="images/fig03_shortest_paths.png" /></p>
+<p>주인은 3행 3열에 있습니다. 출발 칸에서 아래로 세 칸, 오른쪽으로 세 칸이니 적어도 6걸음이 필요합니다. 구덩이를 피해 6걸음에 가는 길을 세어 보면 세 개뿐입니다.</p>
+<ul>
+<li>① ↓ ↓ → ↓ → → (0-4-8-9-13-14-15). 1.1의 그림 3에서 '보상이 늦게 온다'의 예로 본 길입니다.</li>
+<li>② ↓ ↓ → → ↓ → (0-4-8-9-10-14-15)</li>
+<li>③ → → ↓ ↓ ↓ → (0-1-2-6-10-14-15). 구덩이 5번과 7번 사이의 좁은 길로 내려갑니다.</li>
+</ul>
+<p>세 길은 모두 14번 칸에서 →으로 주인에게 닿습니다. 주인 칸(15번)의 이웃은 14번 칸과 11번 구덩이뿐이라, 주인에게 들어가는 걸음은 14번 칸의 → 하나뿐입니다. "최적 경로는 아마 이렇겠죠?" 지도를 보는 우리에게 이 문제는 쉽습니다.</p>
+<p><strong>직접 계산해 보기 1</strong> — 구덩이를 피해 6걸음에 주인에게 닿는 길이 정말 세 개뿐인지 세어 봅시다. 가장 짧게 가려면 늘 아래나 오른쪽으로만 가야 합니다. 그러면 어떤 칸에 가장 짧게 오는 길의 수는 '바로 위 칸의 수 + 바로 왼쪽 칸의 수'입니다(구덩이는 0). 출발 칸을 1로 놓고 표를 채워 보세요.</p>
+<details>
+<summary>풀이 보기</summary>
+<p>맨 윗줄과 맨 왼쪽 열은 한 방향으로만 올 수 있으니 1입니다(12번은 구덩이라 0). 나머지는 위 + 왼쪽입니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>0열</th>
+<th>1열</th>
+<th>2열</th>
+<th>3열</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0행</strong></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>1행</strong></td>
+<td>1</td>
+<td>0 (구덩이)</td>
+<td>1 + 0 = 1</td>
+<td>0 (구덩이)</td>
+</tr>
+<tr>
+<td><strong>2행</strong></td>
+<td>1</td>
+<td>0 + 1 = 1</td>
+<td>1 + 1 = 2</td>
+<td>0 (구덩이)</td>
+</tr>
+<tr>
+<td><strong>3행</strong></td>
+<td>0 (구덩이)</td>
+<td>1 + 0 = 1</td>
+<td>2 + 1 = 3</td>
+<td>0 + 3 = <strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>주인 칸의 수가 3이니 가장 짧은 길은 세 개입니다. 14번 칸의 3은 '9번 칸을 거쳐 오는 길 1개(①) + 10번 칸을 거쳐 오는 길 2개(②, ③)'입니다.</p>
+</details>
+<h2 id="3-그런데-보리는-칸-번호밖에-못-봅니다--보리의-눈">3. 그런데 보리는 칸 번호밖에 못 봅니다 — 보리의 눈<a class="headerlink" href="#3-그런데-보리는-칸-번호밖에-못-봅니다--보리의-눈" title="Permanent link">&para;</a></h2>
+<p>문제는 보리가 우리와 다른 것을 본다는 점입니다.</p>
+<p><img alt="(가) 우리가 보는 초원: 풀밭, 갈색 구덩이 네 개, 15번 칸의 주인과 간식, 0번 칸의 보리가 모두 보인다. 아래 글은 '구덩이가 어디인지, 주인이 어디 있는지 다 보인다', '그래서 6걸음 길을 바로 찾는다(초월자의 눈)'. (나) 보리가 아는 것: 같은 4×4 칸이 모두 똑같은 연회색이고, 칸마다 번호만 있으며 1~15번 칸에는 회색 물음표가 있다. 0번 칸의 보리에게서 네 방향으로 작은 보라 화살표가 나오고, 말풍선에 '&quot;지금 0번 칸. 어느 쪽으로 갈까?&quot;'라고 적혀 있다. 아래 글은 '보리가 받는 것은 칸 번호 하나와, 판이 끝날 때의 보상뿐', '구덩이도 주인도 빠지거나 닿아 봐야 안다'" src="images/fig04_bori_view.png" /></p>
+<p>보리가 받는 것은 '지금 0번 칸'이라는 숫자 하나뿐입니다. 0번 칸 오른쪽에 무엇이 있는지, 5번 칸이 구덩이인지, 15번 칸에 주인이 있는지 보리는 모릅니다. 보리에게 '5'는 그냥 칸의 이름입니다. 5번 칸이 위험하다는 것은 5번 칸에 빠져 봐야 압니다. 1.1에서 본 대로, 무엇을 상태로 넘겨줄지는 환경을 만든 사람이 정합니다. 이 초원길은 일부러 칸 번호만 넘겨줍니다. 실제 문제에서도 에이전트는 세상의 지도를 거의 받지 못하기 때문입니다.</p>
+<p>그래서 보리가 정할 수 있는 것은 단 하나, <strong>지금 선 칸에서 어느 방향으로 갈지</strong>입니다. 1.1에서 이렇게 '이 상태에서는 이 행동'을 정한 규칙을 <strong>정책</strong>이라고 불렀습니다. 초원길의 정책은 칸마다 화살표 하나를 적은 표와 같습니다. 그 가운데 출발 칸부터 따라 걸으면 가장 좋은 결과, 곧 가장 짧은 길로 주인에게 닿게 하는 정책을 <strong>최적 정책</strong>(optimal policy)이라고 합니다. 2절의 세 길 가운데 하나를 따라가는 정책이 최적 정책입니다. 정확한 정의와 식은 1.3에서 다룹니다.</p>
+<p>이제 이 장의 질문이 분명해졌습니다. <strong>칸 번호밖에 모르는 보리가, 어떻게 최적 정책에 닿을까요?</strong></p>
+<h2 id="4-처음에는-무작위로--우연에-기대기">4. 처음에는 무작위로 — 우연에 기대기<a class="headerlink" href="#4-처음에는-무작위로--우연에-기대기" title="Permanent link">&para;</a></h2>
+<p>처음 초원에 선 보리는 아무것도 모릅니다. 어느 방향이 좋은지 알 길이 없으니, 칸마다 네 방향 가운데 하나를 아무렇게나 고를 수밖에 없습니다. 우연히 주인에게 닿기를 바라는 것입니다. 보리를 이렇게 걷게 해 봤습니다.</p>
+<p><img alt="무작위로 걸은 보리의 처음 30판을 작은 4×4 지도 30개(5줄 × 6칸)에 그렸다. 판마다 보라 화살표가 지나온 걸음이고, 같은 걸음을 여러 번 했으면 ×n을 붙였다. 울타리에 막힌 걸음은 회색 ⊥ 표시다. 1~29번째 판은 모두 마지막 걸음이 주황 화살표로 구덩이에 들어가고, 보리 얼굴이 그 구덩이에 있다. 제목은 '1번째 · 7걸음 · 12번', '2번째 · 3걸음 · 5번'처럼 판 번호, 걸음 수, 빠진 구덩이 번호다. 대부분 출발 칸 바로 옆의 5번 구덩이에서 끝났다. 마지막 30번째 판은 청록 바탕 제목 '30번째 · 12걸음 · 주인!'이고, 0번 칸에서 울타리에 막히고 오른쪽으로 2번 칸까지 간 뒤 6번과 10번 칸을 오가고, 9번, 13번, 14번 칸을 지나 청록 화살표로 15번 칸에 닿았다. 아래 글: 29판은 구덩이에서 끝났다(5번 22판, 12번 4판, 7번 2판, 11번 1판). 30번째 판에 처음 주인에게 닿았다" src="images/fig05_random_30.png" /></p>
+<p>결과는 실망스럽습니다. 처음 29판은 모두 구덩이에서 끝났습니다. 5번 구덩이에서 22판, 12번에서 4판, 7번에서 2판, 11번에서 1판입니다. 5번 구덩이가 특히 많은 까닭은 출발 칸 바로 옆의 1번과 4번 칸이 둘 다 5번 구덩이와 붙어 있기 때문입니다. 출발 칸을 벗어나자마자 네 번에 한 번꼴로 5번 구덩이에 발을 들입니다.</p>
+<p>그리고 <strong>30번째 판에 처음으로 주인에게 닿았습니다.</strong> 12걸음이 걸렸습니다.</p>
+<p>30판은 운이 특별히 좋은 것도 나쁜 것도 아닙니다. 아무렇게나 걸으면 10만 판 가운데 1.4%만 주인에게 닿습니다. 100판에 한두 판입니다. 처음 성공할 때까지 무작위로 걷기를 2,000번 되풀이해 보면, 처음 성공까지 걸린 판 수는 중앙값(작은 것부터 줄 세웠을 때 한가운데 값)이 48판이고, 30판 안에 성공한 경우는 35% 정도입니다.</p>
+<p>눈여겨볼 것이 있습니다. 아무렇게나 걷는 보리는 <strong>배우지 않습니다.</strong> 30번째 판에 성공했어도 31번째 판의 성공 확률은 여전히 1.4%입니다. 성공한 길을 기억하지도, 어느 걸음 덕분이었는지 따지지도 않기 때문입니다. 이제 이 귀한 성공 한 판을 버리지 않고 쓰는 법을 찾아봅시다.</p>
+<h2 id="5-성공한-한-판을-손으로-정산하기">5. 성공한 한 판을 손으로 정산하기<a class="headerlink" href="#5-성공한-한-판을-손으로-정산하기" title="Permanent link">&para;</a></h2>
+<p>30번째 판을 걸음마다 표로 적어 봅시다. 걸음 번호 <span class="arithmatex">\(t\)</span>는 0부터 셉니다.</p>
+<table>
+<thead>
+<tr>
+<th>걸음 <span class="arithmatex">\(t\)</span></th>
+<th>칸</th>
+<th>방향</th>
+<th>다음 칸</th>
+<th>보상</th>
+<th>무슨 일이 있었나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>←</td>
+<td>0</td>
+<td>0</td>
+<td>울타리에 막혀 제자리</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>→</td>
+<td>1</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>↑</td>
+<td>1</td>
+<td>0</td>
+<td>울타리에 막혀 제자리</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>→</td>
+<td>2</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>↓</td>
+<td>6</td>
+<td>0</td>
+<td>구덩이 5번과 7번 사이로 내려간다</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>↓</td>
+<td>10</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>10</td>
+<td>↑</td>
+<td>6</td>
+<td>0</td>
+<td>왔던 6번 칸으로 되돌아간다</td>
+</tr>
+<tr>
+<td>7</td>
+<td>6</td>
+<td>↓</td>
+<td>10</td>
+<td>0</td>
+<td>다시 10번 칸으로</td>
+</tr>
+<tr>
+<td>8</td>
+<td>10</td>
+<td>←</td>
+<td>9</td>
+<td>0</td>
+<td>주인 쪽이 아니라 왼쪽으로 돌아간다</td>
+</tr>
+<tr>
+<td>9</td>
+<td>9</td>
+<td>↓</td>
+<td>13</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>13</td>
+<td>→</td>
+<td>14</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>14</td>
+<td>→</td>
+<td>15</td>
+<td><strong>1</strong></td>
+<td>주인에게 닿았다. 판이 끝난다</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="성공한 30번째 판을 12컷으로 그렸다. 컷마다 4×4 초원 위에 걸음 전의 자리(점선 동그라미), 걸음 뒤의 자리(보라 강아지 얼굴), 그 사이의 보라 화살표가 있고, 지나온 길은 옅은 보라 선으로 남는다. t = 0: 0번 칸에서 ← — 주황 ⊥ 표시, '보상 0 · 울타리에 막혀 제자리'. t = 1: 0번 칸에서 → — '1번 칸으로 한 칸'. t = 2: 1번 칸에서 ↑ — 주황 ⊥, '울타리에 막혀 제자리'. t = 3: 1번 칸에서 → — '2번 칸으로 한 칸'. t = 4: 2번 칸에서 ↓ — '6번 칸으로 한 칸'. t = 5: 6번 칸에서 ↓ — '10번 칸으로 한 칸'. t = 6: 10번 칸에서 ↑ — '왔던 6번 칸으로 되돌아감'. t = 7: 6번 칸에서 ↓ — '왔던 10번 칸으로 되돌아감'. t = 8: 10번 칸에서 ← — '9번 칸으로 한 칸'. t = 9: 9번 칸에서 ↓ — '13번 칸으로 한 칸'. t = 10: 13번 칸에서 → — '14번 칸으로 한 칸'. t = 11: 14번 칸에서 → — 청록 화살표와 간식, 청록 상자 '보상 1 · 주인에게 닿아 판이 끝남'. 앞의 열한 컷은 모두 보상 0이다" src="images/fig06_success_12.png" /></p>
+<p>한 판에서 지나온 칸과 방향의 기록을 <strong>궤적</strong>(trajectory)이라고 합니다. 이 궤적을 손으로 따라가 보면 세 가지가 보입니다.</p>
+<ol>
+<li><strong>보상이 나온 곳은 딱 한 군데입니다.</strong> 14번 칸에서 →으로 간 마지막 걸음만 보상 1을 받았고, 앞의 열한 걸음은 모두 0입니다.</li>
+<li><strong>헤맨 걸음이 섞여 있습니다.</strong> 울타리를 두 번 밀었고(0번 칸 ←, 1번 칸 ↑), 6번과 10번 칸을 오갔고, 10번 칸에서 주인 쪽(↓) 대신 왼쪽으로 돌아갔습니다. 2절의 6걸음 길보다 6걸음이 더 걸렸습니다.</li>
+<li><strong>그래도 앞의 걸음들이 길을 열었습니다.</strong> 0번 칸에서 →, 2번 칸에서 ↓처럼 구덩이를 피해 주인 쪽으로 다가간 걸음이 없었다면 마지막 걸음도 없었습니다.</li>
+</ol>
+<p>1.1에서 말한 '보상이 늦게 온다'가 바로 이것입니다. 간식은 마지막에 한 번 왔는데, 어느 걸음이 잘한 것이었는지는 보리가 스스로 따져야 합니다.</p>
+<p><strong>직접 계산해 보기 2</strong> — 다른 판에서 보리가 0번 칸에서 '↓, ↓, →, ↑'를 차례로 내디뎠습니다. 위의 표처럼 걸음마다 (칸, 방향, 다음 칸, 보상)을 적어 보세요. 판은 언제 어떻게 끝날까요? 마지막 걸음이 ↑ 대신 ↓였다면 어떻게 될까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<p>아래는 +4, 오른쪽은 +1, 위는 −4입니다.</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(t\)</span></th>
+<th>칸</th>
+<th>방향</th>
+<th>다음 칸</th>
+<th>보상</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>↓</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>↓</td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td>→</td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>↑</td>
+<td>5 (구덩이)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>넷째 걸음(<span class="arithmatex">\(t = 3\)</span>)에 9번 칸에서 위로 가 5번 구덩이에 빠지고 판이 끝납니다. 보상은 모두 0입니다. 마지막 걸음이 ↓였다면 13번 칸으로 가고 판은 이어집니다. 거기서 →을 두 번 더 내디디면 ① 길 그대로 주인에게 닿습니다.</p>
+</details>
+<h2 id="6-판이-끝난-뒤-무엇을-고칠까--점수표">6. 판이 끝난 뒤, 무엇을 고칠까 — 점수표<a class="headerlink" href="#6-판이-끝난-뒤-무엇을-고칠까--점수표" title="Permanent link">&para;</a></h2>
+<p>판이 끝났습니다. 다음 판을 더 잘 걸으려면, 이번 판에서 겪은 일을 어딘가에 적어 두어야 합니다. 무엇을 적어야 할까요? 보리가 고르는 것은 '이 칸에서 어느 방향'이므로, <strong>칸마다 방향마다</strong> 얼마나 좋았는지를 적는 것이 자연스럽습니다.</p>
+<p>그래서 보리는 <strong>점수표</strong>를 하나 만듭니다. 칸 하나에 네 방향, 방향마다 점수 하나를 적는 표입니다. 칸이 16개이니 점수는 모두 64개이고, 처음에는 모두 0입니다. 칸 <span class="arithmatex">\(s\)</span>에서 방향 <span class="arithmatex">\(a\)</span>의 점수를 <span class="arithmatex">\(Q(s, a)\)</span>로 적겠습니다. 예를 들어 <span class="arithmatex">\(Q(14, {\rightarrow})\)</span>은 '14번 칸에서 →으로 가는 것의 점수'입니다. 칸 하나를 넣으면 네 방향의 점수 네 개가 나옵니다.</p>
+<p>점수의 뜻을 분명히 해 둡시다. <strong>점수는 '이 칸에서 이 방향으로 가면 앞으로 받을 것'입니다.</strong> 보상과는 다릅니다.</p>
+<ul>
+<li><strong>보상</strong>은 환경이 주는 것입니다. 주인에게 닿는 걸음에서 1, 나머지는 0입니다. 보리가 바꿀 수 없습니다.</li>
+<li><strong>점수</strong>는 보리가 스스로 적는 기록입니다. 판을 거듭하며 보리가 고쳐 나갑니다.</li>
+</ul>
+<p>이렇게 칸과 방향마다 '앞으로 받을 것'을 알려 주는 것을 강화학습에서는 <strong>가치 함수</strong>(value function)라고 부릅니다. 칸과 방향을 함께 받으니 정확히는 행동 가치 함수입니다. 보리의 점수표는 보리가 겪어 본 판으로 이 가치 함수를 어림한 것입니다. 정확한 정의와 식은 1.3에서 다룹니다. 이 장에서는 그냥 '점수표'라고 부르겠습니다.</p>
+<p>이제 무엇을 적을까요? 가장 먼저 떠오르는 생각은 '보상을 받은 걸음만 적는다'입니다. 30번째 판에서 보상을 받은 것은 마지막 걸음뿐이니, 점수표에는 <span class="arithmatex">\(Q(14, {\rightarrow}) = 1\)</span> 하나만 적힙니다.</p>
+<p><img alt="(가) 마지막 걸음만 적은 점수표. 4×4 지도의 풀밭·출발 칸마다 가운데 점에서 네 방향으로 짧은 화살표가 나오고 화살표 옆에 점수가 적혀 있다. 거의 모든 화살표와 점수가 흐린 회색 0이고, 보라 점선 테두리를 두른 14번 칸의 → 화살표만 보라 굵은 화살표와 굵은 보라 글씨 1이다. 구덩이는 갈색, 15번 칸은 청록 '주인'. (나) 점수표 읽는 법: 14번 칸을 크게 그렸다. 오른쪽 보라 굵은 화살표 옆에 1, 나머지 세 방향은 흐린 0이다. 설명: '보라 굵게: 이 칸에서 점수가 가장 큰 방향', '흐린 0: 아직 아무것도 적히지 않은 방향', '화살표 옆 숫자 = 이 칸에서 이 방향으로 가면 앞으로 받을 점수', '칸 하나에 점수 네 개. 보상은 그대로 두고, 점수만 적는다'" src="images/fig07_scores_last.png" /></p>
+<p>그림 읽는 법을 익혀 둡시다. 이 장의 점수표 그림은 모두 이렇게 그립니다. 칸마다 네 방향 화살표가 있고 그 옆에 점수가 있습니다. 칸에서 점수가 가장 큰 방향은 보라 굵게, 점수가 0인 방향은 흐리게 그립니다.</p>
+<p>이 점수표는 얼마나 쓸모가 있을까요? 14번 칸에 섰을 때는 →이 좋다는 것을 압니다. 하지만 14번 칸에 닿기까지는 여전히 아무렇게나 걸어야 합니다. 나머지 칸의 점수가 모두 0이기 때문입니다. 무작위로 걸어서 14번 칸에 닿는 판은 100판에 세 판꼴(3.2%)입니다.</p>
+<p>더 큰 문제가 있습니다. <strong>이 점수표는 아무리 많은 판을 걸어도 자라지 않습니다.</strong> 주인에게 닿는 마지막 걸음은 언제나 14번 칸의 →이기 때문입니다(2절). 다음 성공에서도, 그다음 성공에서도 적히는 것은 같은 한 칸입니다. 실제로 마지막 걸음만 적으며 1,000판을 걸어 봐도 점수표에는 <span class="arithmatex">\(Q(14, {\rightarrow})\)</span> 하나만 남고, 성공률은 2.7%에 머뭅니다. 점수를 한 칸씩 뒤로 물려주는 방법도 있기는 합니다. 1.4의 Q-학습이 그 방법인데, 그만큼 많은 판이 필요합니다.</p>
+<h2 id="7-중간-걸음은-의미가-없었을까--아니다">7. 중간 걸음은 의미가 없었을까? — 아니다!<a class="headerlink" href="#7-중간-걸음은-의미가-없었을까--아니다" title="Permanent link">&para;</a></h2>
+<p>5절에서 본 대로, 앞의 걸음들도 주인에게 가는 길을 열었습니다. 0번 칸의 →, 2번 칸의 ↓, 9번 칸의 ↓가 없었다면 마지막 걸음도 없었습니다. 그렇다면 <strong>지나온 걸음 모두에 점수를 적으면</strong> 어떨까요?</p>
+<p>여기서 한 가지를 조심해야 합니다. 바꾸는 것은 <strong>보상이 아니라 점수</strong>입니다. 보상은 환경이 주는 것이라 그대로입니다. 마지막 걸음만 1이고 나머지는 0입니다. 보리가 고치는 것은 자기 점수표뿐입니다. 걸음마다 '그 걸음 뒤에 결국 받은 보상'을 계산해 그 칸, 그 방향의 점수로 적습니다. 30번째 판에서는 어느 걸음 뒤에든 결국 간식 1을 받았으니, 지나온 걸음 모두가 1점입니다.</p>
+<p>판이 여러 번 쌓이면 같은 칸, 같은 방향에 적을 값이 여럿 생깁니다. 그래서 규칙을 하나 정합니다. <strong>점수표에 이미 적힌 값보다 크면 바꿔 적고, 아니면 그대로 둡니다.</strong> 늘 가장 좋은 기록을 남기는 셈이니, 이 규칙을 <strong>가장 좋은 기록</strong> 규칙이라고 부르겠습니다.</p>
+<p><strong>핵심 수식 ① — 가장 좋은 기록</strong></p>
+<p><strong>① 수식</strong></p>
+<div class="arithmatex">\[
+Q(s_t, a_t) \leftarrow \max\big(Q(s_t, a_t),\ G_t\big)
+\]</div>
+<p><strong>② 기호 풀이</strong> — <span class="arithmatex">\(t\)</span>: 걸음 번호(0부터). <span class="arithmatex">\(s_t\)</span>, <span class="arithmatex">\(a_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span>에서 선 칸과 고른 방향. <span class="arithmatex">\(G_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span> 뒤에 결국 받은 보상(이 절에서는 성공한 판이면 1, 구덩이에 빠진 판이면 0). <span class="arithmatex">\(\max(\cdot, \cdot)\)</span>: 둘 가운데 큰 값. <span class="arithmatex">\(\leftarrow\)</span>: 오른쪽 값을 왼쪽 자리에 새로 적는다.</p>
+<p><strong>③ 말로 읽기</strong> — "판이 끝나면 지나온 걸음마다 '그 걸음 뒤에 결국 받은 것'을 계산하고, 점수표에 적힌 값보다 크면 바꿔 적는다."</p>
+<p><strong>④ 숫자 예시</strong> — 30번째 판의 마지막 걸음은 <span class="arithmatex">\(Q(14, {\rightarrow}) = \max(0, 1) = 1\)</span>, 첫걸음은 <span class="arithmatex">\(Q(0, {\leftarrow}) = \max(0, 1) = 1\)</span>입니다. 앞의 29판은 구덩이에서 끝나 <span class="arithmatex">\(G_t = 0\)</span>이므로 <span class="arithmatex">\(\max(0, 0) = 0\)</span>, 점수표가 바뀌지 않습니다.</p>
+<p><strong>⑤ 코드 한 줄</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">write_scores</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">traj</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>   <span class="c1"># rlstudy.meadow: 지나온 걸음마다 적힌 점수보다 크면 바꿔 적는다</span>
+</code></pre></div>
+<p>이렇게 적은 점수표가 아래 그림 (가)입니다. 성공한 판에서 지나온 칸과 방향, 모두 11개 자리에 1점이 적혔습니다(6번 칸의 ↓는 두 번 지났지만 한 자리입니다).</p>
+<p><img alt="(가) 지나온 걸음 모두에 점수 1(할인 없이) 적은 점수표. 보라 점선 테두리를 두른 칸(0, 1, 2, 6, 9, 10, 13, 14번)에 점수 1이 보라 굵게 적혀 있다. 0번 칸은 ←과 →이 둘 다 1, 1번 칸은 ↑와 →이 1, 2번 칸 ↓ 1, 6번 칸 ↓ 1, 9번 칸 ↓ 1, 10번 칸은 ↑와 ←이 1, 13번 칸 → 1, 14번 칸 → 1이다. 나머지는 흐린 0이다. (나) 칸마다 점수 1등 방향(탐욕 정책): 같은 지도에 칸마다 점수가 가장 큰 방향의 굵은 보라 화살표만 그렸다. 0번 칸은 ←과 →의 양방향 화살표와 주황 테두리 '동점', 1번 칸은 ↑와 →과 '동점', 2번 칸 ↓, 6번 칸 ↓, 9번 칸 ↓, 10번 칸은 ↑와 ←과 '동점', 13번 칸 →, 14번 칸 →. 3, 4, 8번 칸에는 흐린 물음표. 아래 글: '동점이면 그 가운데 아무거나(동전 던지기). ?는 점수가 모두 0인 칸: 아무 방향이나'" src="images/fig08_scores_all.png" /></p>
+<p>결정론적인 초원길에서는 이 규칙을 믿어도 됩니다. 같은 칸에서 같은 방향으로 가면 언제나 같은 일이 생기기 때문입니다. 한 번 겪은 가장 좋은 기록은 운이 아니라, 그 방향으로 가면 정말로 다시 얻을 수 있는 결과입니다. 이 규칙은 2막의 <a href="../../act2-episodic-control/ch01-mfec/">2.1 MFEC</a>가 아타리 게임에서 쓰는 규칙과 같습니다. 같은 행동에도 결과가 갈리는 1.5의 미끄러운 빙판길에서는 이 규칙이 운에 속습니다. 그 이야기는 1.5에서 합니다.</p>
+<h2 id="8-점수를-따라-걷기--탐욕-정책">8. 점수를 따라 걷기 — 탐욕 정책<a class="headerlink" href="#8-점수를-따라-걷기--탐욕-정책" title="Permanent link">&para;</a></h2>
+<p>점수표가 생겼으니 걷는 법도 바뀝니다. 칸에 서면 점수표에서 그 칸의 네 점수를 보고, <strong>점수가 가장 큰 방향</strong>으로 갑니다. 가장 큰 점수가 둘 이상이면(동점) 그 가운데 아무거나 고릅니다. 네 점수가 모두 0인 칸에서는 아는 것이 없으니 아무 방향이나 고릅니다.</p>
+<p>이렇게 '지금 아는 것 가운데 가장 좋아 보이는 것'을 고르는 정책을 <strong>탐욕 정책</strong>(greedy policy)이라고 합니다. 앞날을 따지지 않고 눈앞의 점수만 보고 고른다는 뜻에서 붙은 이름입니다. 위 그림 (나)가 할인 없이 적은 점수표의 탐욕 정책입니다.</p>
+<p>이 대목에서 이 장의 두 기둥이 섰습니다.</p>
+<ul>
+<li><strong>가치 함수</strong>(점수표): 칸을 주면 방향마다 '앞으로 받을 점수'를 돌려준다.</li>
+<li><strong>탐욕 정책</strong>: 그 점수가 가장 큰 방향으로 간다.</li>
+</ul>
+<p>점수표만 있으면 정책은 저절로 나옵니다. 그래서 보리는 정책을 따로 배우지 않고 점수표만 고쳐 나가면 됩니다. 이 점수표로 걸어 보면 실제로 보리는 언제나 주인에게 닿습니다. 1만 번을 걸어 1만 번 모두 닿았습니다. 무작위로 걸을 때의 1.4%에 비하면 놀라운 발전입니다.</p>
+<p>그런데 어떻게 걸어서 닿았는지 들여다보면 이야기가 달라집니다. 다음 절의 주제입니다.</p>
+<p><strong>직접 계산해 보기 3</strong> — 그림 (나)의 탐욕 정책으로 걸어 봅시다. 동점인 칸에서는 동전을 던져 고릅니다. 출발 칸에서 가장 짧게 주인에게 닿으면 몇 걸음일까요? 그렇게 가장 짧게 닿을 확률은 얼마일까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<p>동점인 칸은 셋입니다. 0번 칸(← 또는 →), 1번 칸(↑ 또는 →), 10번 칸(↑ 또는 ←)입니다. 가장 짧게 가려면 세 칸 모두에서 '헤매지 않는 쪽'을 골라야 합니다. 0번 칸에서 →, 1번 칸에서 →, 10번 칸에서 ←입니다.</p>
+<p>그러면 0 → 1 → 2 → 6 → 10 → 9 → 13 → 14 → 15, <strong>8걸음</strong>입니다. 나머지 칸(2, 6, 9, 13, 14번)은 점수 1등이 하나뿐이라 동전이 필요 없습니다.</p>
+<p>동전 세 번이 모두 원하는 쪽으로 나올 확률은 <span class="arithmatex">\(\frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{8} = 12.5\%\)</span>입니다. 1만 번 걸어 본 실험에서는 12.6%였습니다. 나머지 87.5%의 판은 울타리를 밀거나 6번과 10번 칸을 오가며 8걸음보다 오래 걸립니다. 6걸음은 이 점수표로는 한 번도 나오지 않습니다. 10번 칸에서 ↓를 고를 일이 없기 때문입니다.</p>
+</details>
+<h2 id="9-빨리-가든-헤매든-같은-점수--할인율">9. 빨리 가든 헤매든 같은 점수 — 할인율<a class="headerlink" href="#9-빨리-가든-헤매든-같은-점수--할인율" title="Permanent link">&para;</a></h2>
+<p>할인 없이 적은 점수표로 1만 번을 걸어 보면, 보리는 언제나 주인에게 닿지만 평균 12.0걸음(중앙값 11걸음)이 걸립니다. 가장 짧아도 8걸음이고, 8걸음에 닿는 판은 12.6%뿐입니다. 26걸음이 걸린 판도 있습니다.</p>
+<p><img alt="할인 없이 적은 점수표로 탐욕적으로 걸은 결과. (가) 1번째로 걸은 판: 10걸음. 0→1로 간 뒤 1번 칸에서 위쪽 울타리를 두 번 밀고(⊥ ×2) 1→2→6→10→9→13→14→15. (나) 2번째로 걸은 판: 26걸음. 0번 칸에서 왼쪽 울타리를 네 번(×4), 1번 칸에서 위쪽 울타리를 열 번(×10) 밀었고, 6번과 10번 칸 사이를 ↓ 세 번, ↑ 두 번(×3, ×2) 오간 뒤 10→9→13→14→15로 닿았다. (다) 1만 번 걸어 본 걸음 수의 막대그래프. 가로축은 주인에게 닿기까지 걸음 수(6~30), 세로축은 비율(%). 8걸음 막대만 청록이고 12.6%이며 '가장 짧아도 8걸음(12.6%)'이라는 이름표가 있다. 10걸음이 약 15.7%로 가장 높고, 오른쪽으로 긴 꼬리가 30걸음 가까이까지 이어진다. 12.0에 검은 파선과 '평균 12.0걸음(중앙값 11)'. 6걸음 자리에는 '6걸음은 한 번도 없다'" src="images/fig09_wandering.png" /></p>
+<p>왜 이렇게 헤맬까요? 점수표를 다시 보면 답이 있습니다. 0번 칸에서 ←(울타리 밀기)와 →(앞으로 나아가기)가 둘 다 1점입니다. 10번 칸에서도 ↑(6번 칸으로 되돌아가기)와 ←(9번 칸으로 나아가기)가 둘 다 1점입니다. 헤맨 걸음도 결국 간식으로 이어졌으니 같은 점수를 받은 것입니다. <strong>빨리 닿든 여러 번 헤매다 닿든, 지금의 점수 매기기로는 보리에게 두 궤적이 구별되지 않습니다.</strong> 6걸음 만에 받은 간식도, 26걸음 만에 받은 간식도 똑같이 1점입니다.</p>
+<p>우리라면 어떻게 할까요? 같은 간식이라도 빨리 받는 편이 낫습니다. 그렇다면 <strong>주인에게서 멀리 떨어진 걸음일수록 점수를 조금씩 깎으면</strong> 됩니다. 마지막 걸음은 1점, 그 앞 걸음은 0.9점, 그 앞은 0.81점, 이렇게 한 걸음 멀어질 때마다 0.9를 곱합니다. 이 0.9를 <strong>할인율</strong>(discount factor)이라고 합니다. 할인율로 깎은 '그 걸음 뒤에 결국 받은 것'에는 1.3에서 '리턴'이라는 이름을 붙이고 정확히 정의합니다.</p>
+<p><strong>핵심 수식 ② — 할인된 점수 정산</strong></p>
+<p><strong>① 수식</strong></p>
+<div class="arithmatex">\[
+G_t = r_t + \gamma\, G_{t+1}
+\]</div>
+<p>판이 끝난 다음은 받을 것이 없으므로 마지막 걸음 뒤의 <span class="arithmatex">\(G\)</span>는 0입니다.</p>
+<p><strong>② 기호 풀이</strong> — <span class="arithmatex">\(r_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span>에서 받은 보상(성공한 판의 마지막 걸음만 1). <span class="arithmatex">\(\gamma\)</span>(감마): 할인율, 이 장에서는 0.9. <span class="arithmatex">\(G_{t+1}\)</span>: 바로 뒤 걸음의 점수. <span class="arithmatex">\(G_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span>의 점수, 곧 그 걸음 뒤에 결국 받은 보상을 할인해 더한 값.</p>
+<p><strong>③ 말로 읽기</strong> — "끝에서부터 거꾸로 셈한다. 내 점수 = 내가 받은 보상 + 0.9 × 바로 뒤 걸음의 점수." 보상이 마지막에 1 한 번뿐이면, 결국 '1에 0.9를 남은 걸음 수만큼 곱한 값'이 됩니다.</p>
+<p><strong>④ 숫자 예시</strong> — 30번째 판을 끝에서부터 정산합니다. <span class="arithmatex">\(G_{11} = 1\)</span>, <span class="arithmatex">\(G_{10} = 0 + 0.9 \times 1 = 0.9\)</span>, <span class="arithmatex">\(G_{9} = 0.9 \times 0.9 = 0.81\)</span>, <span class="arithmatex">\(G_{8} = 0.729\)</span>, …, 첫걸음은 <span class="arithmatex">\(G_{0} = 0.9^{11} \approx 0.3138\)</span>입니다.</p>
+<p><strong>⑤ 코드 한 줄</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">scores</span> <span class="o">=</span> <span class="n">discounted_returns</span><span class="p">(</span><span class="n">traj</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>   <span class="c1"># rlstudy.meadow: [0.3138, 0.3487, …, 0.81, 0.9, 1.0]</span>
+</code></pre></div>
+<p>같은 30번째 판을 할인율 0.9로 다시 정산해 봅시다. 보상은 그대로이고, 점수만 바뀝니다.</p>
+<table>
+<thead>
+<tr>
+<th>걸음 <span class="arithmatex">\(t\)</span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>칸·방향</td>
+<td>0←</td>
+<td>0→</td>
+<td>1↑</td>
+<td>1→</td>
+<td>2↓</td>
+<td>6↓</td>
+<td>10↑</td>
+<td>6↓</td>
+<td>10←</td>
+<td>9↓</td>
+<td>13→</td>
+<td>14→</td>
+</tr>
+<tr>
+<td>보상</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>할인 없이</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>할인율 0.9</td>
+<td>0.3138</td>
+<td>0.3487</td>
+<td>0.3874</td>
+<td>0.4305</td>
+<td>0.4783</td>
+<td>0.5314</td>
+<td>0.5905</td>
+<td>0.6561</td>
+<td>0.729</td>
+<td>0.81</td>
+<td>0.9</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="같은 판을 두 번 정산한 막대그래프. 가로축은 걸음 t=0~11과 칸·방향(0←, 0→, 1↑, 1→, 2↓, 6↓, 10↑, 6↓, 10←, 9↓, 13→, 14→)이고, t=0(0←), t=2(1↑), t=5(6↓), t=6(10↑)의 이름은 주황이다. (가) 할인 없이: 열두 막대가 모두 높이 1이다. 설명 '주황 이름 = 헤맨 걸음(울타리 밀기, 왔다 갔다). 할인이 없으면 이 걸음들도 똑같이 1점'. (나) 할인율 0.9: 막대가 왼쪽에서 오른쪽으로 0.3138, 0.3487, 0.3874, 0.4305, 0.4783, 0.5314, 0.5905, 0.6561, 0.729, 0.81, 0.9, 1로 점점 높아진다. 주황 이름의 네 막대는 연보라 빗금이다. 아래 글: '같은 칸에서 견주면 나중 걸음이 크다: 0번 칸 ← 0.3138 &lt; → 0.3487 · 1번 칸 ↑ 0.3874 &lt; → 0.4305 · 6번 칸 ↓ 0.5314 &lt; ↓ 0.6561 · 10번 칸 ↑ 0.5905 &lt; ← 0.729', '빗금 막대 = 같은 칸을 나중에 다시 지나며 더 큰 점수를 받은 걸음'" src="images/fig10_settlement.png" /></p>
+<p>헤맨 걸음에 무슨 일이 일어났는지 보세요. 같은 칸을 두 번 지났다면, 나중 걸음이 주인에게 더 가까우므로 점수가 더 큽니다.</p>
+<ul>
+<li>0번 칸: 울타리를 민 ←은 0.3138, 그다음 →은 0.3487. →이 이깁니다.</li>
+<li>1번 칸: ↑ 0.3874 &lt; → 0.4305. →이 이깁니다.</li>
+<li>10번 칸: 되돌아간 ↑ 0.5905 &lt; 나아간 ← 0.729. ←이 이깁니다.</li>
+<li>6번 칸: ↓를 두 번 했습니다. 첫 번째는 0.5314, 두 번째는 0.6561. 가장 좋은 기록 규칙에 따라 큰 값 0.6561이 남습니다.</li>
+</ul>
+<p>할인율 하나로 <strong>헤맨 걸음이 저절로 지워졌습니다.</strong> 아무도 '이 걸음은 헤맨 것'이라고 알려 주지 않았는데 말입니다. 이렇게 적은 점수표와, 그 점수를 따라 걸은 길이 아래 그림입니다.</p>
+<p><img alt="(가) 할인율 0.9로 다시 적은 점수표. 0번 칸 ← 0.3138(회색), → 0.3487(보라 굵게). 1번 칸 ↑ 0.3874(회색), → 0.4305(보라). 2번 칸 ↓ 0.4783(보라). 6번 칸 ↓ 0.6561(보라). 9번 칸 ↓ 0.81(보라). 10번 칸 ← 0.729(보라), ↑ 0.5905(회색). 13번 칸 → 0.9(보라). 14번 칸 → 1(보라). 나머지는 흐린 0이다. 점수 1등을 따라 지나는 칸에 보라 점선 테두리가 있다. (나) 점수를 따라 걸은 길: 8걸음, 헤매지 않는다. 걸음 번호 0~7이 붙은 보라 화살표가 0→1→2→6→10→9→13→14로 가고, 마지막 청록 화살표가 15번 칸의 보리와 간식에 닿는다. 10번 칸에서 14번 칸으로 청록 파선 화살표가 있고, 11번 칸 위에 '우리만 아는 지름길: 10번에서 ↓'라는 이름표가 있다. 아래 글: '늘 같은 길로 늘 성공한다. 하지만 10번 칸에서 ↓ 하면 두 걸음 줄어든다는 것을 보리는 모른다'" src="images/fig11_scores_discounted.png" /></p>
+<p>이제 점수 1등은 칸마다 하나뿐이고, 보리는 0 → 1 → 2 → 6 → 10 → 9 → 13 → 14 → 15, 8걸음 길을 헤매지 않고 걷습니다. 조금 돌아가긴 해도 언제나 주인에게 닿습니다.</p>
+<p><strong>직접 계산해 보기 4</strong> — 어느 판에서 보리가 '0번 칸 ↑(울타리), 0번 칸 ↓, 4번 칸 ↓, 8번 칸 →, 9번 칸 ↓, 13번 칸 →, 14번 칸 →'로 7걸음 만에 주인에게 닿았습니다. (1) 할인율 0.9로 걸음마다 점수를 정산해 보세요. (2) 빈 점수표에 이 판만 적었다면, 0번 칸의 점수 1등은 ↑와 ↓ 가운데 어느 쪽일까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<p>(1) 끝에서부터 0.9씩 곱합니다.</p>
+<table>
+<thead>
+<tr>
+<th>걸음</th>
+<th>0번 칸 ↑</th>
+<th>0번 칸 ↓</th>
+<th>4번 칸 ↓</th>
+<th>8번 칸 →</th>
+<th>9번 칸 ↓</th>
+<th>13번 칸 →</th>
+<th>14번 칸 →</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>점수</td>
+<td><span class="arithmatex">\(0.9^6 \approx 0.5314\)</span></td>
+<td><span class="arithmatex">\(0.9^5 \approx 0.5905\)</span></td>
+<td>0.6561</td>
+<td>0.729</td>
+<td>0.81</td>
+<td>0.9</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>(2) 0번 칸의 ↑는 0.5314, ↓는 0.5905입니다. 점수 1등은 ↓입니다. 울타리를 민 걸음은 바로 다음 걸음보다 한 번 더 0.9를 곱해 점수가 작고, 그래서 탐욕 정책은 다시는 그 걸음을 고르지 않습니다. 출발 칸 ↓의 0.5905는 6걸음 길(①)의 첫걸음 점수와 같습니다. 울타리를 한 번 밀었지만, 그 뒤로는 가장 짧은 길로 걸었기 때문입니다.</p>
+</details>
+<h2 id="10-이-정책을-평가해-보면">10. 이 정책을 평가해 보면<a class="headerlink" href="#10-이-정책을-평가해-보면" title="Permanent link">&para;</a></h2>
+<p>이제 보리의 정책이 얼마나 좋은지 재 봅시다. 정책대로 걸어 보고 결과를 보면 됩니다. 이렇게 정책을 따라 걸어 보고 그 정책이 얼마나 좋은지 재는 일을 <strong>정책 평가</strong>(policy evaluation)라고 합니다. 정확한 방법은 1.3에서 다룹니다.</p>
+<p>초원길은 결정론적이고, 지금 정책은 칸마다 방향이 하나로 정해져 있습니다. 그래서 몇 번을 걸어도 같은 판이 나옵니다. 한 번만 걸어 보면 됩니다.</p>
+<ul>
+<li>언제나 성공합니다(성공률 100%).</li>
+<li>언제나 8걸음이 걸립니다. 출발 칸 점수로 치면 <span class="arithmatex">\(0.9^7 \approx 0.4783\)</span>입니다.</li>
+</ul>
+<p>꽤 훌륭합니다. 무작위로 걸을 때 1.4%였던 것을 생각하면 더 그렇습니다. 하지만 2절에서 지도를 본 우리는 압니다. 6걸음 길이 있고, 그 출발 칸 점수는 <span class="arithmatex">\(0.9^5 \approx 0.5905\)</span>입니다. 10번 칸에서 ↓로 가면 두 걸음이 줄어듭니다.</p>
+<p><strong>보리는 이것을 모릅니다.</strong> 보리의 점수표에서 10번 칸의 ↓는 0입니다. 한 번도 가 보지 않았으니 좋은지 나쁜지 모르는 것입니다. 그런데 탐욕 정책은 0인 방향을 고르지 않습니다. 실제로 이 점수표에서 점수를 따라 100판을 더 걸어 보면, 100판 모두 같은 8걸음 길입니다. 출발 칸의 → 점수는 0.3487에서 0.4783으로 올라가지만, 그 길이 더 단단해질 뿐 새 길은 생기지 않습니다. 1.1에서 본 '내 행동이 내 데이터를 정한다'가 바로 이것입니다. 아는 길만 걸으면, 모르는 길에 대한 기록은 영영 생기지 않습니다.</p>
+<h2 id="11-탐험과-활용">11. 탐험과 활용<a class="headerlink" href="#11-탐험과-활용" title="Permanent link">&para;</a></h2>
+<p>해결책은 간단합니다. <strong>가끔은 일부러 아무 방향으로나 가 보는 것</strong>입니다. 보리는 걸음마다 주사위를 굴립니다. 열 번에 한 번(확률 0.1)은 네 방향 가운데 아무거나 고르고, 나머지 아홉 번은 점수 1등 방향을 따릅니다.</p>
+<ul>
+<li>새 방향을 시험해 보는 것을 <strong>탐험</strong>(exploration)이라고 합니다.</li>
+<li>지금까지 알아낸 가장 좋은 방향을 따르는 것을 <strong>활용</strong>(exploitation)이라고 합니다. '착취'라고 옮기기도 합니다.</li>
+</ul>
+<p>탐험할 확률을 그리스 문자 <span class="arithmatex">\(\varepsilon\)</span>(엡실론)으로 적고, 이렇게 걷는 법을 <strong>ε-탐욕</strong>(ε-greedy)이라고 부릅니다. ε가 0이면 순수한 탐욕 정책이고, ε가 1이면 4절의 무작위 걷기입니다. 하나 주의할 점이 있습니다. 탐험할 때 고르는 '아무 방향'에는 점수 1등 방향도 들어 있습니다. 그래서 ε = 0.1일 때 점수 1등 방향을 고를 확률은 0.9가 아니라 그보다 조금 큽니다(직접 계산해 보기 5).</p>
+<p>이제 보리는 9절의 점수표에서 시작해, ε = 0.1의 ε-탐욕으로 계속 걷습니다. 판이 끝날 때마다 7절의 '가장 좋은 기록' 규칙과 할인율 0.9로 점수표를 고칩니다. 그러면 무슨 일이 생길까요?</p>
+<p><img alt="(가) 탐험을 섞어 걸은 23번째 판(전체 53번째): 6걸음. 보라 화살표 0→1→2→6→10→14에 걸음 번호 0~4가 붙고, 마지막 청록 화살표(5)가 15번 칸의 보리와 간식에 닿는다. 10번 칸에서 14번 칸으로 가는 걸음에 주황 동그라미가 있고, 주황 상자 '탐험! 점수 1등은 ← 인데 아무 방향이나 골라 ↓'가 화살표로 가리킨다. 아래에 '0→ 1→ 2↓ 6↓ 10↓ 14→ → 15'. (나) 그 판까지 적은 점수표: 점수 1등을 따라가면 6걸음. 0번 칸 → 0.5905, 1번 칸 → 0.6561, 2번 칸 ↓ 0.729, 6번 칸 ↓ 0.81, 10번 칸 ↓ 0.9, 14번 칸 → 1이 보라 굵게 적혀 있고, 이 칸들에 보라 점선 테두리가 있다. 10번 칸의 ← 0.729와 ↑ 0.5905, 8번 칸의 → 0.729, 9번 칸의 ↓ 0.81 등 다른 판에서 적힌 점수도 보인다. 아래 글 '10번 칸: ↓ 0.9 &gt; ← 0.729. 길 위 점수 0.5905 → 0.6561 → 0.729 → 0.81 → 0.9 → 1'" src="images/fig12_scores_explored.png" /></p>
+<p>탐험을 섞은 지 23판째(처음부터 세면 53번째 판), 보리는 10번 칸에서 점수 1등인 ← 대신 탐험으로 ↓를 골랐습니다. 그리고 14번 칸을 거쳐 바로 주인에게 닿았습니다. 6걸음입니다. 이 판을 점수표에 적자 10번 칸의 ↓가 0.9로, 점수 1등이던 ←의 0.729를 넘었습니다. 출발 칸까지 거슬러 올라가며 길 위의 점수도 모두 커졌습니다. 이제 점수 1등을 따라가면 ③ 길, 0 → 1 → 2 → 6 → 10 → 14 → 15, 6걸음입니다.</p>
+<p>탐험에는 값이 있습니다. 그 23판 가운데 6판은 탐험하다 구덩이에 빠졌습니다. 그래도 그 덕분에 보리는 더 짧은 길을 찾았습니다. 이 한 번의 이야기는 운이었을까요? 같은 실험을 씨앗(무작위로 고르는 순서를 정하는 번호)만 바꿔 200번 되풀이해 보면, 6걸음 길을 찾기까지 걸린 판 수의 중앙값은 24판(평균 37.2판)입니다. ε를 0.2로 올리면 중앙값 13판(평균 19.7판)으로 더 빨라집니다. 탐험을 많이 할수록 새 길을 빨리 찾습니다. 대신 그만큼 자주 헤매고 자주 구덩이에 빠집니다. 이 줄다리기가 다음 절의 주제입니다.</p>
+<p><strong>직접 계산해 보기 5</strong> — 보리가 ε = 0.1로 걷습니다. 10번 칸의 점수 1등은 ←뿐입니다. 이번 걸음에 보리가 ←을 고를 확률은 얼마일까요? ↓를 고를 확률은요? 네 방향의 확률을 더하면 1이 되는지도 확인해 보세요.</p>
+<details>
+<summary>풀이 보기</summary>
+<p>두 경우로 나눕니다. 확률 0.9로 활용하면 무조건 ←입니다. 확률 0.1로 탐험하면 네 방향 가운데 하나를 고르니, ←이 나올 확률은 <span class="arithmatex">\(0.1 \times \frac{1}{4} = 0.025\)</span>입니다.</p>
+<ul>
+<li>←: <span class="arithmatex">\(0.9 + 0.025 = 0.925\)</span></li>
+<li>↓, →, ↑: 각각 <span class="arithmatex">\(0.025\)</span></li>
+</ul>
+<p>더하면 <span class="arithmatex">\(0.925 + 3 \times 0.025 = 1\)</span>입니다. 식으로 쓰면 점수 1등 방향은 <span class="arithmatex">\(1 - \varepsilon + \varepsilon / 4\)</span>, 나머지 방향은 각각 <span class="arithmatex">\(\varepsilon / 4\)</span>입니다. 보리가 10번 칸에서 ↓를 해 볼 기회는 이 칸에 설 때마다 40번에 한 번꼴입니다.</p>
+</details>
+<h2 id="12-경험이-쌓이면-덜-헤매기--ε-줄이기">12. 경험이 쌓이면 덜 헤매기 — ε 줄이기<a class="headerlink" href="#12-경험이-쌓이면-덜-헤매기--ε-줄이기" title="Permanent link">&para;</a></h2>
+<p>보리는 이제 가장 짧은 길을 압니다. 그런데 여전히 열 번에 한 번은 아무 방향으로나 갑니다. 길을 다 익힌 뒤에도 탐험을 계속하니, 가끔은 출발 칸 옆 5번 구덩이에 빠집니다. 길을 알아도 같은 비율로 헤매는 것입니다.</p>
+<p>사람은 그렇게 하지 않습니다. 처음 가는 동네에서는 이 골목 저 골목 기웃거리지만, 길이 익으면 아는 길로 다닙니다. 보리에게도 같은 일을 시킵시다. <strong>처음에는 탐험을 많이, 경험이 쌓일수록 탐험을 적게.</strong> 이 장에서는 ε를 1.0(완전히 무작위)에서 시작해 200판에 걸쳐 0.05까지 곧게 줄이고, 그 뒤로는 0.05에 머물게 합니다.</p>
+<div class="arithmatex">\[
+\varepsilon_n = 1.0 - (1.0 - 0.05) \times \frac{n - 1}{199} \quad (n \le 200), \qquad \varepsilon_n = 0.05 \quad (n &gt; 200)
+\]</div>
+<p><span class="arithmatex">\(n\)</span>은 판 번호입니다. 첫 판은 <span class="arithmatex">\(\varepsilon_1 = 1.0\)</span>이고, 판마다 <span class="arithmatex">\(0.95 / 199 \approx 0.0048\)</span>씩 줄어 200번째 판에 0.05가 됩니다. 0까지 줄이지 않고 0.05에서 멈추는 데는 까닭이 있습니다. 탐험을 완전히 끄면 10절의 보리처럼 아직 모르는 더 좋은 길을 영영 찾을 수 없습니다. 아주 조금의 탐험은 남겨 둡니다. 이렇게 ε를 판이 갈수록 줄여 가는 방법에는 1.3에서 'ε 감쇠'라는 이름을 붙입니다.</p>
+<p><img alt="ε 줄이기 그래프. 가로축은 판 번호(0~300), 세로축은 ε(탐험할 확률, 0~1). 보라 굵은 선이 1번째 판의 1.0에서 200번째 판의 0.05까지 곧게 내려간 뒤 300번째 판까지 0.05로 평평하다. 선 아래는 연보라로 칠하고 '탐험(아무 방향이나)'이라고 적었고, 선 위 흰 부분에는 '활용(점수 1등 방향)'이라고 적었다. 100번째 판에 점과 '100번째 판: ε ≈ 0.527', 200번째 판에 점과 '200번째 판부터 바닥값 0.05'. 회색 파선은 ε = 0.5 고정, 검은 점선은 ε = 0.1 고정이다" src="images/fig13_epsilon.png" /></p>
+<p>정말 나아질까요? 이번에는 보리가 아무것도 모르는 상태(점수표가 모두 0)에서 처음부터 300판을 배우게 하고, 네 가지 ε를 견줍니다. ε 줄이기, ε = 0.1 고정, ε = 0.5 고정, ε = 1(늘 무작위)입니다. 걷는 법만 다르고, 점수를 적는 법(가장 좋은 기록, 할인율 0.9)은 모두 같습니다. 씨앗을 바꿔 200번씩 되풀이했습니다.</p>
+<p><img alt="학습 곡선. (가) 판마다 성공한 비율(200번 되풀이, 10판 이동 평균). 가로축 판 번호 0~300, 세로축 그 판에 주인에게 닿은 비율(%). 검은 점선(0.1 고정)은 빠르게 올라 100번째 판에 약 70%, 200번째 판 무렵 약 87%에 머문다. 보라 굵은 선(줄이기)은 50번째 판까지 바닥에 있다가 천천히 올라 200번째 판 무렵 0.1 고정을 넘어서고, 마지막 50판에는 약 94%다. 회색 파선(0.5 고정)은 약 40%에 머물고, 연회색 선(무작위)은 바닥의 1~2%다. 200번째 판에 'ε가 0.05에 닿는 판' 세로선, 251~300번째 판에 회색 띠 '마지막 50판'. (나) 다 배운 뒤 얼마나 덜 헤매나: 마지막 50판(251~300번째)의 성공률 가로 막대. 줄이기 94.2%(보라), 0.1 고정 88.9%(검정), 0.5 고정 38.8%(회색), 무작위(ε = 1) 1.4%(연회색)" src="images/fig14_learning.png" /></p>
+<table>
+<thead>
+<tr>
+<th>ε</th>
+<th>점수 1등 길이 처음 6걸음이 된 판(중앙값)</th>
+<th>마지막 50판의 성공률</th>
+<th>그때 성공한 판의 평균 걸음 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>줄이기(1.0 → 0.05)</td>
+<td>51판</td>
+<td><strong>94.2%</strong></td>
+<td>6.29걸음</td>
+</tr>
+<tr>
+<td>0.1 고정</td>
+<td>51판</td>
+<td>88.9%</td>
+<td>6.59걸음</td>
+</tr>
+<tr>
+<td>0.5 고정</td>
+<td>51판</td>
+<td>38.8%</td>
+<td>9.67걸음</td>
+</tr>
+<tr>
+<td>1(늘 무작위)</td>
+<td>51판</td>
+<td>1.4%</td>
+<td>12.66걸음</td>
+</tr>
+</tbody>
+</table>
+<p>두 가지가 눈에 띕니다.</p>
+<p>첫째, <strong>6걸음 길을 찾는 속도는 넷 모두 같습니다.</strong> 중앙값이 모두 51판입니다. 까닭은 단순합니다. 처음 성공하기 전까지 점수표는 모두 0입니다. 모든 방향이 동점이니, ε가 얼마든 보리는 무작위로 걷습니다. 그리고 무작위로 걸어서 처음 성공하기까지가 대부분의 시간입니다(4절의 중앙값 48판). 첫 성공 뒤로는 가장 좋은 기록 규칙과 할인율이 몇 판 안에 짧은 길을 골라냅니다. 늘 무작위로 걷는 보리도 점수표는 적고 있으니, 점수표만 보면 길을 찾아 놓았습니다. 다만 그 점수를 따라 걷지 않을 뿐입니다.</p>
+<p>둘째, <strong>ε를 줄이는 효과는 배운 뒤에 드러납니다.</strong> 마지막 50판에서 줄이기는 94.2%, 0.1 고정은 88.9%를 성공했습니다. 줄이기는 성공한 판도 6.29걸음으로 가장 짧은 길에 더 가깝습니다. 대신 값을 치릅니다. 그림 (가)에서 보듯, 처음 190판쯤까지는 탐험을 많이 하느라 0.1 고정보다 자주 실패합니다. 배우는 동안 많이 헤매고, 배운 뒤에 덜 헤매는 쪽을 고른 것입니다.</p>
+<p>하나 덧붙입니다. 1.1에서 본 DQN은 아타리 게임 하나에 5천만 프레임을 썼습니다. 탐험도 처음 100만 프레임에 걸쳐 1.0에서 0.1까지 줄였습니다. 칸 16개짜리 초원길에서는 수십 판이면 충분합니다. 수만~수천만 번의 경험이 필요한 것은 화면 하나하나가 상태인 아타리처럼 상태가 아주 많을 때입니다. 1.6과 2.1에서 그 세상을 만납니다.</p>
+<p><strong>직접 계산해 보기 6</strong> — 위의 ε 줄이기 식으로 (1) 100번째 판의 ε를 구해 보세요. (2) ε가 처음으로 0.1보다 작아지는 것은 몇 번째 판일까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<p>(1) <span class="arithmatex">\(n = 100\)</span>을 넣습니다. <span class="arithmatex">\(\frac{99}{199} \approx 0.4975\)</span>이므로 <span class="arithmatex">\(\varepsilon_{100} = 1.0 - 0.95 \times 0.4975 \approx 1.0 - 0.4726 = 0.527\)</span>입니다. 100번째 판에도 보리는 걸음마다 절반 넘게 탐험합니다.</p>
+<p>(2) <span class="arithmatex">\(1.0 - 0.95 \times \frac{n - 1}{199} &lt; 0.1\)</span>을 풀면 <span class="arithmatex">\(\frac{n - 1}{199} &gt; \frac{0.9}{0.95} \approx 0.947\)</span>, 곧 <span class="arithmatex">\(n - 1 &gt; 188.5\)</span>입니다. 그래서 <strong>190번째 판</strong>부터입니다. 확인해 보면 <span class="arithmatex">\(\varepsilon_{189} \approx 0.1025\)</span>, <span class="arithmatex">\(\varepsilon_{190} \approx 0.0977\)</span>입니다. 그림 14 (가)에서 줄이기가 0.1 고정을 따라잡는 것도 이 무렵입니다.</p>
+</details>
+<h2 id="13-최적-정책에-닿다">13. 최적 정책에 닿다<a class="headerlink" href="#13-최적-정책에-닿다" title="Permanent link">&para;</a></h2>
+<p>ε 줄이기로 배운 200번 가운데 대표로 한 번(씨앗 10)을 들여다봅시다. 이 보리는 55번째 판에 처음 주인에게 닿았고, 그 한 판을 점수표에 적자마자 점수 1등 길이 ③ 6걸음 길이 되었습니다. 300판을 마친 뒤의 점수표가 아래 그림입니다. 마지막 50판은 98%를 성공했습니다.</p>
+<p><img alt="(가) 300판 뒤의 점수표(ε 줄이기, 대표 한 번). 0번 칸 → 0.5905(보라 굵게), ← 0.5314, ↑ 0.5314, ↓ 0.4783. 1번 칸 → 0.6561(보라), ← 0.5314, ↑ 0.5905. 2번 칸 ↓ 0.729(보라), ← 0.5905, → 0.5905, ↑ 0.6561. 3번 칸 ← 0.6561(보라). 4번 칸 ↑ 0.5314(보라), ← 0.4783. 6번 칸 ↓ 0.81(보라), ↑ 0.6561. 8번 칸 ↑ 0.4783(보라), ← 0.4305. 9번 칸 → 0.81(보라), ← 0.4305, ↓ 0.2059. 10번 칸 ↓ 0.9(보라), ← 0.729, ↑ 0.729. 13번 칸 ↑ 0.729(보라), ↓ 0.2288. 14번 칸 → 1(보라), ↓ 0.9, ↑ 0.81, ← 0.6561. 길 위의 칸(0, 1, 2, 6, 10, 14번)에 보라 점선 테두리가 있다. (나) 점수를 따라 걸은 길: 6걸음(가장 짧은 길 ③). 걸음 번호 0~5가 붙은 화살표가 0→1→2→6→10→14→15로 가고, 칸마다 그 걸음의 점수 0.5905, 0.6561, 0.729, 0.81, 0.9, 1이 보라 상자에 적혀 있다. 아래 글: '길 위의 점수 = 0.9를 (남은 걸음 수 − 1)번 곱한 값. 이 길에서 받을 수 있는 가장 큰 점수다'" src="images/fig15_scores_final.png" /></p>
+<p>출발 칸에서 점수 1등을 따라가면 0 → 1 → 2 → 6 → 10 → 14 → 15, 6걸음입니다. 길 위의 점수는 0.5905, 0.6561, 0.729, 0.81, 0.9, 1입니다. 주인까지 남은 걸음이 <span class="arithmatex">\(d\)</span>인 칸에서는 <span class="arithmatex">\(0.9^{d-1}\)</span>이고, 출발 칸은 <span class="arithmatex">\(0.9^5 = 0.59049\)</span>입니다. 이것은 지도를 다 보는 우리가 계산해도 더 커질 수 없는 값, 곧 그 칸에서 받을 수 있는 가장 큰 점수입니다. 이 점수표를 따르는 탐욕 정책이 최적 정책입니다. 보리는 지도도, 정답도 없이 여기까지 왔습니다.</p>
+<p>코드로는 이렇게 다시 해 볼 수 있습니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rlstudy.meadow</span><span class="w"> </span><span class="kn">import</span> <span class="n">learn</span><span class="p">,</span> <span class="n">linear_epsilon</span><span class="p">,</span> <span class="n">greedy_path</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">Q</span><span class="p">,</span> <span class="n">history</span> <span class="o">=</span> <span class="n">learn</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="n">linear_epsilon</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span> <span class="n">seed</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">greedy_path</span><span class="p">(</span><span class="n">Q</span><span class="p">))</span>   <span class="c1"># [0, 1, 2, 6, 10, 14, 15]</span>
+</code></pre></div>
+<p>그런데 이 방법은 최적 정책을 <strong>보장</strong>할까요? 정확히 말하면 이렇습니다.</p>
+<blockquote>
+<p><strong>이 장의 방법이 보장하는 것</strong>: 결정론적인 초원길에서 '가장 좋은 기록' 규칙과 할인율(1보다 작은 값)을 쓰면, 보리가 가장 짧은 길을 <strong>한 번이라도 걸어 본 뒤에는</strong>, 출발 칸에서 점수 1등을 따라 걷는 길이 가장 짧은 길이다.</p>
+</blockquote>
+<p>까닭은 두 가지입니다. 첫째, 점수표의 점수는 모두 보리가 실제로 겪은 판에서 나온 값입니다. 그래서 그 방향으로 가서 받을 수 있는 가장 큰 점수(참값)를 넘는 일이 없습니다. 부풀려진 점수에 속아 엉뚱한 방향을 고를 일이 없다는 뜻입니다. 둘째, 가장 짧은 길을 한 번 걸으면 그 길 위의 점수는 참값과 같아집니다. 결정론적이라 그 길로 가면 언제나 그만큼 받기 때문입니다. 참값과 같은 점수를 이길 수 있는 점수는 없으니, 탐욕 정책은 그 길(또는 똑같이 짧은 다른 길)을 따라갑니다.</p>
+<p>이 보장에는 테두리가 있습니다.</p>
+<ul>
+<li><strong>보리는 그때가 언제인지 모릅니다.</strong> 지금 아는 길이 가장 짧은 길인지, 더 짧은 길이 남아 있는지 보리로서는 알 수 없습니다. 지도를 보는 우리만 압니다. 그래서 보리는 바닥값 0.05만큼의 탐험을 계속합니다.</li>
+<li><strong>길 밖의 점수까지 최적이라는 뜻은 아닙니다.</strong> 그림 (가)에서 0번 칸 ↓의 점수는 0.4783이지만, 0번 칸에서 ↓로 가도 6걸음 길(①)이 있으니 참값은 0.59049입니다. 9번 칸 ↓의 0.2059는 참값 0.81에 한참 못 미칩니다. 보리가 그 방향으로 가서 잘 걸어 본 적이 없을 뿐입니다. 길을 찾는 데는 길 위의 점수만 맞으면 됩니다.</li>
+<li><strong>가장 짧은 길을 실제로 걸어 봐야 합니다.</strong> ε 줄이기로 배운 200번 가운데 한 번은 300판이 끝날 때까지 6걸음 길 대신 8걸음 길에 머물렀습니다. 탐험이 줄어들수록 지름길을 시험할 기회도 드물어집니다. 또 한 번은 300판 동안 한 번도 주인에게 닿지 못했습니다. 처음 성공하기 전에는 아무리 좋은 규칙도 적을 것이 없습니다.</li>
+<li><strong>결정론적인 초원길이라서 통합니다.</strong> 같은 행동에도 결과가 갈리는 1.5의 빙판길에서는 '가장 좋은 기록'이 한 번 운 좋았던 결과를 믿어 버립니다.</li>
+</ul>
+<h2 id="14-지금까지의-이야기">14. 지금까지의 이야기<a class="headerlink" href="#14-지금까지의-이야기" title="Permanent link">&para;</a></h2>
+<p>보리가 걸어온 길을 한 장에 정리합니다. 한 단계를 풀 때마다 다음 문제가 보였고, 그 문제를 풀며 다음 단계로 갔습니다.</p>
+<p><img alt="이야기 흐름도. 왼쪽 열 '문제'(연주황 상자), 가운데 열 '해결'(연보라 상자), 오른쪽 열 '결과'(흰 상자)가 일곱 줄로 이어지고, 각 줄의 결과에서 다음 줄의 문제로 회색 화살표가 내려간다. 4절: 길을 모른다(칸 번호만 본다) → 무작위로 걷는다 → 29판은 구덩이, 30번째 판에 처음 성공. 6절: 보상은 마지막 한 걸음에만 온다 → 점수표에 마지막 걸음을 적는다 → Q(14, →) = 1 하나뿐, 14번 칸에서만 쓸모. 7절: 앞의 걸음들도 길을 열었다 → 지나온 걸음 모두에 점수(가장 좋은 기록) → 11개 칸·방향에 1점. 8절: 점수로 어떻게 걷나 → 점수 1등 방향으로(탐욕 정책) → 늘 성공, 하지만 평균 12걸음. 9절: 빨리 가든 헤매든 같은 점수 → 한 걸음 멀수록 0.9배(할인율) → 헤매지 않는 8걸음 길. 10·11절: 아는 길만 걷는다, 최적인지 모른다 → 가끔 아무 방향이나(ε-탐욕: 탐험과 활용) → 23판 뒤 6걸음 길. 12절: 배운 뒤에도 같은 비율로 헤맨다 → ε를 1.0에서 0.05까지 줄인다 → 마지막 50판 성공률 94.2%(0.1 고정은 88.9%). 맨 아래 청록 상자: 최적 정책: 점수를 따라 6걸음(13절)" src="images/fig16_story_flow.png" /></p>
+<p>이야기 속에서 우리는 일부러 쉬운 말을 썼습니다. 다음 장에서는 같은 생각들에 강화학습의 정식 이름과 식을 붙입니다. 미리 짝을 지어 보면 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>이야기 속 말</th>
+<th>정식 이름(1.3에서 정확히 정의)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>보리 / 초원길</td>
+<td>에이전트 / 환경</td>
+</tr>
+<tr>
+<td>칸 번호, 네 방향, 간식</td>
+<td>상태, 행동, 보상</td>
+</tr>
+<tr>
+<td>초원길의 규칙 전체(칸, 방향, 한 칸씩 가기, 간식, 판의 끝)</td>
+<td>마르코프 결정 과정(MDP)</td>
+</tr>
+<tr>
+<td>한 판, 지나온 기록</td>
+<td>에피소드, 궤적</td>
+</tr>
+<tr>
+<td>걸음 뒤에 결국 받은 할인된 보상</td>
+<td>리턴 <span class="arithmatex">\(G_t\)</span></td>
+</tr>
+<tr>
+<td>점수표</td>
+<td>가치 함수(행동 가치 <span class="arithmatex">\(Q(s, a)\)</span>)</td>
+</tr>
+<tr>
+<td>점수 1등 방향을 따라 걷기</td>
+<td>탐욕 정책</td>
+</tr>
+<tr>
+<td>정책대로 걸어 보고 재기 → 점수표를 고쳐 정책 바꾸기 → 되풀이</td>
+<td>정책 평가 → 정책 개선 → 일반화된 정책 반복(GPI)</td>
+</tr>
+<tr>
+<td>가끔 아무 방향이나, 갈수록 덜</td>
+<td>ε-탐욕, ε 줄이기</td>
+</tr>
+<tr>
+<td>지도를 다 보는 우리의 계산</td>
+<td>가치 반복(지도를 알 때)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="초원길빙판길-기록표--첫-두-줄">초원길·빙판길 기록표 — 첫 두 줄<a class="headerlink" href="#초원길빙판길-기록표--첫-두-줄" title="Permanent link">&para;</a></h3>
+<p>1막의 장마다 그 장의 방법으로 보리를 같은 4×4 초원에 세우고, 몇 판 만에 길을 익히는지 적습니다. 겨울이 와 초원이 미끄러운 빙판길이 되면(1.5) 같은 방법이 얼마나 통하는지도 적습니다. 이 장은 첫 두 줄을 채웁니다.</p>
+<table>
+<thead>
+<tr>
+<th>방법</th>
+<th>지도를 아는가</th>
+<th>봄 초원길(결정론적): 몇 판 만에 길을 익히나(중앙값)</th>
+<th>겨울 빙판길(확률적): 성공률</th>
+<th>장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>무작위로 걷기</td>
+<td>쓰지 않음</td>
+<td>익히지 못함(성공률 1.4%, 처음 성공까지 중앙값 48판)</td>
+<td>(1.5에서)</td>
+<td>1.2 / 1.5</td>
+</tr>
+<tr>
+<td>가장 좋은 기록(1.2의 방법)</td>
+<td>모른다</td>
+<td>45판(처음 성공한 바로 그 판)</td>
+<td>(1.5에서)</td>
+<td>1.2·1.4 / 1.5</td>
+</tr>
+</tbody>
+</table>
+<p>둘째 줄의 45판은 1.4에서 이 장의 방법을 교과서의 두 방법과 같은 조건(할인율 0.99, ε = 0.1, 씨앗을 바꿔 200번 되풀이)으로 견주며 잰 중앙값입니다. 가장 좋은 기록은 처음 성공한 바로 그 판에 주인에게 가는 길을 익히므로, 처음 성공하기까지 걸린 판 수가 곧 길을 익힌 판 수입니다. 이 장의 이야기에서는 30번째 판에 처음 성공했고, 그 한 판을 정산한 점수표로 언제나 주인에게 닿았습니다(8~9절, 할인율 0.9로 정산하면 헤매지 않는 8걸음 길). 12절의 51판은 재는 것이 다릅니다. 그것은 탐욕 길이 6걸음 최단 길이 된 판이고, 할인율 0.9에 ε를 네 가지로 바꿔 가며 잰 값입니다.</p>
+<p>다음 줄들은 이렇게 채워집니다. 1.3은 지도를 안다고 치고 계산으로 최적 정책을 구합니다(가치 반복). 1.4는 이 장의 방법을 교과서의 몬테카를로와 Q-학습에 견줍니다. 1.5는 겨울 열을 채우고, 2.1은 '가장 좋은 기록'이 MFEC의 규칙이라는 것을 보입니다.</p>
+<hr />
+<h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
+<h3 id="이야기-한눈에-보기">이야기 한눈에 보기<a class="headerlink" href="#이야기-한눈에-보기" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>절</th>
+<th>문제</th>
+<th>해결</th>
+<th>결과(초원길에서)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1~3</td>
+<td>보리는 지도를 모르고 칸 번호만 본다</td>
+<td>상태·행동·보상·판의 끝을 정하고, 목표를 '최적 정책'으로 정한다</td>
+<td>우리 눈에는 6걸음 길 셋이 보인다</td>
+</tr>
+<tr>
+<td>4</td>
+<td>길을 전혀 모른다</td>
+<td>무작위로 걷는다</td>
+<td>29판은 구덩이, 30번째 판에 처음 성공(12걸음). 성공률 1.4%</td>
+</tr>
+<tr>
+<td>5~6</td>
+<td>보상은 마지막 한 걸음에만 온다</td>
+<td>점수표(가치 함수)에 마지막 걸음을 적는다</td>
+<td><span class="arithmatex">\(Q(14, {\rightarrow}) = 1\)</span> 하나뿐. 아무리 걸어도 자라지 않는다</td>
+</tr>
+<tr>
+<td>7</td>
+<td>앞의 걸음들도 길을 열었다</td>
+<td>지나온 걸음 모두에 점수를 적되, 가장 좋은 기록을 남긴다</td>
+<td>11개 칸·방향에 1점</td>
+</tr>
+<tr>
+<td>8</td>
+<td>점수로 어떻게 걷나</td>
+<td>점수 1등 방향으로(탐욕 정책)</td>
+<td>늘 성공. 그러나 평균 12걸음, 가장 짧아도 8걸음</td>
+</tr>
+<tr>
+<td>9</td>
+<td>빨리 가든 헤매든 같은 점수</td>
+<td>한 걸음 멀수록 0.9배(할인율)</td>
+<td>헤맨 걸음이 저절로 지워져 8걸음 길</td>
+</tr>
+<tr>
+<td>10~11</td>
+<td>아는 길만 걷는다. 최적인지 모른다</td>
+<td>가끔 아무 방향이나(ε-탐욕, 탐험과 활용)</td>
+<td>23판 뒤 6걸음 길(200번 되풀이 중앙값 24판)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>배운 뒤에도 같은 비율로 헤맨다</td>
+<td>ε를 1.0에서 0.05까지 줄인다</td>
+<td>마지막 50판 성공률 94.2%(0.1 고정 88.9%)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>—</td>
+<td>—</td>
+<td>출발 칸 점수 0.59049, 6걸음 최적 정책</td>
+</tr>
+</tbody>
+</table>
+<p>이 장에 나온 식은 넷뿐입니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>식</th>
+<th>한 줄 뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td><span class="arithmatex">\(Q(s_t, a_t) \leftarrow \max\big(Q(s_t, a_t),\ G_t\big)\)</span></td>
+<td>가장 좋은 기록: 이번 판의 점수가 적힌 점수보다 크면 바꿔 적는다</td>
+</tr>
+<tr>
+<td>②</td>
+<td><span class="arithmatex">\(G_t = r_t + \gamma\, G_{t+1}\)</span></td>
+<td>할인된 점수: 끝에서부터, 내 보상 + 0.9 × 바로 뒤 걸음의 점수</td>
+</tr>
+<tr>
+<td>③</td>
+<td><span class="arithmatex">\(1 - \varepsilon + \varepsilon / 4\)</span></td>
+<td>ε-탐욕에서 점수 1등 방향을 고를 확률(나머지 방향은 각각 <span class="arithmatex">\(\varepsilon / 4\)</span>)</td>
+</tr>
+<tr>
+<td>④</td>
+<td><span class="arithmatex">\(\varepsilon_n = 1.0 - 0.95 \times \frac{n - 1}{199}\)</span></td>
+<td>ε 줄이기: 200판에 걸쳐 1.0에서 0.05까지, 그 뒤로는 0.05</td>
+</tr>
+</tbody>
+</table>
+<h3 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h3>
+<ol>
+<li>보상과 점수는 무엇이 다를까요? 보리가 바꿀 수 있는 것은 어느 쪽일까요?</li>
+<li>마지막 걸음만 점수표에 적으면, 판을 아무리 많이 걸어도 점수표에 적히는 칸이 늘지 않습니다. 왜 그럴까요?</li>
+<li>할인 없이 적은 점수표로 걸으면 보리가 울타리를 밀고 6번과 10번 칸을 오가며 헤맵니다. 할인율 0.9를 쓰면 왜 이 헤맴이 사라질까요?</li>
+<li>9절의 점수표에서 ε = 0(순수한 탐욕 정책)으로 계속 걸으면, 보리는 언젠가 6걸음 길을 찾을까요?</li>
+<li>ε를 줄여도 6걸음 길을 찾는 판 수(중앙값 51판)는 줄지 않았습니다. 그렇다면 ε를 줄이는 것은 무엇에 좋을까요? ε를 0까지 줄이지 않는 까닭은 무엇일까요?</li>
+<li>"보리는 최적 정책에 닿았다." 이 말을 보리 스스로 할 수 있을까요? 이 말이 길 밖의 칸 점수에도 해당할까요?</li>
+</ol>
+<details>
+<summary>답</summary>
+<ol>
+<li>보상은 환경이 주는 것으로, 주인에게 닿는 걸음에서만 1이고 나머지는 0입니다. 점수는 보리가 점수표에 스스로 적는 기록으로, '이 칸에서 이 방향으로 가면 앞으로 받을 것'입니다. 보리가 바꿀 수 있는 것은 점수뿐입니다. 7절에서 지나온 걸음 모두에 적은 것도 보상이 아니라 점수입니다.</li>
+<li>주인 칸으로 들어가는 걸음은 14번 칸의 → 하나뿐이기 때문입니다. 성공한 판의 마지막 걸음은 언제나 같으니, 적히는 자리도 언제나 같습니다.</li>
+<li>같은 칸을 두 번 지나면 나중 걸음이 주인에게 더 가까워 점수가 더 큽니다(0번 칸 ← 0.3138 &lt; → 0.3487, 10번 칸 ↑ 0.5905 &lt; ← 0.729). 그래서 점수 1등은 언제나 '그 칸을 마지막으로 떠난 방향'이 되고, 헤맨 걸음은 1등이 되지 못합니다.</li>
+<li>아닙니다. 10번 칸의 ↓처럼 한 번도 가 보지 않은 방향은 점수가 0이고, 탐욕 정책은 점수 1등만 고르므로 그 방향을 시험할 일이 없습니다. 100판을 더 걸어도 같은 8걸음 길입니다(10절). 그래서 탐험이 필요합니다.</li>
+<li>ε를 줄이면 배운 뒤에 덜 헤맵니다. 마지막 50판의 성공률이 0.1 고정의 88.9%에서 94.2%로 오르고, 성공한 판도 6걸음에 더 가까워집니다. 0까지 줄이지 않는 것은, 아직 모르는 더 좋은 길이 남아 있을 수 있기 때문입니다. 탐험을 완전히 끄면 그 길을 영영 시험하지 못합니다.</li>
+<li>보리는 할 수 없습니다. 지금 아는 길이 가장 짧은지는 지도를 보는 우리만 압니다. 그리고 그 말은 출발 칸에서 점수 1등을 따라 걷는 길에 대한 것입니다. 길 밖의 칸 점수는 참값보다 작을 수 있습니다(0번 칸 ↓ 0.4783, 참값 0.59049).</li>
+</ol>
+</details>
+<h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
+<blockquote>
+<ul>
+<li><strong>이 장이 푼 문제</strong>: 보리는 칸 번호만 보고, 보상은 끝에 한 번 온다 → 판이 끝나면 지나온 걸음마다 할인된 점수를 점수표에 적고(가장 좋은 기록), 점수를 따라 걷되(탐욕) 가끔 탐험하고(ε-탐욕), 갈수록 탐험을 줄인다 → 6걸음 최적 길</li>
+<li><strong>남은 문제</strong>: 이야기 속 생각들에 아직 정확한 이름과 식이 없다</li>
+<li><strong>다음 장의 해법</strong>: 1.3 개념 정리: 용어와 수식(MDP, 리턴, 가치 함수, 벨만 방정식, GPI)</li>
+</ul>
+</blockquote>
+<p>보리는 지도 없이, 정답 없이, 끝에 한 번 오는 간식만으로 가장 짧은 길을 찾았습니다. 그 과정에서 우리는 강화학습의 뼈대를 거의 다 만났습니다. 칸 번호로 세상을 적었고, 지나온 걸음에 점수를 나눠 주었고, 그 점수로 정책을 만들었고, 먼 미래를 깎아 셌고, 아는 것과 모르는 것 사이에서 줄다리기를 했습니다.</p>
+<p>하지만 이 생각들은 아직 이야기 속의 말입니다. '점수'는 정확히 무엇의 합일까요? 지도를 아는 우리는 6걸음 길과 0.59049라는 점수를 어떻게 걸어 보지도 않고 계산할까요? '점수를 따라 걷고, 다시 점수를 고치는' 되풀이는 왜 결국 가장 좋은 정책에 닿을까요? 다음 장은 이 이야기를 처음부터 되짚으며 이름과 식을 붙입니다. 칸과 방향과 간식의 규칙은 마르코프 결정 과정(MDP)이 되고, 걸음 뒤의 할인된 보상은 리턴이 되고, 점수표는 가치 함수가 됩니다. 그리고 가치 함수가 지켜야 할 한 줄의 식, 벨만 방정식을 만납니다.</p>
+<p>→ 다음: <a href="../ch03-rl-concepts/">1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
+<ul>
+<li><strong>Samuel (1959)</strong>. <a href="https://doi.org/10.1147/rd.33.0210">Some Studies in Machine Learning Using the Game of Checkers</a>. <em>IBM Journal of Research and Development</em>. — 스스로 두며 배우는 체커 프로그램. 겪은 자리의 점수를 기억하고, 한 수 거슬러 올라갈 때마다 점수를 조금씩 깎아 '방향 감각'을 주었다(9절의 할인율과 같은 생각)</li>
+<li><strong>Michie (1963)</strong>. <a href="https://doi.org/10.1093/comjnl/6.3.232">Experiments on the Mechanization of Game-Learning Part I. Characterization of the Model and its Parameters</a>. <em>The Computer Journal</em>. — 1961년에 만든 성냥갑 기계 MENACE의 설명. 이긴 판에 쓴 모든 수의 성냥갑에 구슬을 더 넣었다(7절의 '지나온 걸음 모두에 점수')</li>
+<li><strong>Sutton &amp; Barto (2018)</strong>. <a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction, 2판</a>. <em>MIT Press</em>. — 강화학습의 표준 교과서. 2장(ε-탐욕, 탐험과 활용), 3장(리턴과 할인율, 가치 함수), 5장(판이 끝난 뒤 겪은 리턴으로 배우는 몬테카를로)이 이 장의 이야기와 닿아 있다. 16.2절에 새뮤얼의 체커 이야기가 있다</li>
+<li><strong>Mnih 등 (2015)</strong>. <a href="https://doi.org/10.1038/nature14236">Human-level control through deep reinforcement learning</a>. <em>Nature</em>. — DQN. ε를 처음 100만 프레임 동안 1.0에서 0.1까지 곧게 줄였다(12절의 ε 줄이기)</li>
+<li><strong>Blundell 등 (2016)</strong>. <a href="https://arxiv.org/abs/1606.04460">Model-Free Episodic Control</a>. <em>arXiv</em>. — MFEC. 7절의 '가장 좋은 기록' 규칙(<span class="arithmatex">\(Q(s, a) \leftarrow \max(Q(s, a), G_t)\)</span>)을 아타리 게임에 쓴 논문(2.1)</li>
+<li><strong>Farama Foundation</strong>. <a href="https://gymnasium.farama.org/environments/toy_text/frozen_lake/">Frozen Lake</a>. Gymnasium 문서. — 초원길의 바탕이 된 연습용 환경. 같은 4×4 지도를 <code>is_slippery=False</code>로 만들면 이 장의 초원길과 같은 규칙이 된다(1.3에서 코드로 다룬다)</li>
+</ul>
+</details>
+<details class="appendix">
+<summary>실습 노트북</summary>
+<ul>
+<li><a href="01_build_meadow_story/">01_build_meadow_story.ipynb</a> — 이 장의 이야기를 코드로 따라가는 노트북입니다.</li>
+</ul>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 16장은 <a href="https://github.com/MinBang/RL-STUDY/blob/main/act1-foundations/ch02-spring-meadow/images/make_figures.py"><code>images/make_figures.py</code></a>가 그립니다. 그림 1은 비유 그림, 그림 2~4와 16은 구조 그림, 나머지는 이야기 속 실제 판과 점수를 그린 수치 그림입니다. 이야기의 계산(한 판 걷기, 할인된 점수, 점수표 고치기, 탐욕과 ε-탐욕, ε 줄이기)은 모두 <a href="https://github.com/MinBang/RL-STUDY/blob/main/rlstudy/meadow.py"><code>rlstudy/meadow.py</code></a>의 함수로 하고, 본문의 숫자는 같은 스크립트에 <code>--numbers</code>를 붙여 실행하면 모두 다시 계산합니다(1분 남짓). 저장소 최상위 폴더에서 실행합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>act1-foundations/ch02-spring-meadow/images/make_figures.py<span class="w">            </span><span class="c1"># 그림 16장</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>act1-foundations/ch02-spring-meadow/images/make_figures.py<span class="w"> </span>--numbers<span class="w">  </span><span class="c1"># 본문의 숫자</span>
+</code></pre></div>
+<ul>
+<li>이야기의 무작위 판(4~5절, 그림 5·6): <code>rng = np.random.default_rng(520)</code>, <code>env = Meadow(seed=520)</code>으로 <code>walk(env, random_choice, rng)</code>를 처음 성공할 때까지 되풀이합니다. 30번째 판에 성공합니다.</li>
+<li>무작위 걷기 성공률: 10만 판(씨앗 1) 1.417%, 100걸음 안에 닿을 정확한 확률 1.394%. 같은 10만 판에서 14번 칸에 닿은 판 3.21%(6절). 처음 성공까지의 판 수: 2,000번 되풀이(씨앗 0) 중앙값 48판, 평균 70.6판, 30판 안 34.8%.</li>
+<li>마지막 걸음만 적기(6절): <code>write_scores(..., last_step_only=True)</code>로 적으며 1,000판(씨앗 7)을 걸으면 점수가 적힌 자리 1개, 성공률 2.7%.</li>
+<li>할인 없는 점수표의 탐욕 걷기(8~9절, 그림 9): <code>greedy_choice</code>로 1만 번(씨앗 0), 동점은 무작위. 성공 100%, 평균 11.96걸음, 중앙값 11, 최소 8, 8걸음 12.59%.</li>
+<li>할인율 0.9 점수표의 탐욕 길(9~10절): <code>greedy_path</code> = 0-1-2-6-10-9-13-14-15. 같은 점수표에서 ε = 0으로 100판(씨앗 3)을 더 걸어도 같은 8걸음 길.</li>
+<li>탐험(11절, 그림 12): <code>learn(60, 0.9, 0.1, seed=1013, Q=Q9.copy())</code>에서 <code>first_optimal</code> = 23판(그동안 구덩이 6판). 씨앗 1000~1199로 200번: ε = 0.1 중앙값 24판(평균 37.2), ε = 0.2 중앙값 13판(평균 19.7).</li>
+<li>ε 줄이기(12절, 그림 13·14): <code>linear_epsilon(1.0, 0.05, 200)</code>, 처음부터 300판, 씨앗 0~199로 200번, γ = 0.9. 6걸음이 된 판의 중앙값은 넷 모두 51판(평균 63.1~66.3판)입니다. 300판 안에 6걸음 길에 닿지 못한 되풀이는 빼고 셌습니다. 씨앗 17은 네 설정 모두 300판 동안 한 번도 성공하지 못했고, 씨앗 71(줄이기)은 8걸음 길에 머물렀습니다(13절).</li>
+<li>대표 판(13절, 그림 15): <code>learn(300, 0.9, linear_epsilon(1.0, 0.05, 200), seed=10)</code>. 처음 성공 55번째 판, 그 판에 바로 6걸음 길(③), 마지막 50판 성공률 98%. 길 위 점수가 지도를 알 때의 계산(<code>rlstudy.frozenlake.value_iteration</code>, γ = 0.9)과 같고, 점수표의 모든 점수가 그 참값을 넘지 않는 것도 같은 스크립트가 확인합니다.</li>
+</ul>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>결정론적 환경(Deterministic Environment) · 확률적 환경(Stochastic Environment) · 최적 정책(Optimal Policy) · 궤적(Trajectory) · 가치 함수(Value Function) · 가장 좋은 기록(Best-record Update) · 탐욕 정책(Greedy Policy) · 할인율(Discount Factor) · 정책 평가(Policy Evaluation) · 탐험(Exploration) · 활용(Exploitation) · ε-탐욕(ε-Greedy)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../ch01-what-is-rl/" class="md-footer__link md-footer__link--prev" aria-label="이전: 1.1 강화학습이란 — 보상으로 배우는 기계">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                1.1 강화학습이란 — 보상으로 배우는 기계
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="01_build_meadow_story/" class="md-footer__link md-footer__link--next" aria-label="다음: 실습 01 · 보리의 이야기를 코드로 한 칸씩 따라가기">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                실습 01 · 보리의 이야기를 코드로 한 칸씩 따라가기
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/katex/katex.min.js"></script>
+      
+        <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+      
+        <script src="../../assets/katex-init.js"></script>
+      
+        <script src="../../assets/nav-toggle.js"></script>
+      
+        <script src="../../assets/highlight.js"></script>
+      
+        <script src="../../assets/print.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

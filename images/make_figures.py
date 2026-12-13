@@ -22,7 +22,7 @@ plt.rcParams.update({"font.family": ["NanumGothic", "DejaVu Sans"], "savefig.dpi
 
 # 막 번호, 막 이름, [(장 번호, 짧은 이름, 이번에 쓴 장인가)]
 COURSE = [
-    ("1", "1막\n기초", DATA, DATA_SOFT, [("1.1", "강화학습이란", True), ("1.2", "빙판길·MDP", True), ("1.3", "리턴·가치", True),
+    ("1", "1막\n기초", DATA, DATA_SOFT, [("1.1", "강화학습이란", True), ("1.2", "초원길 이야기", True), ("1.3", "개념 정리", True),
                                         ("1.4", "MC·Q-학습", True), ("1.5", "미끄러운 길", True),
                                         ("1.6", "아타리", True)]),
     ("2", "2막\n에피소드 기억", GOOD, GOOD_SOFT, [("2.1", "MFEC", True), ("2.2", "NEC", False)]),
