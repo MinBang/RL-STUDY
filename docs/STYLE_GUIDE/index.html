@@ -1502,7 +1502,7 @@
 <h2 id="1-문서-형식">1. 문서 형식<a class="headerlink" href="#1-문서-형식" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>원본</strong>은 이 저장소의 마크다운(장마다 <code>README.md</code>)입니다. 실습 노트북은 다음 단계에서 붙입니다.</li>
-<li><strong>수식</strong>: README에서는 표시 수식에 <code>```math</code> 블록을, 문장 속 수식에 <code>$\gamma$</code> 형식을 씁니다. 밑줄(<code>_</code>)이나 별표(<code>*</code>)가 마크다운 문법과 부딪혀 GitHub에서 수식이 깨지는 일을 막기 위해서입니다. 수식 안에는 한글을 넣지 않고, 설명은 수식 밖에 씁니다.</li>
+<li><strong>수식</strong>: README에서는 표시 수식에 <code>```math</code> 블록을, 문장 속 수식에 <code>$\gamma$</code> 형식을 씁니다. 밑줄(<code>_</code>)이나 별표(<code>*</code>)가 마크다운 문법과 부딪혀 GitHub에서 수식이 깨지는 일을 막기 위해서입니다. 수식 안에는 한글을 넣지 않고, 설명은 수식 밖에 씁니다. 표(<code>| … |</code>) 안의 수식에는 세로줄 <code>|</code>을 쓰지 않습니다. 표의 칸이 나뉘어 수식이 깨지므로, 절댓값·개수는 <code>\lvert \mathcal{A} \rvert</code>, 조건부는 <code>\mid</code>로 씁니다.</li>
 <li><strong>그림</strong>: 장 폴더의 <code>images/</code>에 두고, 그림을 그린 코드(<code>images/make_figures.py</code>)도 함께 남겨 누구나 다시 그릴 수 있게 합니다.</li>
 <li><strong>숫자</strong>: 본문의 숫자(성공률, 판 수, 가치 등)는 모두 <code>rlstudy/</code> 꾸러미의 함수로 계산하고, 씨앗(seed)을 고정해 다시 실행해도 같은 값이 나오게 합니다. 장마다 숫자를 만든 명령을 <code>images/make_figures.py</code>나 장의 '그림' 절에 남깁니다.</li>
 <li>장마다 독립적으로 읽히게 쓰고, 링크는 상대 경로만 씁니다. 본문만 읽어도 이해되어야 합니다. 실습은 본문에서 설명한 것을 직접 해 보는 자리이지, 빠진 설명을 채우는 자리가 아닙니다.</li>

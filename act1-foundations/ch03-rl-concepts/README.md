@@ -620,7 +620,7 @@ print(sweeps, round(V[0], 5), Qstar[9])
 | ⑤ | $`Q^{\pi}(s, a) = \mathbb{E}_{\pi}[G_t \mid s_t = s, a_t = a]`$ | 행동 가치: 이 칸에서 이 방향으로 간 뒤 정책대로 걸을 때 리턴의 기댓값. 1.2의 점수표는 그 어림값 |
 | ⑥ | $`Q^{*}(s, a) = r(s, a) + \gamma \max_{a'} Q^{*}(f(s, a), a')`$ | 벨만 최적 방정식: 내 점수 = 보상 + $`\gamma`$ × 다음 칸의 가장 큰 점수 |
 | ⑦ | $`\pi'(s) = \mathrm{argmax}_a\, Q(s, a)`$ | 탐욕 정책. 평가와 이 개선을 되풀이하는 것이 GPI |
-| ⑧ | $`\pi(a \mid s) = 1 - \varepsilon + \varepsilon/|\mathcal{A}|`$ 또는 $`\varepsilon/|\mathcal{A}|`$ | ε-탐욕: ε의 확률로 아무 방향이나(탐험), 나머지는 가장 큰 방향(활용) |
+| ⑧ | $`\pi(a \mid s) = 1 - \varepsilon + \varepsilon/\lvert\mathcal{A}\rvert`$ 또는 $`\varepsilon/\lvert\mathcal{A}\rvert`$ | ε-탐욕: ε의 확률로 아무 방향이나(탐험), 나머지는 가장 큰 방향(활용) |
 | ⑨ | $`V_{k+1}(s) = \max_a [r(s, a) + \gamma V_k(f(s, a))]`$ | 가치 반복: 지도를 알면 벨만 최적 방정식을 훑기로 되풀이해 푼다 |
 
 ### 스스로 확인하기
