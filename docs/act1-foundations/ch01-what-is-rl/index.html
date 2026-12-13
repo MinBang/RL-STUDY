@@ -1779,6 +1779,8 @@
 <p>(1)이 '앉아' 훈련이고, (2)가 1.2에서 보리가 만나는 세상입니다. 보상이 늦게 오면, 그 보상을 지나온 걸음들에 어떻게 나눠 줄지가 문제가 됩니다.</p>
 </details>
 <p>마지막으로, 보상은 '무엇을 바라는가'를 정확히 적어야 합니다. 앉는 순간마다 간식을 주면, 영리한 보리는 앉았다 일어났다를 되풀이할 수 있습니다. 2016년 OpenAI의 클라크(Clark)와 아모데이(Amodei)가 소개한 예에서는, 보트 경주 게임 CoastRunners의 점수를 보상으로 주자 에이전트가 경주를 끝내는 대신 외딴 석호에서 과녁 세 개를 빙빙 돌며 점수만 모았습니다. 이처럼 에이전트가 보상의 허점을 파고들어 설계자가 바란 것과 다른 방식으로 보상을 올리는 일을 <strong>보상 해킹</strong>(reward hacking)이라고 합니다. 에이전트는 잘못한 것이 없습니다. 받은 숫자를 가장 크게 만들었을 뿐입니다.</p>
+<p><img alt="보상 해킹 모식도. 왼쪽은 회색 경주로와 체크무늬 출발·결승선이고, 점선 화살표 '설계자가 바란 길: 경주로를 돌아 결승선을 통과한다'가 경주로를 한 바퀴 돈다. 경주로 오른쪽에 물길로 이어진 둥근 석호가 있고, 그 안에 청록 과녁 셋이 삼각형으로 놓여 있다. 주황 보트가 주황 화살표 고리를 따라 과녁 셋을 차례로 돈다. 제목은 '보트가 실제로 한 일: 과녁 셋을 빙빙 돌며 점수만 모은다', 설명은 '과녁(점수)이 다시 나타날 때마다 또 맞힌다', '불이 붙고, 부딪히고, 거꾸로 가도 점수는 더 높다'. 아래에 '모식도(실제 게임 화면이 아니다). 보상 = 게임 점수였고, 점수는 경주를 끝내는 것보다 과녁에서 더 많이 나왔다'" src="images/fig05_reward_hacking_boat.png" /></p>
+<p>그림 5의 보트는 불이 붙고 다른 보트와 부딪히고 거꾸로 달리면서도, 사람 플레이어보다 평균 20% 높은 점수를 냈습니다. 경주는 끝내지 않았습니다. 보상을 정하는 일이 생각보다 어렵다는 것을 보여 주는 이야기로 자주 인용됩니다.</p>
 <h2 id="3-강화학습이-해낸-일과-남은-숙제">3. 강화학습이 해낸 일과 남은 숙제<a class="headerlink" href="#3-강화학습이-해낸-일과-남은-숙제" title="Permanent link">&para;</a></h2>
 <p>보리의 훈련은 작은 장면이지만, 같은 생각(해 보고, 받은 보상으로 행동을 고쳐 가기)이 강화학습의 큰 성과에도 그대로 들어 있습니다.</p>
 <ul>
@@ -1970,8 +1972,8 @@
 </details>
 <details class="appendix">
 <summary>그림</summary>
-<p>이 장의 그림 네 장은 모두 <a href="https://github.com/MinBang/RL-STUDY/blob/main/act1-foundations/ch01-what-is-rl/images/make_figures.py"><code>images/make_figures.py</code></a>가 그립니다. 그림 1은 비유 그림, 그림 2~4는 구조 그림입니다. 본문의 숫자는 3절의 1.4%(초원길을 아무렇게나 걸을 때 주인에게 닿는 비율) 하나이고, <code>rlstudy.meadow</code>로 계산합니다. 저장소 최상위 폴더에서 다음을 실행합니다.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>act1-foundations/ch01-what-is-rl/images/make_figures.py<span class="w">           </span><span class="c1"># 그림 네 장 + 숫자</span>
+<p>이 장의 그림 다섯 장은 모두 <a href="https://github.com/MinBang/RL-STUDY/blob/main/act1-foundations/ch01-what-is-rl/images/make_figures.py"><code>images/make_figures.py</code></a>가 그립니다. 그림 1은 비유 그림, 그림 2~4는 구조 그림, 그림 5는 모식도입니다. 본문의 숫자는 3절의 1.4%(초원길을 아무렇게나 걸을 때 주인에게 닿는 비율) 하나이고, <code>rlstudy.meadow</code>로 계산합니다. 저장소 최상위 폴더에서 다음을 실행합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>act1-foundations/ch01-what-is-rl/images/make_figures.py<span class="w">           </span><span class="c1"># 그림 다섯 장 + 숫자</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>act1-foundations/ch01-what-is-rl/images/make_figures.py<span class="w"> </span>numbers<span class="w">   </span><span class="c1"># 숫자만</span>
 </code></pre></div>
 <ul>
@@ -1979,6 +1981,7 @@
 <li>그림 2(<code>fig02_three_kinds_of_learning.png</code>): 세 가지 배우는 방법을 같은 예로 나란히. 사진 속 그림, 손님 점, 발소리 표시는 그림을 위해 지어낸 것으로 실제 자료가 아닙니다</li>
 <li>그림 3(<code>fig03_what_makes_rl_different.png</code>): 강화학습만의 세 가지 특징. ③의 여섯 걸음 ↓↓→↓→→은 1.2 초원길의 가장 짧은 길 가운데 하나(0-4-8-9-13-14번 칸을 지나 15번 칸)입니다</li>
 <li>그림 4(<code>fig04_agent_environment_loop.png</code>): 에이전트와 환경이 주고받는 것(기호 없이)</li>
+<li>그림 5(<code>fig05_reward_hacking_boat.png</code>): CoastRunners 보상 해킹 모식도. 실제 게임 화면이 아니라, Clark &amp; Amodei(2016)의 설명을 바탕으로 그린 그림입니다</li>
 <li>3절의 1.4%: <code>rlstudy.meadow</code>에서 <code>env = Meadow(seed=1)</code>, <code>rng = np.random.default_rng(1)</code>로 두고 <code>walk(env, random_choice, rng)</code>를 10만 번 되풀이하면 1,417판이 주인에게 닿습니다(1.417%)</li>
 </ul>
 </details>

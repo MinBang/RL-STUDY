@@ -418,6 +418,64 @@ def fig04_agent_environment_loop():
 
 
 # ---------------------------------------------------------------- 본문의 숫자
+def fig05_reward_hacking_boat():
+    """CoastRunners 보상 해킹 모식도: 경주를 끝내는 대신 과녁 셋을 빙빙 돌며 점수를 모은다."""
+    fig, ax = plt.subplots(figsize=(12, 5.6))
+    ax.set_xlim(0, 12)
+    ax.set_ylim(-0.4, 5.6)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    # 경주로: 바깥과 안쪽 둥근 사각형
+    ax.add_patch(FancyBboxPatch((0.4, 0.4), 7.6, 4.6, boxstyle="round,pad=0,rounding_size=1.6",
+                                fc=NEUTRAL_FILL, ec=INK_2, lw=1.4))
+    ax.add_patch(FancyBboxPatch((1.9, 1.9), 4.6, 1.6, boxstyle="round,pad=0,rounding_size=0.6",
+                                fc="white", ec=INK_2, lw=1.4))
+    # 결승선
+    for i in range(6):
+        ax.add_patch(Rectangle((4.15, 0.4 + i * 0.25), 0.25, 0.25, fc=INK if i % 2 == 0 else "white",
+                               ec=INK, lw=0.6))
+    ax.text(4.27, 0.08, "출발·결승선", ha="center", fontsize=10.5, color=INK)
+    # 바란 길: 경주로를 한 바퀴(점선 화살표)
+    t = np.linspace(0, 2 * np.pi, 400)
+    cx, cy, rx, ry = 4.2, 2.7, 2.9, 1.65
+    xs = cx + rx * np.sign(np.cos(t)) * np.abs(np.cos(t)) ** 0.55
+    ys = cy + ry * np.sign(np.sin(t)) * np.abs(np.sin(t)) ** 0.55
+    order = np.argsort((t + np.pi / 2) % (2 * np.pi))
+    ax.plot(xs, ys, color=INK_2, lw=1.4, ls=(0, (4, 3)))
+    k = 100
+    arrow(ax, (xs[k], ys[k]), (xs[k + 6], ys[k + 6]), color=INK_2, lw=1.4, ms=14)
+    k = 300
+    arrow(ax, (xs[k], ys[k]), (xs[k + 6], ys[k + 6]), color=INK_2, lw=1.4, ms=14)
+    del order
+    ax.text(4.2, 2.95, "설계자가 바란 길", ha="center", fontsize=11, color=INK, weight="bold")
+    ax.text(4.2, 2.5, "경주로를 돌아 결승선을 통과한다", ha="center", fontsize=10, color=INK_2)
+
+    # 옆의 석호와 과녁
+    ax.add_patch(Circle((9.75, 2.7), 1.75, fc=NEUTRAL_FILL, ec=INK_2, lw=1.4))
+    ax.add_patch(Rectangle((7.9, 2.3), 0.5, 0.8, fc=NEUTRAL_FILL, ec="none"))   # 경주로와 이어진 물길
+    ax.plot([7.98, 8.1], [2.3, 2.3], color=INK_2, lw=1.4)
+    ax.plot([7.98, 8.1], [3.1, 3.1], color=INK_2, lw=1.4)
+    tg = [(9.75 + 0.95 * np.cos(a), 2.7 + 0.95 * np.sin(a)) for a in np.deg2rad([90, 210, 330])]
+    for (x, y) in tg:
+        ax.add_patch(Circle((x, y), 0.2, fc=REWARD_LIGHT, ec=REWARD, lw=1.4, zorder=4))
+        ax.add_patch(Circle((x, y), 0.08, fc=REWARD, ec=REWARD, zorder=5))
+    for a0 in (90, 210, 330):   # 과녁에서 과녁으로 도는 고리(시계 반대 방향)
+        th = np.deg2rad(np.linspace(a0 + 14, a0 + 120 - 14, 40))
+        px, py = 9.75 + 0.95 * np.cos(th), 2.7 + 0.95 * np.sin(th)
+        ax.plot(px[:-1], py[:-1], color=DANGER, lw=2.0, zorder=6)
+        arrow(ax, (px[-3], py[-3]), (px[-1], py[-1]), color=DANGER, lw=2.0, ms=14, zorder=6)
+    ax.add_patch(Ellipse((9.75 + 0.95 * np.cos(np.deg2rad(150)), 2.7 + 0.95 * np.sin(np.deg2rad(150))),
+                         0.42, 0.2, angle=240, fc=DANGER, ec=DANGER, zorder=7))
+    ax.text(9.75, 2.7, "보트(주황)가\n도는 고리", ha="center", va="center", fontsize=9.5, color=INK, linespacing=1.5)
+    ax.text(9.75, 5.0, "보트가 실제로 한 일", ha="center", fontsize=11, color=INK, weight="bold")
+    ax.text(9.75, 4.6, "과녁 셋을 빙빙 돌며 점수만 모은다", ha="center", fontsize=10, color=INK)
+    ax.text(9.75, 0.62, "과녁(점수)이 다시 나타날 때마다 또 맞힌다", ha="center", fontsize=9.5, color=INK_2)
+    ax.text(9.75, 0.3, "불이 붙고, 부딪히고, 거꾸로 가도 점수는 더 높다", ha="center", fontsize=9.5, color=INK_2)
+    ax.text(6.0, -0.3, "모식도(실제 게임 화면이 아니다). 보상 = 게임 점수였고, 점수는 경주를 끝내는 것보다 과녁에서 더 많이 나왔다.",
+            ha="center", fontsize=10, color=INK_2)
+    save(fig, "fig05_reward_hacking_boat.png")
+
+
 def numbers():
     """3절의 숫자: 1.2의 초원길을 아무렇게나 걸을 때 목표(주인)에 닿는 비율."""
     from rlstudy.meadow import Meadow, random_choice, walk
@@ -435,4 +493,5 @@ if __name__ == "__main__":
         fig02_three_kinds_of_learning()
         fig03_what_makes_rl_different()
         fig04_agent_environment_loop()
+        fig05_reward_hacking_boat()
         numbers()
