@@ -1869,7 +1869,7 @@ s' = f(s, a), \qquad r(s, a) = \begin{cases} 1 &amp; \text{if } f(s, a) = 15 \\ 
 <li><strong>이름표와 식</strong>: 리턴, 할인율, 할인된 리턴. <span class="arithmatex">\(G_t = r_t + \gamma\, G_{t+1}\)</span></li>
 </ul>
 </blockquote>
-<p>1.2에서 판이 끝난 뒤 걸음마다 계산한 '그 걸음 뒤에 결국 받은 보상'의 정식 이름이 <strong>리턴</strong>(return)입니다. 한 걸음 늦게 받는 보상을 몇 배로 쳐 줄지 정하는 비율이 <strong>할인율</strong> <span class="arithmatex">\(\gamma\)</span>(감마)이고, 할인율로 깎아 더한 리턴을 <strong>할인된 리턴</strong>(discounted return)이라고 합니다. 강화학습에서 그냥 '리턴'이라고 하면 보통 할인된 리턴을 뜻합니다.</p>
+<p>1.2에서 판이 끝난 뒤 걸음마다 계산한 <span class="arithmatex">\(G_t\)</span>, 곧 '걸음 <span class="arithmatex">\(t\)</span>부터 판이 끝날 때까지 받은 (할인된) 보상의 합'의 정식 이름이 <strong>리턴</strong>(return)입니다. 첫걸음부터 센 리턴 <span class="arithmatex">\(G_0\)</span>은 그 판의 (할인된) 총보상입니다. 한 걸음 늦게 받는 보상을 몇 배로 쳐 줄지 정하는 비율이 <strong>할인율</strong> <span class="arithmatex">\(\gamma\)</span>(감마)이고, 할인율로 깎아 더한 리턴을 <strong>할인된 리턴</strong>(discounted return)이라고 합니다. 강화학습에서 그냥 '리턴'이라고 하면 보통 할인된 리턴을 뜻합니다.</p>
 <p><strong>핵심 수식 ② — 리턴</strong></p>
 <p><strong>① 수식</strong></p>
 <div class="arithmatex">\[

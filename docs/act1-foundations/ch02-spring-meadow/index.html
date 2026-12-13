@@ -1771,7 +1771,8 @@
 <th>칸</th>
 <th>방향</th>
 <th>다음 칸</th>
-<th>보상</th>
+<th>보상 <span class="arithmatex">\(r_t\)</span></th>
+<th>이 걸음부터 끝까지 받은 보상의 합 <span class="arithmatex">\(G_t\)</span></th>
 <th>무슨 일이 있었나</th>
 </tr>
 </thead>
@@ -1782,6 +1783,7 @@
 <td>←</td>
 <td>0</td>
 <td>0</td>
+<td>1</td>
 <td>울타리에 막혀 제자리</td>
 </tr>
 <tr>
@@ -1790,6 +1792,7 @@
 <td>→</td>
 <td>1</td>
 <td>0</td>
+<td>1</td>
 <td></td>
 </tr>
 <tr>
@@ -1798,6 +1801,7 @@
 <td>↑</td>
 <td>1</td>
 <td>0</td>
+<td>1</td>
 <td>울타리에 막혀 제자리</td>
 </tr>
 <tr>
@@ -1806,6 +1810,7 @@
 <td>→</td>
 <td>2</td>
 <td>0</td>
+<td>1</td>
 <td></td>
 </tr>
 <tr>
@@ -1814,6 +1819,7 @@
 <td>↓</td>
 <td>6</td>
 <td>0</td>
+<td>1</td>
 <td>구덩이 5번과 7번 사이로 내려간다</td>
 </tr>
 <tr>
@@ -1822,6 +1828,7 @@
 <td>↓</td>
 <td>10</td>
 <td>0</td>
+<td>1</td>
 <td></td>
 </tr>
 <tr>
@@ -1830,6 +1837,7 @@
 <td>↑</td>
 <td>6</td>
 <td>0</td>
+<td>1</td>
 <td>왔던 6번 칸으로 되돌아간다</td>
 </tr>
 <tr>
@@ -1838,6 +1846,7 @@
 <td>↓</td>
 <td>10</td>
 <td>0</td>
+<td>1</td>
 <td>다시 10번 칸으로</td>
 </tr>
 <tr>
@@ -1846,6 +1855,7 @@
 <td>←</td>
 <td>9</td>
 <td>0</td>
+<td>1</td>
 <td>주인 쪽이 아니라 왼쪽으로 돌아간다</td>
 </tr>
 <tr>
@@ -1854,6 +1864,7 @@
 <td>↓</td>
 <td>13</td>
 <td>0</td>
+<td>1</td>
 <td></td>
 </tr>
 <tr>
@@ -1862,6 +1873,7 @@
 <td>→</td>
 <td>14</td>
 <td>0</td>
+<td>1</td>
 <td></td>
 </tr>
 <tr>
@@ -1870,6 +1882,7 @@
 <td>→</td>
 <td>15</td>
 <td><strong>1</strong></td>
+<td>1</td>
 <td>주인에게 닿았다. 판이 끝난다</td>
 </tr>
 </tbody>
@@ -1882,6 +1895,16 @@
 <li><strong>그래도 앞의 걸음들이 길을 열었습니다.</strong> 0번 칸에서 →, 2번 칸에서 ↓처럼 구덩이를 피해 주인 쪽으로 다가간 걸음이 없었다면 마지막 걸음도 없었습니다.</li>
 </ol>
 <p>1.1에서 말한 '보상이 늦게 온다'가 바로 이것입니다. 간식은 마지막에 한 번 왔는데, 어느 걸음이 잘한 것이었는지는 보리가 스스로 따져야 합니다.</p>
+<p>여기서 앞으로 자주 쓸 기호 두 개를 정해 둡니다. 표의 '보상' 열을 처음부터 끝까지 모두 더하면 <span class="arithmatex">\(0 + 0 + \cdots + 0 + 1 = 1\)</span>입니다. 한 판에서 받은 보상을 모두 더한 이 값을 <strong>총보상</strong>(total reward)이라 하고 <span class="arithmatex">\(G\)</span>로 적겠습니다. 30번째 판의 총보상은 <span class="arithmatex">\(G = 1\)</span>, 구덩이에 빠진 판의 총보상은 <span class="arithmatex">\(G = 0\)</span>입니다. 걸음 <span class="arithmatex">\(t\)</span>에서 받은 보상은 <span class="arithmatex">\(r_t\)</span>로 적습니다(이 판에서는 <span class="arithmatex">\(r_{11} = 1\)</span>이고 나머지는 0).</p>
+<p>그런데 판이 끝난 뒤 보리가 걸음마다 따져 볼 것은 판 전체의 합이 아니라 <strong>'이 걸음부터 판이 끝날 때까지 받은 보상의 합'</strong> 입니다. 지나간 걸음의 보상은 이 걸음 덕분이 아니기 때문입니다. 이것을 <span class="arithmatex">\(G_t\)</span>로 적습니다. 아래 첨자 <span class="arithmatex">\(t\)</span>는 '걸음 <span class="arithmatex">\(t\)</span>부터 끝까지'라는 뜻입니다.</p>
+<div class="arithmatex">\[
+G_t = r_t + r_{t+1} + \cdots + r_{11}
+\]</div>
+<ul>
+<li>첫걸음부터 끝까지 더한 <span class="arithmatex">\(G_0\)</span>이 바로 총보상 <span class="arithmatex">\(G\)</span>입니다.</li>
+<li><span class="arithmatex">\(G_{11}\)</span>은 마지막 걸음 하나의 보상, <span class="arithmatex">\(G_5\)</span>는 여섯째 걸음(6번 칸의 ↓)부터 끝까지 받은 보상의 합입니다.</li>
+<li>이 판에서는 보상이 마지막에 1 한 번뿐이라, 표의 <span class="arithmatex">\(G_t\)</span> 열처럼 어느 걸음에서 세어도 <span class="arithmatex">\(G_t = 1\)</span>입니다. '<span class="arithmatex">\(t\)</span>까지'가 아니라 '<span class="arithmatex">\(t\)</span>부터'라는 점을 기억해 두세요. 7절부터 점수표에 적는 것이 바로 이 <span class="arithmatex">\(G_t\)</span>이고, 9절에서는 여기에 할인을 더합니다.</li>
+</ul>
 <p><strong>직접 계산해 보기 2</strong> — 다른 판에서 보리가 0번 칸에서 '↓, ↓, →, ↑'를 차례로 내디뎠습니다. 위의 표처럼 걸음마다 (칸, 방향, 다음 칸, 보상)을 적어 보세요. 판은 언제 어떻게 끝날까요? 마지막 걸음이 ↑ 대신 ↓였다면 어떻게 될까요?</p>
 <details>
 <summary>풀이 보기</summary>
@@ -1952,8 +1975,8 @@
 <div class="arithmatex">\[
 Q(s_t, a_t) \leftarrow \max\big(Q(s_t, a_t),\ G_t\big)
 \]</div>
-<p><strong>② 기호 풀이</strong> — <span class="arithmatex">\(t\)</span>: 걸음 번호(0부터). <span class="arithmatex">\(s_t\)</span>, <span class="arithmatex">\(a_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span>에서 선 칸과 고른 방향. <span class="arithmatex">\(G_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span> 뒤에 결국 받은 보상(이 절에서는 성공한 판이면 1, 구덩이에 빠진 판이면 0). <span class="arithmatex">\(\max(\cdot, \cdot)\)</span>: 둘 가운데 큰 값. <span class="arithmatex">\(\leftarrow\)</span>: 오른쪽 값을 왼쪽 자리에 새로 적는다.</p>
-<p><strong>③ 말로 읽기</strong> — "판이 끝나면 지나온 걸음마다 '그 걸음 뒤에 결국 받은 것'을 계산하고, 점수표에 적힌 값보다 크면 바꿔 적는다."</p>
+<p><strong>② 기호 풀이</strong> — <span class="arithmatex">\(t\)</span>: 걸음 번호(0부터). <span class="arithmatex">\(s_t\)</span>, <span class="arithmatex">\(a_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span>에서 선 칸과 고른 방향. <span class="arithmatex">\(G_t\)</span>: 5절에서 정한 '걸음 <span class="arithmatex">\(t\)</span>부터 판이 끝날 때까지 받은 보상의 합'(이 절에서는 성공한 판이면 1, 구덩이에 빠진 판이면 0). <span class="arithmatex">\(\max(\cdot, \cdot)\)</span>: 둘 가운데 큰 값. <span class="arithmatex">\(\leftarrow\)</span>: 오른쪽 값을 왼쪽 자리에 새로 적는다.</p>
+<p><strong>③ 말로 읽기</strong> — "판이 끝나면 지나온 걸음마다 그 걸음부터 끝까지 받은 보상의 합 <span class="arithmatex">\(G_t\)</span>를 계산하고, 점수표에 적힌 값보다 크면 바꿔 적는다."</p>
 <p><strong>④ 숫자 예시</strong> — 30번째 판의 마지막 걸음은 <span class="arithmatex">\(Q(14, {\rightarrow}) = \max(0, 1) = 1\)</span>, 첫걸음은 <span class="arithmatex">\(Q(0, {\leftarrow}) = \max(0, 1) = 1\)</span>입니다. 앞의 29판은 구덩이에서 끝나 <span class="arithmatex">\(G_t = 0\)</span>이므로 <span class="arithmatex">\(\max(0, 0) = 0\)</span>, 점수표가 바뀌지 않습니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">write_scores</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">traj</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>   <span class="c1"># rlstudy.meadow: 지나온 걸음마다 적힌 점수보다 크면 바꿔 적는다</span>
@@ -1982,14 +2005,14 @@ Q(s_t, a_t) \leftarrow \max\big(Q(s_t, a_t),\ G_t\big)
 <p>할인 없이 적은 점수표로 1만 번을 걸어 보면, 보리는 언제나 주인에게 닿지만 평균 12.0걸음(중앙값 11걸음)이 걸립니다. 가장 짧아도 8걸음이고, 8걸음에 닿는 판은 12.6%뿐입니다. 26걸음이 걸린 판도 있습니다.</p>
 <p><img alt="할인 없이 적은 점수표로 탐욕적으로 걸은 결과. (가) 1번째로 걸은 판: 10걸음. 0→1로 간 뒤 1번 칸에서 위쪽 울타리를 두 번 밀고(⊥ ×2) 1→2→6→10→9→13→14→15. (나) 2번째로 걸은 판: 26걸음. 0번 칸에서 왼쪽 울타리를 네 번(×4), 1번 칸에서 위쪽 울타리를 열 번(×10) 밀었고, 6번과 10번 칸 사이를 ↓ 세 번, ↑ 두 번(×3, ×2) 오간 뒤 10→9→13→14→15로 닿았다. (다) 1만 번 걸어 본 걸음 수의 막대그래프. 가로축은 주인에게 닿기까지 걸음 수(6~30), 세로축은 비율(%). 8걸음 막대만 청록이고 12.6%이며 '가장 짧아도 8걸음(12.6%)'이라는 이름표가 있다. 10걸음이 약 15.7%로 가장 높고, 오른쪽으로 긴 꼬리가 30걸음 가까이까지 이어진다. 12.0에 검은 파선과 '평균 12.0걸음(중앙값 11)'. 6걸음 자리에는 '6걸음은 한 번도 없다'" src="images/fig09_wandering.png" /></p>
 <p>왜 이렇게 헤맬까요? 점수표를 다시 보면 답이 있습니다. 0번 칸에서 ←(울타리 밀기)와 →(앞으로 나아가기)가 둘 다 1점입니다. 10번 칸에서도 ↑(6번 칸으로 되돌아가기)와 ←(9번 칸으로 나아가기)가 둘 다 1점입니다. 헤맨 걸음도 결국 간식으로 이어졌으니 같은 점수를 받은 것입니다. <strong>빨리 닿든 여러 번 헤매다 닿든, 지금의 점수 매기기로는 보리에게 두 궤적이 구별되지 않습니다.</strong> 6걸음 만에 받은 간식도, 26걸음 만에 받은 간식도 똑같이 1점입니다.</p>
-<p>우리라면 어떻게 할까요? 같은 간식이라도 빨리 받는 편이 낫습니다. 그렇다면 <strong>주인에게서 멀리 떨어진 걸음일수록 점수를 조금씩 깎으면</strong> 됩니다. 마지막 걸음은 1점, 그 앞 걸음은 0.9점, 그 앞은 0.81점, 이렇게 한 걸음 멀어질 때마다 0.9를 곱합니다. 이 0.9를 <strong>할인율</strong>(discount factor)이라고 합니다. 할인율로 깎은 '그 걸음 뒤에 결국 받은 것'에는 1.3에서 '리턴'이라는 이름을 붙이고 정확히 정의합니다.</p>
+<p>우리라면 어떻게 할까요? 같은 간식이라도 빨리 받는 편이 낫습니다. 그렇다면 <strong>주인에게서 멀리 떨어진 걸음일수록 점수를 조금씩 깎으면</strong> 됩니다. 마지막 걸음은 1점, 그 앞 걸음은 0.9점, 그 앞은 0.81점, 이렇게 한 걸음 멀어질 때마다 0.9를 곱합니다. 이 0.9를 <strong>할인율</strong>(discount factor)이라고 합니다. 5절의 <span class="arithmatex">\(G_t\)</span>에 할인율을 넣으면, 걸음 <span class="arithmatex">\(t\)</span>부터 끝까지 받은 보상을 멀수록 깎아서 더한 값이 됩니다. 이 값에는 1.3에서 '리턴'이라는 이름을 붙이고 정확히 정의합니다.</p>
 <p><strong>핵심 수식 ② — 할인된 점수 정산</strong></p>
 <p><strong>① 수식</strong></p>
 <div class="arithmatex">\[
 G_t = r_t + \gamma\, G_{t+1}
 \]</div>
 <p>판이 끝난 다음은 받을 것이 없으므로 마지막 걸음 뒤의 <span class="arithmatex">\(G\)</span>는 0입니다.</p>
-<p><strong>② 기호 풀이</strong> — <span class="arithmatex">\(r_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span>에서 받은 보상(성공한 판의 마지막 걸음만 1). <span class="arithmatex">\(\gamma\)</span>(감마): 할인율, 이 장에서는 0.9. <span class="arithmatex">\(G_{t+1}\)</span>: 바로 뒤 걸음의 점수. <span class="arithmatex">\(G_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span>의 점수, 곧 그 걸음 뒤에 결국 받은 보상을 할인해 더한 값.</p>
+<p><strong>② 기호 풀이</strong> — <span class="arithmatex">\(r_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span>에서 받은 보상(성공한 판의 마지막 걸음만 1). <span class="arithmatex">\(\gamma\)</span>(감마): 할인율, 이 장에서는 0.9. <span class="arithmatex">\(G_{t+1}\)</span>: 바로 뒤 걸음의 점수. <span class="arithmatex">\(G_t\)</span>: 걸음 <span class="arithmatex">\(t\)</span>의 점수. 5절의 <span class="arithmatex">\(G_t\)</span>(걸음 <span class="arithmatex">\(t\)</span>부터 끝까지 받은 보상의 합)와 같되, 한 걸음 멀어질 때마다 0.9를 곱해 깎아서 더한 값입니다(할인된 보상의 합). 첫걸음의 <span class="arithmatex">\(G_0\)</span>은 할인된 총보상입니다.</p>
 <p><strong>③ 말로 읽기</strong> — "끝에서부터 거꾸로 셈한다. 내 점수 = 내가 받은 보상 + 0.9 × 바로 뒤 걸음의 점수." 보상이 마지막에 1 한 번뿐이면, 결국 '1에 0.9를 남은 걸음 수만큼 곱한 값'이 됩니다.</p>
 <p><strong>④ 숫자 예시</strong> — 30번째 판을 끝에서부터 정산합니다. <span class="arithmatex">\(G_{11} = 1\)</span>, <span class="arithmatex">\(G_{10} = 0 + 0.9 \times 1 = 0.9\)</span>, <span class="arithmatex">\(G_{9} = 0.9 \times 0.9 = 0.81\)</span>, <span class="arithmatex">\(G_{8} = 0.729\)</span>, …, 첫걸음은 <span class="arithmatex">\(G_{0} = 0.9^{11} \approx 0.3138\)</span>입니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
@@ -2257,7 +2280,7 @@ G_t = r_t + \gamma\, G_{t+1}
 <td>에피소드, 궤적</td>
 </tr>
 <tr>
-<td>걸음 뒤에 결국 받은 할인된 보상</td>
+<td>총보상 <span class="arithmatex">\(G\)</span>, 걸음 <span class="arithmatex">\(t\)</span>부터 끝까지 받은 (할인된) 보상의 합 <span class="arithmatex">\(G_t\)</span></td>
 <td>리턴 <span class="arithmatex">\(G_t\)</span></td>
 </tr>
 <tr>
@@ -2482,7 +2505,7 @@ G_t = r_t + \gamma\, G_{t+1}
 </details>
 <details class="appendix">
 <summary>새로 나오는 용어</summary>
-<p>결정론적 환경(Deterministic Environment) · 확률적 환경(Stochastic Environment) · 최적 정책(Optimal Policy) · 궤적(Trajectory) · 가치 함수(Value Function) · 가장 좋은 기록(Best-record Update) · 탐욕 정책(Greedy Policy) · 할인율(Discount Factor) · 정책 평가(Policy Evaluation) · 탐험(Exploration) · 활용(Exploitation) · ε-탐욕(ε-Greedy)</p>
+<p>결정론적 환경(Deterministic Environment) · 확률적 환경(Stochastic Environment) · 최적 정책(Optimal Policy) · 궤적(Trajectory) · 총보상(Total Reward) · 가치 함수(Value Function) · 가장 좋은 기록(Best-record Update) · 탐욕 정책(Greedy Policy) · 할인율(Discount Factor) · 정책 평가(Policy Evaluation) · 탐험(Exploration) · 활용(Exploitation) · ε-탐욕(ε-Greedy)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>
