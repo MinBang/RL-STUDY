@@ -687,7 +687,7 @@
   <span class="md-ellipsis">
     
   
-    1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
+    1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식
   
 
     
@@ -704,7 +704,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
+    1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식
   
 
           </label>
@@ -2003,11 +2003,11 @@ Q(s,a) \leftarrow \max\bigl(Q(s,a),\ G_t\bigr)
 <li><strong>리턴이 들쭉날쭉합니다.</strong> 결정론적인 초원에서도 그렇습니다. 보리의 정책이 무작위를 섞기 때문입니다. 2절의 세 판에서 9번 칸의 리턴은 0, 0.729, 0.81로 제각각이었습니다. 리턴에는 그 뒤 모든 걸음의 선택이 섞여 있습니다.</li>
 <li><strong>이미 배운 것을 빌려 쓰지 못합니다.</strong> Q 표가 14번 칸에서 주인에게 가는 법을 이미 잘 알아도, 10번 칸에서 14번 칸으로 온 판의 리턴은 그 판의 남은 걸음에 따라 정해집니다. 14번 칸에서 엉뚱한 쪽으로 몇 번 헤매면 10번 칸의 리턴도 작아집니다.</li>
 </ul>
-<p>1.3의 벨만 방정식이 다른 길을 알려 줍니다. 1.3에서처럼 칸 s에서 행동 a를 하면 닿는 칸을 <span class="arithmatex">\(f(s, a)\)</span>, 그때 받는 보상을 <span class="arithmatex">\(r(s, a)\)</span>로 적으면, 무작위를 섞은 정책 <span class="arithmatex">\(\pi\)</span>의 가치는 1.3의 벨만 기대 방정식으로 이렇게 쓸 수 있습니다.</p>
+<p>1.3의 벨만 방정식이 다른 길을 알려 줍니다. 1.3에서처럼 칸 s에서 행동 a를 하면 닿는 칸을 <span class="arithmatex">\(f(s, a)\)</span>, 그때 받는 보상을 <span class="arithmatex">\(R(s, a)\)</span>로 적으면, 무작위를 섞은 정책 <span class="arithmatex">\(\pi\)</span>의 가치는 1.3의 벨만 기대 방정식으로 이렇게 쓸 수 있습니다.</p>
 <div class="arithmatex">\[
-V^{\pi}(s) = \sum_{a} \pi(a \mid s)\, \bigl[\, r(s, a) + \gamma V^{\pi}\bigl(f(s, a)\bigr) \,\bigr]
+V^{\pi}(s) = \sum_{a} \pi(a \mid s)\, \bigl[\, R(s, a) + \gamma V^{\pi}\bigl(f(s, a)\bigr) \,\bigr]
 \]</div>
-<p><span class="arithmatex">\(\sum_{a}\)</span>는 1.3에서 본 대로 네 행동에 대해 모두 더한다는 뜻입니다. 곧 지금 칸의 가치는 '한 걸음의 보상 + 할인한 다음 칸의 가치'를 행동의 확률로 평균 낸 것입니다. 1.3은 이 평균을 지도로 계산했습니다(다음 칸 <span class="arithmatex">\(f(s, a)\)</span>와 보상 <span class="arithmatex">\(r(s, a)\)</span>를 지도에서 읽었습니다).</p>
+<p><span class="arithmatex">\(\sum_{a}\)</span>는 1.3에서 본 대로 네 행동에 대해 모두 더한다는 뜻입니다. 곧 지금 칸의 가치는 '한 걸음의 보상 + 할인한 다음 칸의 가치'를 행동의 확률로 평균 낸 것입니다. 1.3은 이 평균을 지도로 계산했습니다(다음 칸 <span class="arithmatex">\(f(s, a)\)</span>와 보상 <span class="arithmatex">\(R(s, a)\)</span>를 지도에서 읽었습니다).</p>
 <p>지도가 없어도 한 걸음은 해 볼 수 있습니다. 한 걸음 해서 실제로 받은 보상 r과 실제로 닿은 칸 s'으로 <span class="arithmatex">\(r + \gamma V(s')\)</span>을 만들면, 그것이 위 평균의 표본 하나입니다. 지도에서 읽던 <span class="arithmatex">\(f(s, a)\)</span>를, 걸어 보고 알아낸 <span class="arithmatex">\(s'\)</span>으로 바꾼 것입니다. 이 표본 쪽으로 <span class="arithmatex">\(V(s)\)</span>를 옮기면 판이 끝날 때까지 기다릴 필요가 없습니다. 이것이 <strong>시간차 학습</strong>(temporal-difference learning, TD)입니다. 지금 시점의 추정 <span class="arithmatex">\(V(s)\)</span>와 한 걸음 뒤 시점의 추정 <span class="arithmatex">\(V(s')\)</span>의 차이로 배운다고 해서 붙은 이름입니다. 1절에서 말한 실시간 학습이 바로 이것입니다.</p>
 <p><img alt="6걸음 최단 길을 가로로 펼친 그림. 출발 칸 0, 4, 8, 9, 13, 14, 주인 15가 상자로 줄지어 있고(4번 칸 상자만 보라 테두리, 풀밭 칸은 연한 풀색), 상자 사이 화살표에 행동(↓, ↓, →, ↓, →, →)과 보상(r0부터 r4까지 0, 마지막 r5만 청록색 1)이 적혀 있다. 위쪽 보라 괄호는 4번 칸부터 주인까지 전체를 덮고 '몬테카를로의 목표: 4번 칸부터 판이 끝날 때까지 실제로 받은 리턴 G1 = 0 + 0.9×0 + 0.81×0 + 0.729×0 + 0.6561×1 = 0.6561, 판이 끝나야 안다'라고 적혀 있다. 아래쪽 파랑 괄호는 4번 칸에서 8번 칸까지 한 걸음만 덮고 '시간차 학습의 목표: 한 걸음의 보상 + 할인한 8번 칸의 추정값, r1 + γV(8) = 0 + 0.9 × (표에 적어 둔 8번 칸의 값), 한 걸음 뒤에 바로 안다'라고 적혀 있다" src="images/fig06_mc_vs_td_target.png" /></p>
 <p><strong>핵심 수식 ② — TD 오차와 TD 갱신</strong></p>
@@ -2093,7 +2093,7 @@ Q(s,a) \leftarrow Q(s,a) + \alpha \Bigl[\, r + \gamma \max_{a'} Q(s',a') - Q(s,a
 <p><strong>⑤ 코드 한 줄</strong> (<code>rlstudy.frozenlake.q_learning_episode</code>에서)</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">target</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="p">(</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">done</span> <span class="k">else</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">Q</span><span class="p">[</span><span class="n">s2</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">());</span> <span class="n">Q</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="p">(</span><span class="n">target</span> <span class="o">-</span> <span class="n">Q</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="p">])</span>
 </code></pre></div>
-<p><strong>α = 1이면 1.3의 계산과 같은 식이 됩니다.</strong> <span class="arithmatex">\(\alpha = 1\)</span>을 넣으면 갱신이 <span class="arithmatex">\(Q(s,a) \leftarrow r + \gamma \max_{a'} Q(s',a')\)</span>이 됩니다. 1.3의 벨만 최적 방정식을 Q로 쓴 <span class="arithmatex">\(Q^*(s,a) = r(s,a) + \gamma \max_{a'} Q^*(f(s,a), a')\)</span>과 같은 모양입니다. 다른 점은 두 가지입니다. 1.3의 가치 반복은 지도에서 <span class="arithmatex">\(f(s, a)\)</span>를 읽었고, Q-학습은 보리가 실제로 한 걸음 걸어서 <span class="arithmatex">\(s'\)</span>을 알아냅니다. 가치 반복은 모든 칸을 한꺼번에 훑었고, Q-학습은 보리가 걸은 칸만 걸은 순서대로 고칩니다.</p>
+<p><strong>α = 1이면 1.3의 계산과 같은 식이 됩니다.</strong> <span class="arithmatex">\(\alpha = 1\)</span>을 넣으면 갱신이 <span class="arithmatex">\(Q(s,a) \leftarrow r + \gamma \max_{a'} Q(s',a')\)</span>이 됩니다. 1.3의 벨만 최적 방정식을 Q로 쓴 <span class="arithmatex">\(Q^*(s,a) = R(s,a) + \gamma \max_{a'} Q^*(f(s,a), a')\)</span>과 같은 모양입니다. 다른 점은 두 가지입니다. 1.3의 가치 반복은 지도에서 <span class="arithmatex">\(f(s, a)\)</span>를 읽었고, Q-학습은 보리가 실제로 한 걸음 걸어서 <span class="arithmatex">\(s'\)</span>을 알아냅니다. 가치 반복은 모든 칸을 한꺼번에 훑었고, Q-학습은 보리가 걸은 칸만 걸은 순서대로 고칩니다.</p>
 <p>결정론적인 초원에서는 이렇게 덮어써도(α = 1) 괜찮습니다. 같은 칸에서 같은 행동을 하면 언제나 같은 칸에 닿고 같은 보상을 받으니, 한 번 본 결과가 곧 정답이기 때문입니다. 1.2의 가장 좋은 기록이 통한 것과 같은 까닭입니다. 그래서 6절의 손계산은 <span class="arithmatex">\(\alpha = 1\)</span>로 합니다. 교과서는 보통 <span class="arithmatex">\(\alpha = 0.1\)</span>처럼 작은 학습률을 씁니다(8절의 실험은 0.1과 1을 함께 견줍니다). 같은 행동에도 결과가 판마다 달라지는 세상이라면 한 번 본 결과로 덮어쓰면 안 되기 때문입니다. 2절의 평균과 같은 생각입니다. 그런 세상에서 α가 왜 작아야 하는지는 1.5에서 숫자로 봅니다.</p>
 <p><strong>종료와 잘림.</strong> 코드의 <code>0.0 if done else</code>에서 <code>done</code>은 구덩이나 주인에게 닿아 판이 정말 끝난 <strong>종료</strong>입니다. 100걸음이 차서 판이 <strong>잘린</strong> 때는 초원이 끝난 것이 아니라 시간이 다 된 것뿐이므로, 닿은 칸의 값을 그대로 씁니다. 1.3에서 Gymnasium이 이 둘을 따로 알려 준 까닭이 여기에 있습니다.</p>
 <h2 id="6-q-표를-손으로-채우기">6. Q 표를 손으로 채우기<a class="headerlink" href="#6-q-표를-손으로-채우기" title="Permanent link">&para;</a></h2>
@@ -2510,7 +2510,7 @@ Q(s,a) \leftarrow Q(s,a) + \alpha \Bigl[\, r + \gamma \max_{a'} Q(s',a') - Q(s,a
       <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
         
           
-          <a href="../ch03-rl-concepts/" class="md-footer__link md-footer__link--prev" aria-label="이전: 1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식">
+          <a href="../ch03-rl-concepts/" class="md-footer__link md-footer__link--prev" aria-label="이전: 1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2520,7 +2520,7 @@ Q(s,a) \leftarrow Q(s,a) + \alpha \Bigl[\, r + \gamma \max_{a'} Q(s',a') - Q(s,a
                 이전
               </span>
               <div class="md-ellipsis">
-                1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
+                1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식
               </div>
             </div>
           </a>

@@ -53,7 +53,7 @@
 |---|---|---|
 | 1.1 | [강화학습이란 — 보상으로 배우는 기계](act1-foundations/ch01-what-is-rl/README.md) | 보리의 '앉아' 훈련, 지도학습·비지도학습·강화학습의 차이, 강화학습이 해낸 일 |
 | 1.2 | [봄날의 초원길 — 보리가 스스로 길을 찾기까지](act1-foundations/ch02-spring-meadow/README.md) | 배경지식 없이 이야기로: 무작위로 걷기, 한 판 정산, 점수표, 탐욕 정책, 할인율, 탐험과 활용, ε 줄이기, 최적 정책 |
-| 1.3 | [이야기에 이름 붙이기 — 강화학습의 용어와 수식](act1-foundations/ch03-rl-concepts/README.md) | 1.2의 장면에 붙이는 정식 이름과 수식: 마르코프 결정 과정(MDP), 정책, 리턴과 할인율, 가치 함수 V·Q, 벨만 방정식, 평가와 개선의 고리(GPI), ε-탐욕, 가치 반복, Gymnasium 코드 |
+| 1.3 | [이야기에 이름 붙이기 — MDP와 벨만 방정식](act1-foundations/ch03-rl-concepts/README.md) | 1.2의 장면에 붙이는 정식 이름과 수식: 확률 변수로 본 강화학습 문제, 마르코프 결정 과정(MDP)의 다섯 요소, 기대 리턴과 가치 함수 V·Q, V와 Q의 관계에서 유도하는 벨만 기대·최적 방정식, 동적 계획법(정책 반복, 가치 반복), 모델을 모를 때의 강화학습과 가치 기반·정책 기반, ε-탐욕, Gymnasium 코드 |
 | 1.4 | [판이 길어지면 — 몬테카를로와 Q-학습](act1-foundations/ch04-monte-carlo-and-td/README.md) | 판이 끝나야 배우는 문제, 몬테카를로와 점진적 평균, 시간차 학습, Q 표를 손으로 채우는 Q-학습 |
 | 1.5 | [미끄러운 빙판길 — 확률이 섞인 환경](act1-foundations/ch05-stochastic-lake/README.md) | 결정론적 환경과 확률적 환경, 전이 확률, 기댓값과 확률적 벨만 방정식, 학습률과 평균 내며 배우기 |
 | 1.6 | [아타리 오락실 — 게임 화면을 환경으로](act1-foundations/ch06-atari-environment/README.md) | 아타리 실험대 ALE와 Gymnasium 코드, 프레임 건너뛰기와 끈적한 행동, 최대 풀링, 84×84 전처리, 목숨과 에피소드 |

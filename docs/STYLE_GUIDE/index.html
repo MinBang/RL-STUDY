@@ -671,7 +671,7 @@
   <span class="md-ellipsis">
     
   
-    1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
+    1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식
   
 
     
@@ -688,7 +688,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
+    1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식
   
 
           </label>
@@ -1619,7 +1619,7 @@
 <tr>
 <td>value function</td>
 <td>가치 함수</td>
-<td>상태 가치 <span class="arithmatex">\(V(s)\)</span>, 행동 가치 <span class="arithmatex">\(Q(s,a)\)</span>. 'Q 값'이라고도 쓴다</td>
+<td>상태 가치 <span class="arithmatex">\(V(s)\)</span>, 행동 가치 <span class="arithmatex">\(Q(s,a)\)</span>. 'Q 값'이라고도 쓴다. 참값은 <span class="arithmatex">\(V^{\pi}\)</span>, <span class="arithmatex">\(Q^{\pi}\)</span>, <span class="arithmatex">\(V^{*}\)</span>, <span class="arithmatex">\(Q^{*}\)</span>처럼 위첨자를 붙이고, 위첨자 없는 <span class="arithmatex">\(Q(s, a)\)</span>는 어림값(점수표, Q 표)이다. 서튼·바르토의 <span class="arithmatex">\(v_{\pi}\)</span>, <span class="arithmatex">\(q_{\pi}\)</span>와 같다</td>
 </tr>
 <tr>
 <td>Bellman equation</td>
@@ -1635,6 +1635,16 @@
 <td>transition probability</td>
 <td>전이 확률</td>
 <td><span class="arithmatex">\(P(s' \mid s, a)\)</span></td>
+</tr>
+<tr>
+<td>reward function</td>
+<td>보상 함수</td>
+<td><span class="arithmatex">\(R(s, a)\)</span>(그 걸음 보상의 기댓값). 걸음 <span class="arithmatex">\(t\)</span>의 보상은 확률 변수 <span class="arithmatex">\(R_t\)</span>, 한 판의 실현값은 <span class="arithmatex">\(r_t\)</span>. 서튼·바르토는 보상 함수를 <span class="arithmatex">\(r(s, a)\)</span>로 쓴다. MDP는 <span class="arithmatex">\((\mathcal{S}, \mathcal{A}, P, R, \gamma)\)</span></td>
+</tr>
+<tr>
+<td>random variable / realization</td>
+<td>확률 변수 / 실현값</td>
+<td>확률 변수는 대문자(<span class="arithmatex">\(S_t, A_t, R_t, G_t\)</span>), 한 판에서 나온 값은 소문자(<span class="arithmatex">\(s_t, a_t, r_t\)</span>)</td>
 </tr>
 <tr>
 <td>exploration / exploitation</td>
@@ -1670,6 +1680,26 @@
 <td>bootstrapping</td>
 <td>부트스트래핑</td>
 <td>추정값으로 추정값을 고치기</td>
+</tr>
+<tr>
+<td>value-based / policy-based method</td>
+<td>가치 기반 방법 / 정책 기반 방법</td>
+<td>가치를 배우고 가장 큰 쪽을 고르기 / 정책을 매개변수 <span class="arithmatex">\(\theta\)</span>로 적고 직접 고치기</td>
+</tr>
+<tr>
+<td>policy gradient</td>
+<td>정책 경사</td>
+<td><span class="arithmatex">\(\pi_{\theta}(a \mid s)\)</span>, REINFORCE</td>
+</tr>
+<tr>
+<td>actor-critic</td>
+<td>액터-크리틱</td>
+<td>정책(액터)과 가치(크리틱)를 함께</td>
+</tr>
+<tr>
+<td>model-free / model-based</td>
+<td>모델 없는 / 모델 기반</td>
+<td>모델은 전이 확률 <span class="arithmatex">\(P\)</span>와 보상 함수 <span class="arithmatex">\(R\)</span></td>
 </tr>
 <tr>
 <td>tabular</td>

@@ -687,7 +687,7 @@
   <span class="md-ellipsis">
     
   
-    1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
+    1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식
   
 
     
@@ -704,7 +704,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    1.3 이야기에 이름 붙이기 — 강화학습의 용어와 수식
+    1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식
   
 
           </label>
@@ -1945,7 +1945,7 @@ Q^{*}(s, a) = \sum_{s'} P(s' \mid s, a)\,\big[\, r(s, a, s') + \gamma\, V^{*}(s'
 <p><strong>② 기호 풀이</strong></p>
 <ul>
 <li><span class="arithmatex">\(P(s' \mid s, a)\)</span>: 전이 확률(핵심 수식 ①). 겨울 빙판길에서는 세 갈래가 1/3씩입니다.</li>
-<li><span class="arithmatex">\(r(s, a, s')\)</span>: 그 걸음의 보상. <span class="arithmatex">\(s'\)</span>이 목표이면 1, 아니면 0입니다. 봄 초원길에서는 다음 칸이 <span class="arithmatex">\(f(s, a)\)</span> 하나로 정해져 <span class="arithmatex">\(r(s, a)\)</span>로 충분했지만, 겨울에는 같은 <span class="arithmatex">\((s, a)\)</span>라도 갈래에 따라 목표에 닿기도 하고 못 닿기도 하므로 도착한 칸 <span class="arithmatex">\(s'\)</span>까지 넣어 씁니다.</li>
+<li><span class="arithmatex">\(r(s, a, s')\)</span>: 그 걸음의 보상. <span class="arithmatex">\(s'\)</span>이 목표이면 1, 아니면 0입니다. 봄 초원길에서는 다음 칸이 <span class="arithmatex">\(f(s, a)\)</span> 하나로 정해져 보상 함수 <span class="arithmatex">\(R(s, a)\)</span>로 충분했지만, 겨울에는 같은 <span class="arithmatex">\((s, a)\)</span>라도 갈래에 따라 목표에 닿기도 하고 못 닿기도 하므로 도착한 칸 <span class="arithmatex">\(s'\)</span>까지 넣어 씁니다. 1.3의 보상 함수는 이 값을 전이 확률로 평균 낸 것입니다: <span class="arithmatex">\(R(s, a) = \sum_{s'} P(s' \mid s, a)\, r(s, a, s')\)</span>.</li>
 <li><span class="arithmatex">\(V^{*}(s')\)</span>: 도착한 칸의 최적 가치, 곧 1.3의 벨만 최적 방정식에 나온 <span class="arithmatex">\(\max_{a'} Q^{*}(s', a')\)</span>를 한 글자로 줄여 쓴 것입니다. 구멍과 목표에서는 판이 끝나므로 0으로 둡니다.</li>
 <li><span class="arithmatex">\(Q^{*}(s, a)\)</span>: 칸 <span class="arithmatex">\(s\)</span>에서 <span class="arithmatex">\(a\)</span>를 고르고 그 뒤로 가장 잘 걸을 때 리턴의 기댓값(최적 행동 가치).</li>
 <li><span class="arithmatex">\(\max_a\)</span>: 네 행동 가운데 가장 큰 값. 이 값을 내는 행동이 최적 정책 <span class="arithmatex">\(\pi^{*}(s)\)</span>입니다.</li>

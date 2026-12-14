@@ -46,10 +46,12 @@
 | step | 걸음(스텝) | 한 번 행동하고 결과를 받는 것 |
 | return | 리턴 | 앞으로 받을 보상의 (할인된) 합, $`G_t`$. MFEC 논문은 $`R_t`$로 쓴다 |
 | discount factor | 할인율 | $`\gamma`$ |
-| value function | 가치 함수 | 상태 가치 $`V(s)`$, 행동 가치 $`Q(s,a)`$. 'Q 값'이라고도 쓴다 |
+| value function | 가치 함수 | 상태 가치 $`V(s)`$, 행동 가치 $`Q(s,a)`$. 'Q 값'이라고도 쓴다. 참값은 $`V^{\pi}`$, $`Q^{\pi}`$, $`V^{*}`$, $`Q^{*}`$처럼 위첨자를 붙이고, 위첨자 없는 $`Q(s, a)`$는 어림값(점수표, Q 표)이다. 서튼·바르토의 $`v_{\pi}`$, $`q_{\pi}`$와 같다 |
 | Bellman equation | 벨만 방정식 | |
 | Markov decision process | 마르코프 결정 과정(MDP) | |
 | transition probability | 전이 확률 | $`P(s' \mid s, a)`$ |
+| reward function | 보상 함수 | $`R(s, a)`$(그 걸음 보상의 기댓값). 걸음 $`t`$의 보상은 확률 변수 $`R_t`$, 한 판의 실현값은 $`r_t`$. 서튼·바르토는 보상 함수를 $`r(s, a)`$로 쓴다. MDP는 $`(\mathcal{S}, \mathcal{A}, P, R, \gamma)`$ |
+| random variable / realization | 확률 변수 / 실현값 | 확률 변수는 대문자($`S_t, A_t, R_t, G_t`$), 한 판에서 나온 값은 소문자($`s_t, a_t, r_t`$) |
 | exploration / exploitation | 탐험 / 활용 | 처음 나올 때 "'착취'라고 옮기기도 합니다"를 붙인다 |
 | ε-greedy | ε-탐욕 | 엡실론-탐욕으로 읽는다 |
 | multi-armed bandit | 멀티암드 밴딧 | |
@@ -57,6 +59,10 @@
 | temporal-difference learning | 시간차 학습(TD) | |
 | Q-learning | Q-학습 | |
 | bootstrapping | 부트스트래핑 | 추정값으로 추정값을 고치기 |
+| value-based / policy-based method | 가치 기반 방법 / 정책 기반 방법 | 가치를 배우고 가장 큰 쪽을 고르기 / 정책을 매개변수 $`\theta`$로 적고 직접 고치기 |
+| policy gradient | 정책 경사 | $`\pi_{\theta}(a \mid s)`$, REINFORCE |
+| actor-critic | 액터-크리틱 | 정책(액터)과 가치(크리틱)를 함께 |
+| model-free / model-based | 모델 없는 / 모델 기반 | 모델은 전이 확률 $`P`$와 보상 함수 $`R`$ |
 | tabular | 표 방식 | 상태·행동마다 표에 한 줄씩(지도의 칸과 헷갈리지 않게 칸 대신 줄) |
 | deterministic / stochastic | 결정론적 / 확률적 | 환경의 성질. '결정론적 환경', '확률적 환경'. 정책의 무작위성(무작위 정책, ε-탐욕)과 구별한다 |
 | expected value | 기댓값 | 표준 표기(사이시옷, 초깃값도 같다). $`\mathbb{E}[\cdot]`$, '확률로 가중한 평균' |

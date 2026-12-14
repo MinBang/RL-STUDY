@@ -2,7 +2,7 @@
 
 실행(저장소 최상위 폴더에서):
     pip install -r requirements.txt
-    python act1-foundations/ch03-rl-concepts/images/make_figures.py            # 그림 10장
+    python act1-foundations/ch03-rl-concepts/images/make_figures.py            # 그림 17장
     python act1-foundations/ch03-rl-concepts/images/make_figures.py numbers    # 본문의 숫자(1분쯤)
 
 무대는 1.2의 봄날의 초원길(rlstudy.meadow.Meadow, 미끄럽지 않은 4×4 격자)입니다.
@@ -18,13 +18,14 @@ import koreanize_matplotlib  # noqa: F401  한글 글꼴(나눔고딕)
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.patches import Circle, Ellipse, FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import Arc, Circle, Ellipse, FancyArrowPatch, FancyBboxPatch, Rectangle
 
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[2]
 sys.path.insert(0, str(ROOT))
-from rlstudy.frozenlake import (DOWN, LEFT, MAP_4x4, RIGHT, UP, policy_evaluation, q_from_v,  # noqa: E402
-                                random_policy, success_rate, value_iteration)
+from rlstudy.frozenlake import (DOWN, LEFT, MAP_4x4, RIGHT, UP, FrozenLake, policy_evaluation,  # noqa: E402
+                                q_from_v, random_policy, success_rate, value_iteration)
+from rlstudy.policy_gradient import grad_log_pi, reinforce_update, softmax_policy  # noqa: E402
 from rlstudy.meadow import (ARROWS, Meadow, discounted_returns, first_optimal, greedy_choice,  # noqa: E402
                             greedy_path, learn, linear_epsilon, random_choice, walk, write_scores)
 
@@ -381,21 +382,23 @@ def fig01_name_tags():
     a2.text(0.1, 10.75, "1.2의 이야기 말", ha="left", va="center", fontsize=12, color=INK_2, weight="bold")
     a2.text(5.35, 10.75, "이 장에서 붙이는 이름표", ha="left", va="center", fontsize=12, color=AGENT, weight="bold")
     a2.text(9.95, 10.75, "절", ha="right", va="center", fontsize=11, color=INK_2)
-    rows = [("한 판", "에피소드(episode)", "1"),
+    rows = [("한 판, 판마다 다른 길", "에피소드, 확률 변수 $S_t, A_t, R_t$", "1"),
             ("규칙: 울타리면 제자리, 구덩이면 끝", "마르코프 결정 과정(MDP)", "2~4"),
             ("보리가 걷는 방식", "정책 $\\pi$", "5"),
             ("판이 끝난 뒤의 정산, 한 걸음마다 0.9배", "리턴 $G_t$, 할인율 $\\gamma$", "6"),
             ("점수표(칸마다 네 방향의 점수)", "행동 가치 $Q(s, a)$", "7"),
-            ("점수 = 0.9 × 다음 칸의 가장 큰 점수", "벨만 방정식", "8"),
-            ("점수가 가장 큰 쪽으로 걷기", "탐욕 정책, 정책 개선", "9"),
-            ("걷기 ↔ 점수 적기의 되풀이", "일반화된 정책 반복(GPI)", "9"),
-            ("가끔 아무 쪽으로, 갈수록 덜", "탐험과 활용, ε-탐욕, ε 감쇠", "10"),
-            ("지도를 다 아는 우리(초월자)의 계산", "가치 반복", "11")]
+            ("점수 = 0.9 × 다음 칸의 가장 큰 점수", "벨만 방정식", "8~10"),
+            ("점수가 가장 큰 쪽으로 걷기", "탐욕 정책, 정책 개선", "11"),
+            ("걷기 ↔ 점수 적기의 되풀이", "일반화된 정책 반복(GPI)", "11"),
+            ("지도를 다 아는 우리(초월자)의 계산", "동적 계획법, 가치 반복", "11"),
+            ("지도 없이 직접 걸어 보며 배우기", "강화학습(모델 없는 학습)", "12"),
+            ("가끔 아무 쪽으로, 갈수록 덜", "탐험과 활용, ε-탐욕, ε 감쇠", "13"),
+            ("점수표를 배우고 가장 큰 쪽으로 걷기", "가치 기반 방법", "14")]
     for i, (story, name, sec) in enumerate(rows):
-        y = 9.75 - i * 1.0
-        box(a2, 0.1, y - 0.36, 4.6, 0.72, story, fc=NEUTRAL_FILL, ec="#cfcfcf", fs=10.3, r=0.1, ha="left")
+        y = 9.95 - i * 0.86
+        box(a2, 0.1, y - 0.33, 4.6, 0.66, story, fc=NEUTRAL_FILL, ec="#cfcfcf", fs=10.3, r=0.1, ha="left")
         arrow(a2, (4.78, y), (5.27, y), color=AGENT, lw=1.6, ms=11)
-        box(a2, 5.35, y - 0.36, 4.0, 0.72, name, fc=AGENT_SOFT, ec=AGENT, fs=10.6, r=0.1, ha="left", lw=1.3)
+        box(a2, 5.35, y - 0.33, 4.0, 0.66, name, fc=AGENT_SOFT, ec=AGENT, fs=10.6, r=0.1, ha="left", lw=1.3)
         a2.text(9.95, y, sec, ha="right", va="center", fontsize=10, color=INK_2)
     save(fig, "fig01_name_tags.png")
 
@@ -415,7 +418,7 @@ def fig02_agent_env_loop(traj):
     box(ax, 8.3, 0.45, 3.8, 4.05, fc=NEUTRAL_FILL, ec=NEUTRAL, lw=1.6, r=0.15)
     ax.text(10.2, 4.1, "환경(봄날의 초원길)", ha="center", fontsize=13.5, color=INK, weight="bold")
     draw_meadow(ax, x0=9.35, y0=1.75, size=0.425, numbers=False, labels=False, tufts=False)
-    ax.text(10.2, 1.35, "전이 $s' = f(s, a)$, 보상 $r(s, a)$", ha="center", fontsize=11, color=INK)
+    ax.text(10.2, 1.35, "전이 $s' = f(s, a)$, 보상 $R(s, a)$", ha="center", fontsize=11, color=INK)
     ax.text(10.2, 0.85, "주인에게 닿으면 1, 아니면 0", ha="center", fontsize=10, color=INK_2)
     arrow(ax, (3.7, 3.3), (8.2, 3.3), color=AGENT, lw=2.2, ms=16)
     ax.text(5.95, 3.6, "행동 $a_t$  (← ↓ → ↑)", ha="center", fontsize=11.5, color=INK)
@@ -456,7 +459,7 @@ def transition_kinds():
 
 
 def fig03_transition_rule():
-    """전이 함수 s' = f(s, a)와 보상 함수 r(s, a): 칸마다 네 행동의 결과."""
+    """전이 함수 s' = f(s, a)와 보상 함수 R(s, a): 칸마다 네 행동의 결과."""
     kinds = transition_kinds()
     color = {"grass": AGENT, "pit": DANGER, "goal": REWARD, "fence": INK_2}
     fig, ax = plt.subplots(figsize=(12, 6.6))
@@ -491,7 +494,7 @@ def fig03_transition_rule():
         ax.text(lx + 0.7, y - 0.2, t2, ha="left", va="center", fontsize=9.5, color=INK_2)
     ax.text(lx, 0.42, "전이 함수 $s' = f(s, a)$: (칸, 행동)마다 다음 칸이 꼭 하나", ha="left", fontsize=10.5,
             color=INK)
-    ax.text(lx, 0.02, "보상 함수 $r(s, a)$: $f(s, a) = 15$이면 1, 아니면 0", ha="left", fontsize=10.5, color=INK)
+    ax.text(lx, 0.02, "보상 함수 $R(s, a)$: $f(s, a) = 15$이면 1, 아니면 0", ha="left", fontsize=10.5, color=INK)
     ax.text(lx, -0.38, "풀밭·출발 칸 11개 × 행동 4개 = (칸, 행동) 짝 44개", ha="left", fontsize=10, color=INK_2)
     save(fig, "fig03_transition_rule.png")
 
@@ -835,6 +838,403 @@ def fig10_value_iteration():
 
 
 # ------------------------------------------------------------------ 본문의 숫자
+# ------------------------------------------------------------------ 그림 11~17(1.3 다시 짜기: 흐름, 확률 변수, MDP, 벨만, 풀이 지도)
+ENV_GRAY = "#e6e6e6"     # 환경(전이 확률)의 바탕: STYLE_GUIDE의 #efefef보다 한 단계 진하게(흰 바탕에서 보이도록)
+
+
+def random_policy_values(gamma=G_HAND):
+    V = policy_evaluation(ENV, np.full((16, 4), 0.25), gamma)
+    return V, q_from_v(ENV, V, gamma)
+
+
+def state_distribution(steps=2):
+    """무작위 정책으로 출발 칸에서 걸을 때 S_1, S_2, …의 분포(구덩이·주인에 닿으면 그 칸에 머문다고 본다)."""
+    dist = np.zeros(16)
+    dist[0] = 1.0
+    out = []
+    for _ in range(steps):
+        nxt = np.zeros(16)
+        for s in range(16):
+            if dist[s] == 0:
+                continue
+            if CELLS[s] in "HG":
+                nxt[s] += dist[s]
+                continue
+            for a in range(4):
+                for p, s2, _, _ in ENV.P[s][a]:
+                    nxt[s2] += dist[s] * 0.25 * p
+        dist = nxt
+        out.append(dist.copy())
+    return out
+
+
+def story_first_episodes(n=3):
+    """1.2의 이야기(씨앗 520)에서 처음 n판과 30번째 판의 기록."""
+    rng, env = np.random.default_rng(520), Meadow(seed=520)
+    eps = []
+    for k in range(1, 31):
+        traj, _ = walk(env, random_choice, rng)
+        eps.append(traj)
+    return [(i + 1, eps[i]) for i in range(n)] + [(30, eps[29])]
+
+
+# ------------------------------------------------------------------ 그림 11: 이 장의 흐름
+def fig11_chapter_flow():
+    fig, ax = plt.subplots(figsize=(14.2, 5.0))
+    hide_axes(ax, (0, 14.2), (0, 5.0))
+    W, H = 2.35, 1.75
+    ys = 2.55
+    items = [
+        ("① 문제", "시간을 따라 이어지는\n확률 변수", r"$S_t,\ A_t,\ R_t$", "1절", NEUTRAL_FILL, NEUTRAL),
+        ("② 문제의 틀", "마르코프 결정 과정\n(MDP)", r"$(\mathcal{S}, \mathcal{A}, P, R, \gamma)$", "2~4절", NEUTRAL_FILL,
+         NEUTRAL),
+        ("③ 목표", "기대 리턴이 가장 큰\n최적 정책 찾기", r"$\pi^{*},\ V^{*},\ Q^{*}$", "5~7절", AGENT_SOFT, AGENT),
+        ("④ 풀이의 열쇠", "벨만 방정식\n(V와 Q의 관계)", "기대 방정식, 최적 방정식", "8~10절", VALUE_SOFT, VALUE_DARK),
+    ]
+    xs = [0.15 + i * 2.75 for i in range(4)]
+    for (tag, title, sub, sec, fc, ec), x in zip(items, xs):
+        box(ax, x, ys, W, H, fc=fc, ec=ec, lw=1.4, r=0.08)
+        ax.text(x + W / 2, ys + H - 0.24, tag, ha="center", va="center", fontsize=10.5, color=ec, weight="bold")
+        ax.text(x + W / 2, ys + H / 2 + 0.02, title, ha="center", va="center", fontsize=11.5, color=INK,
+                weight="bold", linespacing=1.3)
+        ax.text(x + W / 2, ys + 0.3, sub, ha="center", va="center", fontsize=10.5, color=INK_2)
+        ax.text(x + W / 2, ys - 0.22, sec, ha="center", va="center", fontsize=9.5, color=INK_3)
+    for x in xs[:3]:
+        arrow(ax, (x + W + 0.04, ys + H / 2), (x + 2.75 - 0.04, ys + H / 2), color=INK_2, lw=1.6)
+    # 갈림길
+    xb = xs[3] + W
+    bx = 11.35
+    W2, H2 = 2.7, 1.25
+    yu, yd = 3.55, 0.75
+    box(ax, bx, yu, W2, H2, fc="white", ec=NEUTRAL, lw=1.4, r=0.08)
+    ax.text(bx + W2 / 2, yu + H2 - 0.25, "⑤ 모델 P, R을 안다", ha="center", va="center", fontsize=10.5, color=NEUTRAL,
+            weight="bold")
+    ax.text(bx + W2 / 2, yu + H2 / 2 - 0.05, "동적 계획법", ha="center", va="center", fontsize=11.5, color=INK,
+            weight="bold")
+    ax.text(bx + W2 / 2, yu + 0.22, "정책 반복, 가치 반복 · 11절", ha="center", va="center", fontsize=9.5, color=INK_2)
+    box(ax, bx, yd, W2, H2 + 0.35, fc=AGENT_SOFT, ec=AGENT, lw=1.6, r=0.08)
+    ax.text(bx + W2 / 2, yd + H2 + 0.1, "⑥ 모델을 모른다", ha="center", va="center", fontsize=10.5, color=AGENT,
+            weight="bold")
+    ax.text(bx + W2 / 2, yd + H2 - 0.25, "강화학습", ha="center", va="center", fontsize=11.5, color=INK, weight="bold")
+    ax.text(bx + W2 / 2, yd + 0.78, "경험 (s, a, r, s′)으로 · 12~13절", ha="center", va="center", fontsize=9.5,
+            color=INK_2)
+    box(ax, bx + 0.12, yd + 0.12, 1.18, 0.42, "가치 기반", fc="white", ec=VALUE_DARK, fs=9.5, lw=1.1, r=0.05)
+    box(ax, bx + 1.4, yd + 0.12, 1.18, 0.42, "정책 기반", fc="white", ec=AGENT, fs=9.5, lw=1.1, r=0.05)
+    ax.text(bx + W2 / 2, yd - 0.17, "14절", ha="center", va="center", fontsize=9.5, color=INK_3)
+    arrow(ax, (xb + 0.04, ys + H / 2 + 0.15), (bx - 0.04, yu + H2 / 2), color=INK_2, lw=1.6)
+    arrow(ax, (xb + 0.04, ys + H / 2 - 0.15), (bx - 0.04, yd + (H2 + 0.35) / 2), color=AGENT, lw=1.8)
+    ax.text(0.15, 4.75, "이 장의 흐름: 문제를 적고 → 목표를 정하고 → 열쇠(벨만 방정식)를 찾고 → 상황에 맞게 푼다",
+            ha="left", va="center", fontsize=12, color=INK, weight="bold")
+    ax.text(5.6, 0.95, "봄날의 초원길에서는 모두 손으로 계산해 볼 수 있다:\n"
+                       "16칸, 4방향, 전이 확률은 0 아니면 1, 보상은 14번 칸의 →에서만 1",
+            ha="center", va="center", fontsize=10, color=INK_2, linespacing=1.5)
+    save(fig, "fig11_chapter_flow.png")
+
+
+# ------------------------------------------------------------------ 그림 12: 확률 변수의 열
+def fig12_random_variables():
+    fig = plt.figure(figsize=(14.0, 7.6))
+    ax = fig.add_axes([0.0, 0.40, 1.0, 0.60])
+    hide_axes(ax, (0, 14.0), (0, 4.6))
+    ax.text(0.2, 4.35, "(가) 강화학습 문제 = 걸음 t = 0, 1, 2, …를 따라 이어지는 확률 변수의 열", fontsize=12.5,
+            color=INK, weight="bold", va="center")
+    bw, bh = 0.95, 0.62
+    y0 = 2.85
+    col = 3.2
+    for t in range(4):
+        xs = 0.45 + t * col
+        box(ax, xs, y0, bw, bh, rf"$S_{t}$", fc=NEUTRAL_FILL, ec=NEUTRAL, fs=14, lw=1.3)
+        box(ax, xs + 1.45, y0, bw, bh, rf"$A_{t}$", fc=AGENT_SOFT, ec=AGENT, fs=14, lw=1.3)
+        box(ax, xs + 2.2, y0 - 1.25, bw, bh, rf"$R_{t}$", fc=REWARD_SOFT, ec=REWARD, fs=14, lw=1.3)
+        arrow(ax, (xs + bw + 0.03, y0 + bh / 2), (xs + 1.42, y0 + bh / 2), color=AGENT, lw=1.6)
+        ax.text(xs + bw + 0.25, y0 + bh + 0.2, r"$\pi(a \mid s)$", fontsize=11, color=AGENT, ha="center")
+        if t < 3:
+            arrow(ax, (xs + 1.45 + bw + 0.03, y0 + bh / 2), (xs + col - 0.03, y0 + bh / 2), color=NEUTRAL, lw=1.6)
+            ax.text(xs + 1.45 + bw + 0.4, y0 + bh + 0.2, r"$P(s' \mid s, a)$", fontsize=11, color=NEUTRAL,
+                    ha="center")
+        arrow(ax, (xs + 1.45 + bw * 0.7, y0 - 0.03), (xs + 2.2 + bw * 0.3, y0 - 1.25 + bh + 0.03), color=REWARD,
+              lw=1.4)
+        ax.text(xs + 2.0, y0 - 0.38, r"$R(s, a)$", fontsize=10.5, color=REWARD, ha="right")
+    ax.text(13.55, y0 + bh / 2, "…", fontsize=16, color=INK_2, ha="center", va="center")
+    ax.text(0.45, 0.95, "회색 = 환경이 정한다(상태, 전이 확률 P)   보라 = 에이전트가 정한다(행동, 정책 π)   "
+                        "청록 = 환경이 준다(보상, 보상 함수 R)", fontsize=10.5, color=INK_2, va="center")
+    ax.text(0.45, 0.45, r"대문자 $S_t, A_t, R_t$: 아직 정해지지 않은 확률 변수.   소문자 $s_t, a_t, r_t$: 한 판에서 실제로 나온 값"
+                        "(실현값)", fontsize=10.5, color=INK_2, va="center")
+    # (나) 실현값
+    ax2 = fig.add_axes([0.0, 0.0, 0.60, 0.40])
+    hide_axes(ax2, (0, 8.4), (0, 4.0))
+    ax2.text(0.2, 3.75, "(나) 같은 확률 변수, 판마다 다른 실현값(1.2의 이야기, 무작위 정책)", fontsize=12.5, color=INK,
+             weight="bold", va="center")
+    eps = story_first_episodes(3)
+    heads = ["판", r"$s_0$", r"$a_0$", r"$r_0$", r"$s_1$", r"$a_1$", r"$r_1$", r"$s_2$", r"$a_2$", r"$r_2$", r"$s_3$"]
+    cw = 0.7
+    for j, h in enumerate(heads):
+        fc = {1: NEUTRAL_FILL, 2: AGENT_SOFT, 3: REWARD_SOFT}.get((j - 1) % 3 + 1 if j else 0, "white")
+        box(ax2, 0.2 + j * cw, 2.95, cw - 0.06, 0.45, h, fc=fc if j else "white", ec=INK_3, fs=11, lw=0.8, r=0.03)
+    for i, (k, traj) in enumerate(eps):
+        y = 2.35 - i * 0.55
+        box(ax2, 0.2, y, cw - 0.06, 0.45, f"{k}번째", fc="white", ec=INK_3, fs=9.5, lw=0.8, r=0.03)
+        cells = []
+        for (s, a, r, s2) in traj[:3]:
+            cells += [str(s), ARROWS[a], f"{r:g}"]
+        if len(traj) >= 3:
+            cells.append(str(traj[2][3]))
+        else:
+            cells.append(str(traj[-1][3]))
+        ended = len(traj) <= 3
+        for j, v in enumerate(cells[:10]):
+            box(ax2, 0.2 + (j + 1) * cw, y, cw - 0.06, 0.45, v, fc="white", ec=INK_3, fs=11, lw=0.8, r=0.03)
+        if ended:
+            last = 3 * len(traj) + 1
+            ax2.text(0.2 + (last + 1) * cw + 0.05, y + 0.22, "← 구덩이, 판이 끝남", fontsize=9.5, color=DANGER,
+                     va="center")
+    ax2.text(0.2, 0.25, r"출발 칸은 늘 0이지만, 그 뒤의 칸·행동은 판마다 다르다. 그래서 $S_1, A_1, \ldots$은 '하나의 수'가 아니라 "
+                        "확률을 가진 값이다", fontsize=9.5, color=INK_2, va="center")
+    # (다) 분포
+    d1, d2 = state_distribution(2)
+    for idx, (d, name) in enumerate([(d1, r"$S_1$"), (d2, r"$S_2$")]):
+        axb = fig.add_axes([0.63 + idx * 0.19, 0.07, 0.16, 0.25])
+        ks = [s for s in range(16) if d[s] > 1e-12]
+        colors = [DANGER if CELLS[s] == "H" else AGENT for s in ks]
+        axb.bar(range(len(ks)), [d[s] for s in ks], color=colors, width=0.6)
+        axb.set_xticks(range(len(ks)), [str(s) for s in ks])
+        for i, s in enumerate(ks):
+            axb.text(i, d[s] + 0.02, f"{d[s]:g}", ha="center", fontsize=8.5, color=INK)
+        axb.set_ylim(0, 0.62)
+        axb.set_xlabel("칸 번호", fontsize=9.5)
+        axb.set_title(f"{name}의 분포", fontsize=11)
+        tidy(axb)
+    fig.text(0.63, 0.372, "(다) 무작위 정책으로 출발했을 때 칸의 확률(주황 = 구덩이)", fontsize=12.5, color=INK,
+             weight="bold")
+    save(fig, "fig12_random_variables.png")
+
+
+# ------------------------------------------------------------------ 그림 13: MDP 그래프
+def state_node(ax, xy, label, r=0.36, fc="white", ec=INK_2, fs=12, sub=None):
+    ax.add_patch(Circle(xy, r, fc=fc, ec=ec, lw=1.5, zorder=3))
+    ax.text(xy[0], xy[1], label, ha="center", va="center", fontsize=fs, color=INK, zorder=4, weight="bold")
+    if sub:
+        ax.text(xy[0], xy[1] - r - 0.2, sub, ha="center", va="center", fontsize=9, color=INK_2)
+
+
+def action_dot(ax, xy, label=None, r=0.11):
+    ax.add_patch(Circle(xy, r, fc=AGENT, ec=AGENT, zorder=4))
+    if label:
+        ax.text(xy[0], xy[1] + 0.27, label, ha="center", va="center", fontsize=12, color=AGENT, weight="bold")
+
+
+def fig13_mdp_graph():
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(14.0, 6.0), gridspec_kw={"width_ratios": [1.15, 1]})
+    hide_axes(a1, (0, 7.6), (0, 6.0))
+    hide_axes(a2, (0, 6.6), (0, 6.0))
+    a1.set_title("(가) 봄 초원(결정론적): 14번 칸의 네 행동", fontsize=12.5, loc="left")
+    a2.set_title("(나) 겨울 빙판(확률적) 미리 보기: 14번 칸의 →", fontsize=12.5, loc="left")
+    s = (1.0, 3.0)
+    state_node(a1, s, "14", r=0.45)
+    acts = [("←", 13, 0, False, "13"), ("↓", 14, 0, False, "14\n(울타리, 제자리)"), ("→", 15, 1, True, "15\n(주인, 끝)"),
+            ("↑", 10, 0, False, "10")]
+    ys = [5.1, 3.7, 2.3, 0.9]
+    for (lab, s2, r, done, txt), y in zip(acts, ys):
+        ad = (3.0, y)
+        a1.plot([s[0] + 0.45, ad[0] - 0.11], [s[1], y], color=AGENT, lw=1.6, zorder=2)
+        action_dot(a1, ad, lab)
+        nd = (5.9, y)
+        fc = REWARD_SOFT if done else "white"
+        state_node(a1, nd, str(s2), fc=fc, ec=REWARD if done else INK_2)
+        arrow(a1, (ad[0] + 0.13, y), (nd[0] - 0.4, y), color=NEUTRAL, lw=1.5)
+        a1.text(4.4, y + 0.2, "P = 1", ha="center", fontsize=10.5, color=NEUTRAL)
+        a1.text(4.4, y - 0.27, f"r = {r}", ha="center", fontsize=10.5, color=REWARD, weight="bold" if r else "normal")
+        a1.text(nd[0] + 0.5, y, txt.split("\n")[1] if "\n" in txt else "", ha="left", va="center", fontsize=9.5,
+                color=INK_2)
+    a1.text(1.0, 2.25, "상태 s", ha="center", fontsize=10, color=INK_2)
+    a1.text(3.0, 0.3, r"행동 $a \in \mathcal{A}$", ha="center", fontsize=10.5, color=AGENT)
+    a1.text(5.9, 0.3, "다음 상태 s′", ha="center", fontsize=10, color=INK_2)
+    a1.text(0.15, 5.75, "R(14, →) = 1, 나머지 세 행동은 R = 0", fontsize=10.5, color=REWARD)
+    # (나)
+    s = (0.9, 3.0)
+    state_node(a2, s, "14", r=0.45)
+    ad = (2.4, 3.0)
+    a2.plot([s[0] + 0.45, ad[0] - 0.11], [3.0, 3.0], color=AGENT, lw=1.6)
+    action_dot(a2, ad, "→")
+    outs = [(15, 1, True, 4.9, "고른 대로"), (10, 0, False, 3.0, "위로 미끄러짐"), (14, 0, False, 1.1, "아래로 미끄러짐(벽)")]
+    for s2, r, done, y, why in outs:
+        nd = (4.6, y)
+        state_node(a2, nd, str(s2), fc=REWARD_SOFT if done else "white", ec=REWARD if done else INK_2)
+        arrow(a2, (ad[0] + 0.12, 3.0 + (y - 3.0) * 0.06), (nd[0] - 0.42, y), color=NEUTRAL, lw=1.5)
+        lx, ly = {4.9: (3.05, 4.35), 3.0: (3.45, 3.22), 1.1: (3.05, 1.6)}[y]
+        a2.text(lx, ly, "P = 1/3", ha="center", fontsize=10.5, color=NEUTRAL)
+        a2.text(nd[0] + 0.5, y + 0.12, f"r = {r}", fontsize=10.5, color=REWARD, weight="bold" if r else "normal")
+        a2.text(nd[0] + 0.5, y - 0.22, why, fontsize=9.5, color=INK_2)
+    a2.text(0.15, 5.75, "R(14, →) = 1/3·1 + 1/3·0 + 1/3·0 = 1/3", fontsize=10.5, color=REWARD)
+    fig.text(0.02, 0.01, r"흰 원 = 상태($\mathcal{S}$), 보라 점 = 행동($\mathcal{A}$, 에이전트가 고른다), 회색 화살표 = 전이 확률 "
+                         r"$P(s' \mid s, a)$(환경이 정한다), 청록 = 보상. 같은 (s, a)에서 나가는 화살표의 P를 더하면 1이다",
+             fontsize=10.5, color=INK_2)
+    save(fig, "fig13_mdp_graph.png")
+
+
+# ------------------------------------------------------------------ 그림 14: V와 Q의 관계
+def fig14_v_q_relations():
+    V, Q = random_policy_values()
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(14.0, 5.6), gridspec_kw={"width_ratios": [1, 1.05]})
+    hide_axes(a1, (0, 6.6), (0.3, 6.1))
+    hide_axes(a2, (0, 7.0), (0.3, 6.1))
+    a1.set_title("(가) 관계 ①: V는 Q를 정책의 확률로 평균 낸 것", fontsize=12.5, loc="left")
+    a2.set_title(r"(나) 관계 ②: Q는 보상 + $\gamma$ × 다음 칸 V의 평균", fontsize=12.5, loc="left")
+    top = (3.3, 5.3)
+    state_node(a1, top, "14", r=0.42, fc=VALUE_SOFT, ec=VALUE_DARK)
+    a1.text(top[0] + 0.6, top[1] + 0.05, rf"$V^{{\pi}}(14) = {V[14]:.3f}$", fontsize=12, color=VALUE_DARK,
+            va="center")
+    xs = [0.8, 2.47, 4.13, 5.8]
+    for a, x in zip(range(4), xs):
+        a1.plot([top[0], x], [top[1] - 0.42, 3.25], color=AGENT, lw=1.6, zorder=2)
+        action_dot(a1, (x, 3.15), None, r=0.12)
+        a1.text(x, 2.75, ARROWS[a], ha="center", fontsize=13, color=AGENT, weight="bold")
+        a1.text(x, 2.3, rf"$Q^{{\pi}} = {Q[14, a]:.3f}$", ha="center", fontsize=11, color=INK)
+        a1.text(top[0] + (x - top[0]) * 0.55 + (0.28 if x > top[0] else -0.28), 4.15, "1/4", ha="center",
+                fontsize=10.5, color=AGENT)
+    a1.text(3.3, 1.35, r"$V^{\pi}(14) = \frac{1}{4}(%.3f + %.3f + %.3f + %.3f) = %.3f$"
+            % (Q[14, 0], Q[14, 1], Q[14, 2], Q[14, 3], V[14]), ha="center", fontsize=12, color=INK)
+    a1.text(3.3, 0.75, r"무작위 정책(네 방향을 1/4씩), $\gamma = 0.9$", ha="center", fontsize=10.5, color=INK_2)
+    # (나): 두 예
+    rows = [(LEFT, 13, 0.0, False, 4.6), (RIGHT, 15, 1.0, True, 2.0)]
+    for a, s2, r, done, y in rows:
+        root = (0.9, y)
+        action_dot(a2, root, None, r=0.14)
+        a2.text(root[0], y + 0.42, f"(14, {ARROWS[a]})", ha="center", fontsize=11.5, color=AGENT, weight="bold")
+        nd = (3.6, y)
+        state_node(a2, nd, str(s2), r=0.42, fc=REWARD_SOFT if done else VALUE_SOFT, ec=REWARD if done else VALUE_DARK)
+        arrow(a2, (root[0] + 0.16, y), (nd[0] - 0.45, y), color=NEUTRAL, lw=1.6)
+        a2.text(2.25, y + 0.22, "P = 1", ha="center", fontsize=10.5, color=NEUTRAL)
+        a2.text(2.25, y - 0.38, f"R = {r:g}", ha="center", fontsize=11, color=REWARD, weight="bold")
+        vtxt = r"$V^{\pi}(15) = 0$ (끝)" if done else rf"$V^{{\pi}}(13) = {V[13]:.3f}$"
+        a2.text(nd[0] + 0.55, y + 0.05, vtxt, fontsize=11.5, color=VALUE_DARK if not done else REWARD, va="center")
+        val = r + (0 if done else G_HAND * V[s2])
+        expr = (rf"$Q^{{\pi}}(14, {ARROWS[a]}) = 1 + 0 = 1$  (주인에게 닿아 끝)" if done else
+                rf"$Q^{{\pi}}(14, {ARROWS[a]}) = 0 + 0.9 \times {V[s2]:.3f} = {val:.3f}$")
+        a2.text(0.3, y - 1.05, expr, fontsize=12, color=INK)
+    fig.text(0.02, 0.015, "보라 = 에이전트가 고르는 몫(정책의 확률), 회색 = 환경이 정하는 몫(전이 확률), 청록 = 이번 걸음의 보상, "
+                          "파랑 = 다음 칸에서 앞으로 받을 가치", fontsize=10.5, color=INK_2)
+    save(fig, "fig14_v_q_relations.png")
+
+
+# ------------------------------------------------------------------ 그림 15: 기대 방정식과 최적 방정식의 나무
+def fig15_bellman_trees():
+    fig, axes = plt.subplots(1, 2, figsize=(14.0, 6.4))
+    titles = ["(가) 벨만 기대 방정식: 두 번 다 평균", "(나) 벨만 최적 방정식: 고르는 곳은 최댓값, 환경은 평균"]
+    for k, ax in enumerate(axes):
+        hide_axes(ax, (0, 7.9), (0, 6.4))
+        ax.set_title(titles[k], fontsize=12.5, loc="left")
+        top = (3.5, 5.4)
+        state_node(ax, top, "s", r=0.36, fc=VALUE_SOFT, ec=VALUE_DARK)
+        ax.text(top[0] + 0.5, top[1], r"$V^{\pi}(s)$" if k == 0 else r"$V^{*}(s)$", fontsize=13, color=VALUE_DARK,
+                va="center")
+        axs = [1.5, 3.5, 5.5]
+        for i, x in enumerate(axs):
+            ax.plot([top[0], x], [top[1] - 0.36, 3.75], color=AGENT, lw=1.6 if (k == 0 or i == 1) else 1.0,
+                    alpha=1 if (k == 0 or i == 1) else 0.45)
+            action_dot(ax, (x, 3.65), None, r=0.12)
+            ax.text(x - 0.15, 3.3, "a", fontsize=11, color=AGENT, ha="right")
+            for j, dx in enumerate((-0.6, 0.0, 0.6)):
+                nd = (x + dx, 1.75)
+                ax.add_patch(Circle(nd, 0.2, fc=VALUE_SOFT, ec=VALUE_DARK, lw=1.2))
+                ax.plot([x, nd[0]], [3.53, nd[1] + 0.2], color=NEUTRAL, lw=1.2)
+            ax.text(x + 0.42, 3.12, "R", fontsize=11, color=REWARD, weight="bold")
+        if k == 0:
+            ax.text(1.6, 4.75, r"$\pi(a \mid s)$", fontsize=12, color=AGENT, ha="center")
+            ax.text(5.6, 4.75, "정책의 확률로 평균", fontsize=10.5, color=AGENT, ha="center")
+        else:
+            ax.add_patch(Arc(top, 2.2, 2.2, theta1=228, theta2=312, color=AGENT, lw=2.0))
+            ax.text(1.55, 4.75, r"$\max_a$", fontsize=13, color=AGENT, ha="center")
+            ax.text(5.6, 4.75, "가장 좋은 행동 하나", fontsize=10.5, color=AGENT, ha="center")
+        ax.text(6.3, 2.75, r"$P(s' \mid s, a)$", fontsize=11.5, color=NEUTRAL, ha="left")
+        ax.text(6.3, 2.4, "환경의 확률로 평균", fontsize=10, color=NEUTRAL, ha="left")
+        ax.text(3.5, 1.2, r"$s'$:  $V^{\pi}(s')$" if k == 0 else r"$s'$:  $V^{*}(s')$", fontsize=12,
+                color=VALUE_DARK, ha="center")
+        eq = (r"$V^{\pi}(s) = \sum_a \pi(a \mid s)\,[\,R(s,a) + \gamma \sum_{s'} P(s' \mid s,a)\, V^{\pi}(s')\,]$"
+              if k == 0 else
+              r"$V^{*}(s) = \max_a\,[\,R(s,a) + \gamma \sum_{s'} P(s' \mid s,a)\, V^{*}(s')\,]$")
+        ax.text(3.5, 0.45, eq, fontsize=12.5, color=INK, ha="center")
+    save(fig, "fig15_bellman_trees.png")
+
+
+# ------------------------------------------------------------------ 그림 16: 풀이 방법의 지도
+def fig16_solution_map():
+    fig, ax = plt.subplots(figsize=(14.0, 7.0))
+    hide_axes(ax, (0, 14.0), (0, 7.0))
+    box(ax, 2.3, 5.85, 9.4, 0.9, "MDP를 푼다 = 기대 리턴이 가장 큰 정책 π* 찾기 = 벨만 최적 방정식 풀기", fc=VALUE_SOFT,
+        ec=VALUE_DARK, fs=11.5, weight="bold", lw=1.5)
+    box(ax, 0.3, 3.85, 4.4, 1.25, "", fc=NEUTRAL_FILL, ec=NEUTRAL, lw=1.4)
+    ax.text(2.5, 4.83, "모델 P, R을 안다 → 동적 계획법", ha="center", fontsize=11.5, weight="bold", color=INK)
+    ax.text(2.5, 4.28, "정책 평가 · 정책 반복 · 가치 반복 (11절)\n걸어 보지 않고 계산으로(계획)", ha="center", va="center",
+            fontsize=10, color=INK_2, linespacing=1.4)
+    box(ax, 6.2, 3.85, 7.5, 1.25, "", fc=AGENT_SOFT, ec=AGENT, lw=1.6)
+    ax.text(9.95, 4.83, "모델을 모른다 → 강화학습", ha="center", fontsize=11.5, weight="bold", color=INK)
+    ax.text(9.95, 4.28, "직접 해 본 경험 (s, a, r, s′)으로 평균을 어림한다(학습)\n몬테카를로·시간차 학습 (12절, 1.4)",
+            ha="center", va="center", fontsize=10, color=INK_2, linespacing=1.4)
+    arrow(ax, (5.6, 5.83), (3.2, 5.13), color=NEUTRAL, lw=1.6)
+    arrow(ax, (8.4, 5.83), (9.6, 5.13), color=AGENT, lw=1.8)
+    cols = [(6.2, "가치 기반", "가치 Q를 배우고\n가장 큰 행동을 고른다", "가장 좋은 기록(1.2)\n몬테카를로·Q-학습(1.4)\n"
+             "MFEC(2.1) · DQN(3막)", VALUE_DARK, VALUE_SOFT),
+            (8.75, "정책 기반", "정책 $\\pi_\\theta(a \\mid s)$를\n직접 고친다", "REINFORCE(14절)\n정책 경사", AGENT, "white"),
+            (11.3, "액터-크리틱", "정책(액터)과\n가치(크리틱)를 함께", "A2C · A3C(4막)", AGENT, "white")]
+    for x, title, how, ex, ec, fc in cols:
+        box(ax, x, 0.55, 2.4, 2.75, "", fc=fc, ec=ec, lw=1.4)
+        ax.text(x + 1.2, 2.95, title, ha="center", fontsize=11.5, weight="bold", color=ec)
+        ax.text(x + 1.2, 2.25, how, ha="center", va="center", fontsize=10, color=INK, linespacing=1.4)
+        ax.text(x + 1.2, 1.15, ex, ha="center", va="center", fontsize=9.5, color=INK_2, linespacing=1.45)
+        arrow(ax, (9.95, 3.83), (x + 1.2, 3.33), color=AGENT, lw=1.3)
+    box(ax, 0.3, 0.9, 4.4, 2.0, "", fc="white", ec=INK_3, lw=1.1, ls=1.4)
+    ax.patches[-1].set_linestyle((0, (4, 3)))
+    ax.text(2.5, 2.45, "참고: 모델 기반 강화학습", ha="center", fontsize=10.5, weight="bold", color=INK_2)
+    ax.text(2.5, 1.6, "경험으로 P, R을 어림해 두고\n그 모델로 계획한다(예: Dyna, MuZero)\n이 강의에서는 다루지 않는다", ha="center",
+            va="center", fontsize=9.5, color=INK_2, linespacing=1.45)
+    ax.text(9.95, 0.2, "이 강의의 1막~3막은 가치 기반, 4막은 정책 경사(액터-크리틱)를 따라간다", ha="center", fontsize=10.5,
+            color=INK_2)
+    save(fig, "fig16_solution_map.png")
+
+
+# ------------------------------------------------------------------ 그림 17: 가치 기반과 정책 기반
+def reinforce_example(alpha=0.5):
+    theta = np.zeros((16, 4))
+    before = softmax_policy(theta, 14).copy()
+    reinforce_update(theta, [(14, RIGHT, 1.0, 15)], gamma=G_HAND, alpha=alpha)
+    return before, softmax_policy(theta, 14).copy(), theta[14].copy()
+
+
+def fig17_value_vs_policy():
+    _, Qs, _ = value_iteration(ENV, G_HAND)
+    before, after, th = reinforce_example()
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.0, 4.8))
+    x = np.arange(4)
+    c = [AGENT if a == RIGHT else AGENT_MID for a in range(4)]
+    a1.bar(x, Qs[14], color=[VALUE_DARK if a == RIGHT else "#8fa9cc" for a in range(4)], width=0.55)
+    for a in range(4):
+        a1.text(a, Qs[14, a] + 0.02, f"{Qs[14, a]:.2f}", ha="center", fontsize=10.5)
+    a1.set_xticks(x, ARROWS, fontsize=13)
+    a1.set_ylim(0, 1.25)
+    a1.set_ylabel(r"$Q^{*}(14, a)$")
+    a1.set_title("(가) 가치 기반: 14번 칸의 행동 가치를 배운다", fontsize=12, loc="left")
+    a1.annotate("가장 큰 값 → 행동 →\n(정책은 표에서 따라 나온다)", xy=(1.75, 1.0), xytext=(0.6, 1.12), fontsize=10,
+                color=VALUE_DARK, ha="center", arrowprops=dict(arrowstyle="-|>", color=VALUE_DARK, lw=1.2))
+    tidy(a1)
+    w = 0.36
+    a2.bar(x - w / 2, before, width=w, color="#cfc6f5", label="고치기 전(선호도 θ = 0)")
+    a2.bar(x + w / 2, after, width=w, color=c, label="REINFORCE 한 번 뒤")
+    for a in range(4):
+        a2.text(a - w / 2, before[a] + 0.01, f"{before[a]:.2f}", ha="center", fontsize=9.5, color=INK_2)
+        a2.text(a + w / 2, after[a] + 0.01, f"{after[a]:.3f}", ha="center", fontsize=9.5, color=INK)
+    a2.set_xticks(x, ARROWS, fontsize=13)
+    a2.set_ylim(0, 0.5)
+    a2.set_ylabel(r"$\pi_\theta(a \mid 14)$")
+    a2.set_title("(나) 정책 기반: 행동을 고를 확률을 직접 고친다", fontsize=12, loc="left")
+    a2.legend(fontsize=9.5, frameon=False, loc="upper left")
+    a2.text(3.45, 0.455, "→를 골라 리턴 1을 받은 판 하나로\nθ(14, →) += 0.5 × 1 × (1 − 0.25)\n나머지 θ += 0.5 × 1 × (0 − 0.25)",
+            ha="right", va="top", fontsize=9.5, color=AGENT, linespacing=1.4)
+    tidy(a2)
+    fig.tight_layout()
+    save(fig, "fig17_value_vs_policy.png")
+
+
 def numbers():
     np.set_printoptions(precision=5, suppress=True)
     k, traj, Q1, Q9 = story_tables()
@@ -917,6 +1317,39 @@ def numbers():
               f"300판 안에 못 얻음 {fo_list.count(None)}번), 마지막 50판 성공률 {np.mean(last):.1%}, "
               f"성공한 판 평균 {np.mean(lsteps):.2f}걸음, 처음 성공한 바로 그 판에 최적 길 {same}번")
 
+    # 1.3 다시 짜기(1, 7~11, 14절)의 숫자
+    d1, d2 = state_distribution(2)
+    print("[확률 변수] 무작위 정책: S_1 =", {s: round(d1[s], 4) for s in range(16) if d1[s] > 0},
+          " S_2 =", {s: round(d2[s], 4) for s in range(16) if d2[s] > 0})
+    print("   이야기의 처음 세 판과 30번째 판(앞 세 걸음):",
+          [(k, [f"{s}{ARROWS[a]}{r:g}" for s, a, r, _ in t[:3]], len(t)) for k, t in story_first_episodes(3)])
+    Vr, Qr = random_policy_values()
+    print("[V와 Q의 관계] 무작위 정책 γ = 0.9: V =", {s: round(Vr[s], 4) for s in NONTERMINAL})
+    for s in (14, 13, 10):
+        print(f"   Q({s},·) = {np.round(Qr[s], 4)}, 평균 = {Qr[s].mean():.4f}, V({s}) = {Vr[s]:.4f}")
+    Ppi, Rpi = np.zeros((16, 16)), np.zeros(16)
+    for s in NONTERMINAL:
+        for a in range(4):
+            for p, s2, r, done in ENV.P[s][a]:
+                Rpi[s] += 0.25 * p * r
+                if not done:
+                    Ppi[s, s2] += 0.25 * p * G_HAND
+    A = np.eye(16) - Ppi
+    Vd = np.linalg.solve(A, Rpi)
+    print(f"   연립 일차방정식으로 한꺼번에 푼 값과 되풀이한 값의 차이: {np.abs(Vd - Vr).max():.1e}")
+    print(f"   결정론적 정책의 수: 4^{len(NONTERMINAL)} = {4 ** len(NONTERMINAL):,}")
+    _, Qs9, _ = value_iteration(ENV, G_HAND)
+    print("   Q*(14,·) =", np.round(Qs9[14], 4))
+    ice = FrozenLake(MAP_4x4, slippery=True)
+    Vi, Qi, swi = value_iteration(ice, G_CODE)
+    print(f"[빙판길 미리 보기] γ = 0.99, 훑기 {swi}번: V*(14), V*(9), V*(13) = {Vi[14]:.3f}, {Vi[9]:.3f}, {Vi[13]:.3f}, "
+          f"Q*(13,→) = {Qi[13, RIGHT]:.3f}, P(·|14,→) = {ice.P[14][RIGHT]}")
+    before, after, th = reinforce_example()
+    print("[REINFORCE] 14번 칸 → 한 번(G = 1, α = 0.5): θ =", np.round(th, 4), " π =", np.round(after, 4))
+    th2 = np.zeros((16, 4)); th2[14] = th
+    g = grad_log_pi(th2, 14, DOWN)
+    print("   이어서 ↓(G = 0.9) 한 걸음:", np.round(th + 0.5 * 0.9 * g, 4))
+
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "numbers":
@@ -936,6 +1369,13 @@ def main():
     fig08_gpi(k, hist, Q9)
     fig09_epsilon()
     fig10_value_iteration()
+    fig11_chapter_flow()
+    fig12_random_variables()
+    fig13_mdp_graph()
+    fig14_v_q_relations()
+    fig15_bellman_trees()
+    fig16_solution_map()
+    fig17_value_vs_policy()
 
 
 if __name__ == "__main__":
