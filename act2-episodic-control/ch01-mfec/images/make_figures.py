@@ -582,7 +582,7 @@ def lake_colors():
 
 
 def fig07_frozenlake(plt):
-    """봄 초원길(미끄럽지 않은 길)에서 몇 판 만에 익혔나, 겨울 빙판길(미끄러운 길)의 학습 곡선. 1.4·1.5와 같은 숫자."""
+    """봄 초원길(미끄럽지 않은 길)에서 몇 판 만에 익혔나, 겨울 빙판길(미끄러운 길)의 학습 곡선. 1.5·1.6과 같은 숫자."""
     d = json.load(open(LAKE_JSON))
     C = lake_colors()
     fig, axs = plt.subplots(1, 2, figsize=(12.5, 4.3), gridspec_kw={"width_ratios": [1, 1.15]})

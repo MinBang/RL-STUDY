@@ -1169,11 +1169,11 @@ def fig16_solution_map():
             fontsize=10, color=INK_2, linespacing=1.4)
     box(ax, 6.2, 3.85, 7.5, 1.25, "", fc=AGENT_SOFT, ec=AGENT, lw=1.6)
     ax.text(9.95, 4.83, "모델을 모른다 → 강화학습", ha="center", fontsize=11.5, weight="bold", color=INK)
-    ax.text(9.95, 4.28, "직접 해 본 경험 (s, a, r, s′)으로 평균을 어림한다(학습)\n몬테카를로·시간차 학습 (12절, 1.4)",
+    ax.text(9.95, 4.28, "직접 해 본 경험 (s, a, r, s′)으로 평균을 어림한다(학습)\n몬테카를로·시간차 학습 (12절, 1.5)",
             ha="center", va="center", fontsize=10, color=INK_2, linespacing=1.4)
     arrow(ax, (5.6, 5.83), (3.2, 5.13), color=NEUTRAL, lw=1.6)
     arrow(ax, (8.4, 5.83), (9.6, 5.13), color=AGENT, lw=1.8)
-    cols = [(6.2, "가치 기반", "가치 Q를 배우고\n가장 큰 행동을 고른다", "가장 좋은 기록(1.2)\n몬테카를로·Q-학습(1.4)\n"
+    cols = [(6.2, "가치 기반", "가치 Q를 배우고\n가장 큰 행동을 고른다", "가장 좋은 기록(1.2)\n몬테카를로·Q-학습(1.5)\n"
              "MFEC(2.1) · DQN(3막)", VALUE_DARK, VALUE_SOFT),
             (8.75, "정책 기반", "정책 $\\pi_\\theta(a \\mid s)$를\n직접 고친다", "REINFORCE(14절)\n정책 경사", AGENT, "white"),
             (11.3, "액터-크리틱", "정책(액터)과\n가치(크리틱)를 함께", "A2C · A3C(4막)", AGENT, "white")]

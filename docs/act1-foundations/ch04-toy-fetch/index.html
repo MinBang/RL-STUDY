@@ -1,0 +1,2546 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="보상에서 기억까지 — 그림과 코드로 배우는 강화학습 강의">
+      
+      
+      
+        <link rel="canonical" href="https://minbang.github.io/RL-STUDY/act1-foundations/ch04-toy-fetch/">
+      
+      
+        <link rel="prev" href="../ch03-rl-concepts/">
+      
+      
+        <link rel="next" href="../ch05-monte-carlo-and-td/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>1.4 장난감을 물고 오면 — 손으로 풀어 보는 MDP와 벨만 방정식 - 강화학습 첫걸음</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14-장난감을-물고-오면--손으로-풀어-보는-mdp와-벨만-방정식" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="강화학습 첫걸음" class="md-header__button md-logo" aria-label="강화학습 첫걸음" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            강화학습 첫걸음
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.4 장난감을 물고 오면 — 손으로 풀어 보는 MDP와 벨만 방정식
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange"  aria-label="어두운 화면으로"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="어두운 화면으로" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange"  aria-label="밝은 화면으로"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="밝은 화면으로" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MinBang/RL-STUDY" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MinBang/RL-STUDY
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  처음
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  1막 · 강화학습의 기초
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../act2-episodic-control/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  2막 · 에피소드 기억
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../GLOSSARY/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  부록
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="강화학습 첫걸음" class="md-nav__button md-logo" aria-label="강화학습 첫걸음" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    강화학습 첫걸음
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MinBang/RL-STUDY" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MinBang/RL-STUDY
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    처음
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1막 · 강화학습의 기초
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1막 · 강화학습의 기초
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch01-what-is-rl/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 강화학습이란 — 보상으로 배우는 기계
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.1 강화학습이란 — 보상으로 배우는 기계
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch02-spring-meadow/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 봄날의 초원길 — 보리가 스스로 길을 찾기까지
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.2 봄날의 초원길 — 보리가 스스로 길을 찾기까지
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02-spring-meadow/01_build_meadow_story/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 보리의 이야기를 코드로 한 칸씩 따라가기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch03-rl-concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 장난감을 물고 오면 — 손으로 풀어 보는 MDP와 벨만 방정식
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.4 장난감을 물고 오면 — 손으로 풀어 보는 MDP와 벨만 방정식
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch05-monte-carlo-and-td/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 판이 길어지면 — 몬테카를로와 Q-학습
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.5 판이 길어지면 — 몬테카를로와 Q-학습
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05-monte-carlo-and-td/02_build_mc_and_q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 몬테카를로와 Q-학습 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch06-stochastic-lake/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 미끄러운 빙판길 — 확률이 섞인 환경
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.6 미끄러운 빙판길 — 확률이 섞인 환경
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch07-atari-environment/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.7 아타리 오락실 — 게임 화면을 환경으로
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.7 아타리 오락실 — 게임 화면을 환경으로
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act2-episodic-control/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2막 · 에피소드 기억
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2막 · 에피소드 기억
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act2-episodic-control/ch01-mfec/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 MFEC — 한 번 잘된 일을 기억하는 에이전트
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.1 MFEC — 한 번 잘된 일을 기억하는 에이전트
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    부록
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    부록
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    용어 사전
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STYLE_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    집필 가이드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#개요" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#비유로-먼저-보기--공놀이-한-판" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        비유로 먼저 보기 — 공놀이 한 판
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#계보-속-위치" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        계보 속 위치
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#이-장에서-던지는-질문" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        이 장에서 던지는 질문
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#학습-목표" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        학습 목표
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#미리-알아-둘-것" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        미리 알아 둘 것
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-새-문제--장난감-물어-오기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 새 문제 — 장난감 물어 오기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-문제-1--칸-번호만으로-충분할까" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 문제 1 — 칸 번호만으로 충분할까
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-문제-2--보상-함수-표-채우기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 문제 2 — 보상 함수 표 채우기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-문제-3--두-판의-리턴-곧장-온-판과-장난감을-물고-온-판" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 문제 3 — 두 판의 리턴: 곧장 온 판과 장난감을 물고 온 판
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-문제-4--출발-칸에서-두-길-견주기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 문제 4 — 출발 칸에서 두 길 견주기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-문제-5--14번-칸의-고민-바로-들어갈까-가지러-갈까" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 문제 5 — 14번 칸의 고민: 바로 들어갈까, 가지러 갈까
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-문제-6--장난감을-문-뒤의-가치" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 문제 6 — 장난감을 문 뒤의 가치
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-문제-7--벨만-최적-방정식으로-검산하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 문제 7 — 벨만 최적 방정식으로 검산하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-문제-8--할인율이-바꾸는-정책-지도" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 문제 8 — 할인율이 바꾸는 정책 지도
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-코드로-확인하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 코드로 확인하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#정리하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#핵심-정리" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 정리
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#스스로-확인하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        스스로 확인하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        남은 문제, 그리고 다음 장
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="14-장난감을-물고-오면--손으로-풀어-보는-mdp와-벨만-방정식">1.4 장난감을 물고 오면 — 손으로 풀어 보는 MDP와 벨만 방정식<a class="headerlink" href="#14-장난감을-물고-오면--손으로-풀어-보는-mdp와-벨만-방정식" title="Permanent link">&para;</a></h1>
+<p><strong>한 줄 요약</strong> — 1.3에서 붙인 이름과 식을 새 문제 하나로 직접 손에 익히는 장입니다. 봄날의 초원길 오른쪽 위 3번 칸에 주인이 장난감을 던져 두었습니다. 장난감을 물면 +1, 장난감을 물고 주인에게 가면 +2, 장난감 없이 가면 1.2처럼 간식 +1입니다. 이 작은 변화 하나로 생각할 거리가 여럿 생깁니다. 칸 번호만으로는 앞일을 맞힐 수 없어 상태에 '장난감을 물었나'를 더해야 하고(마르코프 성질), 보상이 두 번 나오는 판의 리턴을 정산해야 합니다. 그리고 곧장 주인에게 가는 길과 장난감을 물고 가는 길 가운데 무엇이 나은지는 할인율에 따라 달라집니다. 헤매다 곧장 주인에게 온 판과 장난감을 물고 온 판을 견주고, 주인 바로 앞 14번 칸에서 '바로 들어갈까, 가지러 갈까'를 따지고, 벨만 최적 방정식으로 최적 가치를 검산하는 문제 여덟 개를 손으로 풉니다.</p>
+<h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
+<h3 id="비유로-먼저-보기--공놀이-한-판">비유로 먼저 보기 — 공놀이 한 판<a class="headerlink" href="#비유로-먼저-보기--공놀이-한-판" title="Permanent link">&para;</a></h3>
+<p><img alt="장난감 물어 오기 문제를 그린 그림. 왼쪽은 봄날의 초원길 4×4 지도다. 0번 출발 칸에 보라 강아지 얼굴(보리)이 있고, 오른쪽 위 3번 칸에 흰 줄무늬가 있는 노란 공과 '장난감'이라는 글씨가 있다. 5·7·11·12번은 짙은 갈색 구덩이, 15번은 청록 칸에 회색 주인이 간식을 들고 서 있다. 오른쪽은 '보상' 표다. 노란 상자 '+1': 장난감 없이 3번 칸에 들어가면 장난감을 문다. 청록 상자 '+2': 장난감을 물고 주인(15번 칸)에게 닿는다. 청록 상자 '+1': 장난감 없이 주인에게 닿는다(1.2의 간식과 같다). 회색 상자 '0': 구덩이(5·7·11·12번 칸)에 빠진다, 그 밖의 걸음. 아래에 '규칙은 1.2와 같다: 출발 0번 칸, 네 방향, 울타리 쪽이면 제자리, 미끄러지지 않음(결정론적). 주인에게 닿거나 구덩이에 빠지면 판이 끝나고, 100걸음이 되면 잘린다. 장난감은 하나뿐이다.' 맨 아래 연보라 상자에 '생각할 질문: 곧장 주인에게 갈까(+1), 장난감을 물고 갈까(+1, 그다음 +2)?'" src="images/fig01_fetch_meadow.png" /></p>
+<p>봄날 산책길에서 주인이 공을 하나 던져 두고 먼저 저쪽에 가 섰습니다. 보리는 곧장 주인에게 가도 간식을 받습니다. 하지만 공을 물고 가면 칭찬과 간식을 더 받습니다. 문제는 공이 가는 길에서 조금 비켜나 있다는 것입니다. 공을 물러 돌아가는 만큼 간식은 늦어집니다. 늦게 받는 간식은 덜 쳐 준다는 1.3의 할인율이 여기서 저울이 됩니다.</p>
+<p>이 장은 1.3과 달리 새 개념을 거의 꺼내지 않습니다. 대신 1.3에서 붙인 이름표, 곧 상태와 마르코프 성질, 보상 함수, 리턴과 할인율, 가치 함수와 벨만 최적 방정식을 이 새 문제에 하나씩 적용해 봅니다. 문제마다 풀이를 접어 두었으니, 먼저 손으로 풀어 보고 펼쳐 보세요.</p>
+<blockquote>
+<p><strong>비유가 맞지 않는 곳</strong>
+- 실제 공놀이에서는 던질 때마다 공의 자리가 바뀌지만, 여기서는 장난감이 늘 3번 칸에 있고 하나뿐입니다.
+- +1, +2라는 보상은 우리가 정한 숫자입니다. 숫자를 바꾸면 답도 바뀝니다(스스로 확인하기 1, 2).
+- 보리는 여전히 지도를 모릅니다. 이 장의 문제는 지도를 내려다보는 우리(초월자)가 손으로 푸는 계산입니다. 지도 없이 해 보며 배우는 법은 1.5부터 다시 이어집니다.</p>
+</blockquote>
+<h3 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h3>
+<p><img alt="강의 전체 지도에서 1.4 물어 오기의 자리를 표시한 그림. 1막 일곱 장(1.1 강화학습이란, 1.2 초원길 이야기, 1.3 개념 정리, 1.4 물어 오기, 1.5 MC·Q-학습, 1.6 미끄러운 길, 1.7 아타리)이 한 줄로 놓여 있고, 그 아래로 2막 에피소드 기억(2.1 MFEC, 2.2 NEC), 3막 가치 근사(3.1 DQN, 3.2 Double DQN), 4막 정책 경사(4.1 A2C, 4.2 A3C)가 갈라진다. 지나온 장(1.1 강화학습이란, 1.2 초원길 이야기, 1.3 개념 정리)은 막의 색을 연하게 칠했다. 1.4 물어 오기 상자는 진하게 칠하고 위에 '지금 여기' 화살표를 달았다. 앞으로 갈 장(1.5 MC·Q-학습, 1.6 미끄러운 길, 1.7 아타리, 2.1 MFEC)은 흐리게, 2.2 NEC와 3막·4막의 장들은 준비 중인 장으로 점선을 그렸다. 오른쪽 아래에 '지금까지 쓴 8장 가운데 4번째 장'이라고 적혀 있다" src="../../images/milestones/m1-04.png" /></p>
+<table>
+<thead>
+<tr>
+<th>계보 속 위치</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시대·연구</td>
+<td>손으로 푸는 작은 MDP의 전통: 벨만의 동적 계획법(1957) → 러셀과 노빅의 4×3 세계(1995) → 서튼과 바르토의 격자 세계(1998·2018, 특별한 칸 A·B에서 +10·+5)</td>
+</tr>
+<tr>
+<td>풀어낸 문제</td>
+<td>1.3의 개념을 손계산으로 확인한다. 보상이 여러 번 나오면 상태에 지나온 길의 요약을 더해야 마르코프가 되고, 할인율이 '돌아가서 받는 큰 보상'과 '바로 받는 작은 보상' 사이의 저울이 된다</td>
+</tr>
+<tr>
+<td>남긴 문제</td>
+<td>이 장은 지도를 알고 푼다. 지도 없이 배우려면 판이 끝나야 배우는 1.2의 방법은 판이 길면 늦다</td>
+</tr>
+</tbody>
+</table>
+<p>강화학습 교과서는 개념을 소개한 뒤 손으로 풀 수 있는 작은 격자 문제를 늘 함께 둡니다. 서튼과 바르토의 교과서 3장에는 5×5 격자 세계가 있습니다. 특별한 칸 A에서는 무엇을 하든 +10을 받고 A′로 옮겨 가고, B에서는 +5를 받고 B′로 옮겨 갑니다. 할인율 0.9로 칸마다 가치를 계산해 보면, 먼 곳의 큰 보상과 가까운 곳의 작은 보상이 저울질되는 모습이 드러납니다. 러셀과 노빅의 교과서 『인공지능: 현대적 접근』도 4×3 세계로 같은 연습을 합니다(<a href="../ch06-stochastic-lake/">1.6</a>). 이 장의 장난감 문제는 같은 연습을 우리 초원길에서 합니다.</p>
+<h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
+<ol>
+<li>장난감이 생기면 칸 번호만으로 충분할까요? 상태에 무엇을 더해야 할까요?</li>
+<li>보상이 판 중간과 끝에 두 번 나오면 리턴은 어떻게 정산할까요?</li>
+<li>헤매다 곧장 주인에게 온 판과, 헤매다 장난감을 물고 온 판 가운데 어느 쪽 리턴이 클까요?</li>
+<li>주인 바로 앞까지 왔는데 장난감이 없다면 돌아가서 가져와야 할까요? 할인율에 따라 답이 달라질까요?</li>
+<li>벨만 최적 방정식으로 최적 가치를 손으로 검산할 수 있을까요? 같은 칸에서 최적 행동이 둘일 수도 있을까요?</li>
+</ol>
+<h3 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h3>
+<p>이 장을 마치면 다음을 할 수 있습니다.</p>
+<ul>
+<li>보상 규칙이 바뀌면 상태를 다시 정해야 하는 까닭을 마르코프 성질로 설명하고, (칸, 장난감을 물었나)의 상태와 보상 함수를 적을 수 있습니다.</li>
+<li>보상이 여러 번 나오는 판의 리턴을 끝에서부터 정산할 수 있습니다.</li>
+<li>두 길의 리턴을 할인율의 식으로 적고, 어느 할인율에서 답이 바뀌는지 찾을 수 있습니다.</li>
+<li>벨만 최적 방정식으로 최적 가치를 검산하고, 같은 칸이라도 상태에 따라 최적 행동이 다른 까닭을 설명할 수 있습니다.</li>
+</ul>
+<h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>앞선 내용</strong>: <a href="../ch02-spring-meadow/">1.2</a>의 초원길 지도와 30번째 판. <a href="../ch03-rl-concepts/">1.3</a>의 MDP 다섯 요소, 마르코프 성질, 리턴과 할인율, 가치 함수, V와 Q의 관계, 벨만 최적 방정식, 가치 반복.</li>
+<li><strong>초원길</strong>: 칸 번호는 왼쪽 위 0번(출발)부터 줄을 바꿔 가며 세어 오른쪽 아래 15번(주인)까지입니다. 구덩이는 5, 7, 11, 12번이고, 울타리 쪽으로 가면 제자리입니다. 행동은 ←(0), ↓(1), →(2), ↑(3)입니다.</li>
+<li><strong>손계산에 쓸 거듭제곱</strong>: 이 장의 기본 할인율은 0.9이고, 문제 5와 8에서 0.8과 0.5도 씁니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(k\)</span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(0.9^k\)</span></td>
+<td>1</td>
+<td>0.9</td>
+<td>0.81</td>
+<td>0.729</td>
+<td>0.6561</td>
+<td>0.59049</td>
+<td>0.5314</td>
+<td>0.4783</td>
+<td>0.4305</td>
+<td>0.3874</td>
+<td>0.3487</td>
+<td>0.3138</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(0.8^k\)</span></td>
+<td>1</td>
+<td>0.8</td>
+<td>0.64</td>
+<td>0.512</td>
+<td>0.4096</td>
+<td>0.3277</td>
+<td>0.2621</td>
+<td>0.2097</td>
+<td>0.1678</td>
+<td>0.1342</td>
+<td>0.1074</td>
+<td>0.0859</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(0.5^k\)</span></td>
+<td>1</td>
+<td>0.5</td>
+<td>0.25</td>
+<td>0.125</td>
+<td>0.0625</td>
+<td>0.03125</td>
+<td>0.0156</td>
+<td>0.0078</td>
+<td>0.0039</td>
+<td>0.0020</td>
+<td>0.0010</td>
+<td>0.0005</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-새-문제--장난감-물어-오기">1. 새 문제 — 장난감 물어 오기<a class="headerlink" href="#1-새-문제--장난감-물어-오기" title="Permanent link">&para;</a></h2>
+<p>지도와 걷는 규칙은 1.2의 봄날의 초원길과 같습니다. 출발은 0번 칸, 행동은 네 방향이고, 미끄러지지 않아 내디딘 방향으로 정확히 한 칸 갑니다. 달라진 것은 오른쪽 위 3번 칸에 장난감이 하나 놓였다는 것과, 그에 따른 보상입니다.</p>
+<table>
+<thead>
+<tr>
+<th>일어난 일</th>
+<th>보상</th>
+<th>판</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장난감 없이 3번 칸에 들어간다(장난감을 문다)</td>
+<td>+1</td>
+<td>이어진다</td>
+</tr>
+<tr>
+<td>장난감을 문 채 3번 칸에 다시 들어간다</td>
+<td>0</td>
+<td>이어진다</td>
+</tr>
+<tr>
+<td>장난감을 물고 주인(15번 칸)에게 닿는다</td>
+<td>+2</td>
+<td>끝난다</td>
+</tr>
+<tr>
+<td>장난감 없이 주인에게 닿는다</td>
+<td>+1</td>
+<td>끝난다</td>
+</tr>
+<tr>
+<td>구덩이에 빠진다</td>
+<td>0</td>
+<td>끝난다</td>
+</tr>
+<tr>
+<td>그 밖의 걸음(울타리에 막힌 걸음 포함)</td>
+<td>0</td>
+<td>이어진다</td>
+</tr>
+</tbody>
+</table>
+<p>출발 칸에서 주인에게 가는 가장 짧은 길은 1.2에서 본 대로 6걸음입니다. 이 장에서는 그 가운데 ③ 0→1→2→6→10→14→15를 '곧장 가는 길'이라고 부릅니다. 장난감을 물고 가는 가장 짧은 길은 0→1→2→3→2→6→10→14→15, 8걸음입니다. ③을 걷다가 2번 칸에서 3번 칸에 한 번 들렀다 나오는 두 걸음이 더해진 길이고, 이것을 '장난감 길'이라고 부르겠습니다.</p>
+<p>이 장의 문제는 모두 지도를 아는 우리 처지에서 손으로 풉니다. 할인율은 따로 말하지 않으면 1.3처럼 <span class="arithmatex">\(\gamma = 0.9\)</span>입니다.</p>
+<h2 id="2-문제-1--칸-번호만으로-충분할까">2. 문제 1 — 칸 번호만으로 충분할까<a class="headerlink" href="#2-문제-1--칸-번호만으로-충분할까" title="Permanent link">&para;</a></h2>
+<p><strong>문제 1</strong> — (가) 보리가 2번 칸에 서 있습니다. 여기서 →을 고르면 보상은 얼마일까요? (나) 칸 번호만 알 때 (가)의 답이 하나로 정해지나요? (다) 그렇지 않다면 상태를 무엇으로 정해야 하고, 상태는 모두 몇 개일까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<ul>
+<li>(가) 장난감을 아직 물지 않았다면 3번 칸에 들어가며 장난감을 물어 +1, 이미 물었다면 0입니다.</li>
+<li>(나) 정해지지 않습니다. 같은 2번 칸이라도 지나온 길에 3번 칸이 있었느냐에 따라 보상이 다릅니다. 1.3의 3절에서 본 마르코프 성질, 곧 '다음 일은 지금 상태와 행동만으로 정해진다'가 칸 번호로는 성립하지 않습니다.</li>
+<li>(다) 지나온 길에서 앞일을 맞히는 데 필요한 것만 상태에 더합니다. 여기서는 '장난감을 물었나'(0 또는 1) 하나면 됩니다. 상태는 (칸, 물었나)의 짝이고 <span class="arithmatex">\(16 \times 2 = 32\)</span>개입니다. 이 가운데 행동을 고르는 상태는 21개입니다. 장난감 없는 층에서 10칸(0, 1, 2, 4, 6, 8, 9, 10, 13, 14번), 장난감을 문 층에서 11칸(여기에 3번 칸이 더해집니다)입니다. (3번 칸, 물었나 = 0)은 들어가는 순간 장난감을 물게 되므로 머물 수 없는 상태입니다.</li>
+</ul>
+</details>
+<p><img alt="상태를 (칸, 장난감을 물었나)로 정한 그림. 초원길 지도 두 장이 나란히 있다. 왼쪽 지도 아래에 '물었나 = 0: 장난감 없음', 오른쪽 지도 아래에 보라 글씨로 '물었나 = 1: 장난감을 물었음'이라고 적혀 있다. 왼쪽 지도의 3번 칸은 빗금으로 칠하고 노란 공과 '들어가면 곧 문다'를 적었다. 오른쪽 지도의 3번 칸에는 '보통 풀밭'이라고 적었다. 왼쪽 지도의 2번 칸에서 오른쪽 지도의 3번 칸으로 굵은 황토색 곡선 화살표가 넘어가고, 위에 '2번 칸에서 →: 보상 +1, 장난감을 문 층으로 옮겨 간다'고 적혀 있다. 주인 칸은 왼쪽 지도에서 '+1', 오른쪽 지도에서 '+2'다. 아래에 '상태 = (칸, 장난감을 물었나), 번호로는 칸 + 16 × 물었나 → 16 × 2 = 32개', '행동을 고르는 상태는 왼쪽 층 10칸 + 오른쪽 층 11칸 = 21개(왼쪽 층의 3번 칸에는 머물 수 없다)'" src="images/fig02_two_layers.png" /></p>
+<p>위 그림처럼 상태 공간은 지도 두 장이 겹친 모양이 됩니다. 장난감 없는 층에서 걷다가 2번 칸에서 →을 고르면 장난감을 문 층의 3번 칸으로 옮겨 가고, 그 뒤로는 장난감을 문 층에서만 걷습니다. 1.3의 3절에서 '마르코프 성질은 세상이 원래 갖춘 성질이라기보다 무엇을 상태로 정했느냐에 달린 성질'이라고 했습니다. 아타리 게임에서 화면 몇 장을 겹쳐 상태로 삼듯, 여기서는 '물었나' 한 칸을 더했습니다. 이렇게 지나온 길의 요약을 상태에 더해 마르코프 성질을 되찾는 일을 <strong>상태 확장</strong>(state augmentation)이라고 합니다.</p>
+<p>MDP의 다섯 요소로 다시 적으면 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>요소</th>
+<th>장난감 물어 오기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\mathcal{S}\)</span> 상태 집합</td>
+<td>(칸, 물었나) 32개. 칸은 0~15, 물었나는 0 또는 1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\mathcal{A}\)</span> 행동 집합</td>
+<td>←, ↓, →, ↑ (1.2와 같다)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P\)</span> 전이 확률</td>
+<td>결정론적. (칸 <span class="arithmatex">\(c\)</span>, 물었나 <span class="arithmatex">\(h\)</span>)에서 행동 <span class="arithmatex">\(a\)</span>를 하면 칸은 <span class="arithmatex">\(f(c, a)\)</span>로 가고, 물었나는 <span class="arithmatex">\(f(c, a) = 3\)</span>이면 1이 되고 아니면 그대로</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(R\)</span> 보상 함수</td>
+<td>장난감을 무는 걸음 +1, 장난감을 물고 주인에게 +2, 장난감 없이 주인에게 +1, 나머지 0(문제 2)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\gamma\)</span> 할인율</td>
+<td>0.9(문제 5와 8에서는 0.8, 0.5도)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-문제-2--보상-함수-표-채우기">3. 문제 2 — 보상 함수 표 채우기<a class="headerlink" href="#3-문제-2--보상-함수-표-채우기" title="Permanent link">&para;</a></h2>
+<p><strong>문제 2</strong> — 다음 (상태, 행동)마다 다음 상태와 보상 <span class="arithmatex">\(R\)</span>을 적어 보세요. 상태는 (칸, 물었나)입니다.</p>
+<table>
+<thead>
+<tr>
+<th>(상태, 행동)</th>
+<th>다음 상태</th>
+<th><span class="arithmatex">\(R\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>((2, 0), →)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>((2, 1), →)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>((3, 1), ←)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>((14, 0), →)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>((14, 1), →)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>((4, 0), →)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>((0, 0), ←)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>풀이 보기</summary>
+<table>
+<thead>
+<tr>
+<th>(상태, 행동)</th>
+<th>다음 상태</th>
+<th><span class="arithmatex">\(R\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>((2, 0), →)</td>
+<td>(3, 1): 장난감을 문다</td>
+<td>1</td>
+</tr>
+<tr>
+<td>((2, 1), →)</td>
+<td>(3, 1): 이미 물었으니 보통 칸</td>
+<td>0</td>
+</tr>
+<tr>
+<td>((3, 1), ←)</td>
+<td>(2, 1)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>((14, 0), →)</td>
+<td>주인(15번 칸), 판이 끝남</td>
+<td>1</td>
+</tr>
+<tr>
+<td>((14, 1), →)</td>
+<td>주인(15번 칸), 판이 끝남</td>
+<td>2</td>
+</tr>
+<tr>
+<td>((4, 0), →)</td>
+<td>5번 구덩이, 판이 끝남</td>
+<td>0</td>
+</tr>
+<tr>
+<td>((0, 0), ←)</td>
+<td>(0, 0): 울타리라 제자리</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>보상이 나오는 (상태, 행동)은 모두 세 가지뿐입니다. 장난감을 무는 ((2, 0), →), 주인에게 닿는 ((14, 0), →)와 ((14, 1), →)입니다. 3번 칸에 들어가는 길은 2번 칸에서 →뿐이고(3번 칸 아래 7번은 구덩이), 주인에게 가는 길은 14번 칸에서 →뿐이기 때문입니다(15번 칸 위 11번도 구덩이). 1.2의 초원길에서는 보상이 나오는 짝이 14번 칸의 → 하나뿐이었습니다.</p>
+</details>
+<h2 id="4-문제-3--두-판의-리턴-곧장-온-판과-장난감을-물고-온-판">4. 문제 3 — 두 판의 리턴: 곧장 온 판과 장난감을 물고 온 판<a class="headerlink" href="#4-문제-3--두-판의-리턴-곧장-온-판과-장난감을-물고-온-판" title="Permanent link">&para;</a></h2>
+<p>보리가 헤매며 걸은 두 판을 견줘 봅시다.</p>
+<ul>
+<li><strong>판 A</strong>는 1.2의 30번째 판입니다. 울타리를 두 번 밀고, 6번과 10번 칸을 오가다 12걸음 만에 주인에게 닿았습니다. 3번 칸에는 들르지 않았으니 장난감 없이 닿아 마지막 걸음에 +1을 받습니다.</li>
+<li><strong>판 B</strong>는 판 A와 같은 네 걸음(← → ↑ →)으로 시작합니다. 그런데 2번 칸에서 ↓ 대신 →을 골라 장난감을 물고(<span class="arithmatex">\(t = 4\)</span>, +1), 2번 칸으로 돌아나와 6, 10, 14번 칸을 거쳐 주인에게 닿습니다(<span class="arithmatex">\(t = 9\)</span>, +2). 모두 10걸음입니다.</li>
+</ul>
+<p><img alt="두 판의 리턴을 견준 그림. (가) 판 A: 헤매다 장난감 없이 주인에게(12걸음). 초원길 지도 위에 1.2의 30번째 판의 12걸음이 번호 붙은 화살표로 그려져 있다. 0번 칸 왼쪽 울타리(t=0), 0→1(t=1), 1번 칸 위쪽 울타리(t=2), 1→2(t=3), 2→6(t=4), 6과 10 사이를 오가는 세 화살표(t=5, 6, 7), 10→9(t=8), 9→13(t=9), 13→14(t=10), 14→15 청록 화살표(t=11). 3번 칸의 노란 공은 지나지 않았다. (나) 판 B: 헤매다 장난감을 물고 주인에게(10걸음). 앞의 네 걸음은 판 A와 같고, t=4에 2→3 청록 화살표로 장난감을 물고, t=5에 3→2로 돌아나와, 2→6(t=6), 6→10(t=7), 10→14(t=8), 14→15 청록 화살표(t=9)다. (다) 걸음마다의 리턴 막대그래프(γ = 0.9). 회색 막대(판 A)는 t=0의 0.3138에서 t=11의 1까지 커진다. 보라 막대(판 B)는 t=0의 1.4309에서 커져 t=4에 2.181로 가장 높고('t = 4: 장난감(+1)'), t=5에 1.3122로 떨어졌다가 다시 커져 t=9에 2가 된다('t = 9: 주인(+2)')" src="images/fig03_two_episodes.png" /></p>
+<p><strong>문제 3</strong> — (가) <span class="arithmatex">\(\gamma = 0.9\)</span>일 때 판 A와 판 B의 리턴 <span class="arithmatex">\(G_0\)</span>은 각각 얼마일까요? (나) 판 B의 걸음마다 리턴 <span class="arithmatex">\(G_t\)</span>를 끝에서부터 정산해 표로 적어 보세요. (다) <span class="arithmatex">\(\gamma = 1\)</span>과 <span class="arithmatex">\(\gamma = 0.5\)</span>이면 두 판의 <span class="arithmatex">\(G_0\)</span>은 어떻게 될까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<p><strong>(가)</strong> 판 A는 보상이 마지막 걸음(<span class="arithmatex">\(t = 11\)</span>)에만 있으니 <span class="arithmatex">\(G_0 = 0.9^{11} \approx 0.3138\)</span>입니다. 1.3에서 계산한 그대로입니다. 판 B는 보상이 두 번 있습니다. 장난감의 +1은 네 걸음 뒤, 주인의 +2는 아홉 걸음 뒤이므로</p>
+<div class="arithmatex">\[
+G_0 = 0.9^{4} \times 1 + 0.9^{9} \times 2 = 0.6561 + 2 \times 0.3874 = 0.6561 + 0.7748 = 1.4309
+\]</div>
+<p>입니다. 판 B의 리턴이 판 A의 네 배를 넘습니다.</p>
+<p><strong>(나)</strong> <span class="arithmatex">\(G_t = r_t + 0.9\, G_{t+1}\)</span>로 끝에서부터 정산합니다.</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(t\)</span></th>
+<th>칸, 행동</th>
+<th><span class="arithmatex">\(r_t\)</span></th>
+<th><span class="arithmatex">\(G_t\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>14, →</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>10, ↓</td>
+<td>0</td>
+<td><span class="arithmatex">\(0.9 \times 2 = 1.8\)</span></td>
+</tr>
+<tr>
+<td>7</td>
+<td>6, ↓</td>
+<td>0</td>
+<td><span class="arithmatex">\(0.9 \times 1.8 = 1.62\)</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td>2, ↓</td>
+<td>0</td>
+<td><span class="arithmatex">\(0.9 \times 1.62 = 1.458\)</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>3, ←</td>
+<td>0</td>
+<td><span class="arithmatex">\(0.9 \times 1.458 = 1.3122\)</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>2, →</td>
+<td>1</td>
+<td><span class="arithmatex">\(1 + 0.9 \times 1.3122 = 2.1810\)</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>1, →</td>
+<td>0</td>
+<td><span class="arithmatex">\(0.9 \times 2.1810 = 1.9629\)</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td>1, ↑ (울타리)</td>
+<td>0</td>
+<td><span class="arithmatex">\(0.9 \times 1.9629 = 1.7666\)</span></td>
+</tr>
+<tr>
+<td>1</td>
+<td>0, →</td>
+<td>0</td>
+<td><span class="arithmatex">\(0.9 \times 1.7666 = 1.5899\)</span></td>
+</tr>
+<tr>
+<td>0</td>
+<td>0, ← (울타리)</td>
+<td>0</td>
+<td><span class="arithmatex">\(0.9 \times 1.5899 = 1.4309\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="arithmatex">\(t = 4\)</span>에서 리턴이 2.1810으로 가장 크고, <span class="arithmatex">\(t = 5\)</span>에서 1.3122로 뚝 떨어집니다. 장난감을 무는 걸음까지는 '앞으로 받을 보상'에 장난감의 +1과 주인의 +2가 모두 들어 있지만, 그다음부터는 주인의 +2만 남기 때문입니다. 보상이 여러 번 나와도 정산 규칙은 1.3의 6절과 똑같습니다. 보상이 있는 걸음에서 그 보상을 더해 줄 뿐입니다.</p>
+<p><strong>(다)</strong> <span class="arithmatex">\(\gamma = 1\)</span>이면 판 A는 1, 판 B는 <span class="arithmatex">\(1 + 2 = 3\)</span>입니다. 헤맨 걸음은 전혀 깎이지 않고 받은 보상의 합만 남습니다. <span class="arithmatex">\(\gamma = 0.5\)</span>이면 판 A는 <span class="arithmatex">\(0.5^{11} \approx 0.0005\)</span>, 판 B는 <span class="arithmatex">\(0.5^{4} + 2 \times 0.5^{9} = 0.0625 + 0.0039 = 0.0664\)</span>입니다. 할인율이 작으면 먼 보상이 크게 깎여, 두 판 모두 작아집니다.</p>
+</details>
+<h2 id="5-문제-4--출발-칸에서-두-길-견주기">5. 문제 4 — 출발 칸에서 두 길 견주기<a class="headerlink" href="#5-문제-4--출발-칸에서-두-길-견주기" title="Permanent link">&para;</a></h2>
+<p><strong>문제 4</strong> — 출발 칸에서 곧장 가는 길(6걸음)과 장난감 길(8걸음)의 <span class="arithmatex">\(G_0\)</span>을 <span class="arithmatex">\(\gamma\)</span>의 식으로 적고, <span class="arithmatex">\(\gamma = 0.9\)</span>와 <span class="arithmatex">\(0.5\)</span>에서 견줘 보세요. 장난감 길이 지는 할인율이 있을까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<ul>
+<li>곧장 가는 길: 보상 +1이 다섯 걸음 뒤(<span class="arithmatex">\(t = 5\)</span>)에 옵니다. <span class="arithmatex">\(G_0 = \gamma^{5}\)</span>입니다.</li>
+<li>장난감 길: 장난감의 +1이 두 걸음 뒤(<span class="arithmatex">\(t = 2\)</span>), 주인의 +2가 일곱 걸음 뒤(<span class="arithmatex">\(t = 7\)</span>)에 옵니다. <span class="arithmatex">\(G_0 = \gamma^{2} + 2\gamma^{7}\)</span>입니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\gamma\)</span></th>
+<th>곧장 가는 길 <span class="arithmatex">\(\gamma^5\)</span></th>
+<th>장난감 길 <span class="arithmatex">\(\gamma^2 + 2\gamma^7\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.9</td>
+<td>0.59049</td>
+<td><span class="arithmatex">\(0.81 + 2 \times 0.4783 = 1.7666\)</span></td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.03125</td>
+<td><span class="arithmatex">\(0.25 + 2 \times 0.0078 = 0.2656\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>장난감 길이 지는 할인율은 없습니다. <span class="arithmatex">\(0 &lt; \gamma \le 1\)</span>이면 <span class="arithmatex">\(\gamma^{2} \ge \gamma^{5}\)</span>이므로, 장난감의 +1 하나만으로도 이미 곧장 가는 길의 리턴과 같거나 큽니다. 여기에 주인의 +2가 더해지니 언제나 장난감 길이 낫습니다. 출발 칸에서는 장난감(3걸음)이 주인(6걸음)보다 가까워서, 장난감의 보상이 주인의 보상보다 먼저 오기 때문입니다.</p>
+</details>
+<h2 id="6-문제-5--14번-칸의-고민-바로-들어갈까-가지러-갈까">6. 문제 5 — 14번 칸의 고민: 바로 들어갈까, 가지러 갈까<a class="headerlink" href="#6-문제-5--14번-칸의-고민-바로-들어갈까-가지러-갈까" title="Permanent link">&para;</a></h2>
+<p>이번에는 보리가 이리저리 헤매다 장난감 없이 14번 칸, 곧 주인 바로 옆에 섰다고 해 봅시다. →을 고르면 한 걸음 만에 간식 +1을 받고 판이 끝납니다. 하지만 돌아가서 장난감을 물어 오면 +1과 +2를 받을 수 있습니다. 가장 짧게 돌아가는 길은 14→10→6→2→3(장난감)→2→6→10→14→15, 9걸음입니다.</p>
+<p><img alt="14번 칸의 고민을 그린 그림. (가) 초원길 지도의 14번 칸에 보리가 있고, 3번 칸에 노란 공이 있다. 14→10(t=0), 10→6(t=1), 6→2(t=2), 2→3 청록 화살표(t=3, 장난감), 3→2(t=4), 2→6(t=5), 6→10(t=6), 10→14(t=7), 14→15 청록 화살표(t=8)가 번호와 함께 그려져 있다. 제목은 '장난감 없이 14번 칸에 섰다: 바로 들어갈까, 가지러 갈까'. (나) '할인율에 따라 답이 바뀐다'는 선 그래프. 가로축은 할인율 γ(0.5~1.0), 세로축은 14번 칸에서의 리턴이다. 청록 수평선은 '바로 주인에게: G = 1 (1걸음, +1)', 보라 곡선은 '장난감을 가지러: G = γ³·1 + γ⁸·2 (9걸음)'으로, γ = 0.5에서 0.13쯤으로 시작해 가파르게 올라 γ = 1에서 3이 된다. 두 선은 γ ≈ 0.83에서 만나고 그 자리에 세로 점선과 'γ ≈ 0.83에서 같아진다'가 있다. 보라 곡선 위에 점 두 개: γ = 0.8에서 0.8475, γ = 0.9에서 1.5899" src="images/fig04_cell14_choice.png" /></p>
+<p><strong>문제 5</strong> — (가) 14번 칸에서 바로 들어가는 길과 장난감을 가지러 가는 길의 리턴을 <span class="arithmatex">\(\gamma\)</span>의 식으로 적어 보세요. (나) <span class="arithmatex">\(\gamma = 0.9\)</span>와 <span class="arithmatex">\(\gamma = 0.8\)</span>에서 어느 쪽이 나을까요? (다) 답이 바뀌는 할인율은 어디쯤일까요? 아래 값을 써서 어림해 보세요.</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\gamma\)</span></th>
+<th>0.82</th>
+<th>0.83</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\gamma^3\)</span></td>
+<td>0.5514</td>
+<td>0.5718</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\gamma^8\)</span></td>
+<td>0.2044</td>
+<td>0.2252</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>풀이 보기</summary>
+<p><strong>(가)</strong> 바로 들어가면 보상 +1을 지금(<span class="arithmatex">\(t = 0\)</span>) 받으므로 <span class="arithmatex">\(G = 1\)</span>입니다. 가지러 가면 장난감의 +1이 세 걸음 뒤(<span class="arithmatex">\(t = 3\)</span>), 주인의 +2가 여덟 걸음 뒤(<span class="arithmatex">\(t = 8\)</span>)에 오므로 <span class="arithmatex">\(G = \gamma^{3} \times 1 + \gamma^{8} \times 2\)</span>입니다.</p>
+<p><strong>(나)</strong></p>
+<ul>
+<li><span class="arithmatex">\(\gamma = 0.9\)</span>: <span class="arithmatex">\(0.729 + 2 \times 0.4305 = 1.5899\)</span>로 1보다 큽니다. <strong>돌아가서 장난감을 가져오는 쪽</strong>이 낫습니다.</li>
+<li><span class="arithmatex">\(\gamma = 0.8\)</span>: <span class="arithmatex">\(0.512 + 2 \times 0.1678 = 0.8475\)</span>로 1보다 작습니다. <strong>바로 들어가는 쪽</strong>이 낫습니다.</li>
+</ul>
+<p><strong>(다)</strong> <span class="arithmatex">\(\gamma = 0.82\)</span>이면 <span class="arithmatex">\(0.5514 + 2 \times 0.2044 = 0.9602\)</span>로 1보다 작고, <span class="arithmatex">\(\gamma = 0.83\)</span>이면 <span class="arithmatex">\(0.5718 + 2 \times 0.2252 = 1.0222\)</span>로 1보다 큽니다. 답이 바뀌는 할인율은 0.82와 0.83 사이이고, 더 자세히 계산하면 약 0.8265입니다.</p>
+</details>
+<p>같은 칸, 같은 지도인데 할인율에 따라 최적 행동이 바뀝니다. 할인율이 크면 먼 미래의 보상도 크게 쳐 주므로, 아홉 걸음을 돌아서라도 +1과 +2를 받는 쪽이 낫습니다. 할인율이 작으면 지금 바로 받는 +1이 낫습니다. 1.3의 6절에서 <span class="arithmatex">\(1/(1 - \gamma)\)</span>를 '에이전트가 내다보는 거리'로 읽을 수 있다고 했습니다. <span class="arithmatex">\(\gamma = 0.9\)</span>이면 10걸음, <span class="arithmatex">\(\gamma = 0.8\)</span>이면 5걸음입니다. 아홉 걸음이 걸리는 장난감 길은 <span class="arithmatex">\(\gamma = 0.8\)</span>인 보리의 시야 밖에 있는 셈입니다.</p>
+<h2 id="7-문제-6--장난감을-문-뒤의-가치">7. 문제 6 — 장난감을 문 뒤의 가치<a class="headerlink" href="#7-문제-6--장난감을-문-뒤의-가치" title="Permanent link">&para;</a></h2>
+<p><strong>문제 6</strong> — 장난감을 문 뒤의 최적 가치 <span class="arithmatex">\(V^{*}(c, 1)\)</span>을 <span class="arithmatex">\(\gamma = 0.9\)</span>로 구해 보세요(칸 <span class="arithmatex">\(c\)</span> = 14, 10, 6, 2, 3, 0). 1.3에서 구한 초원길의 최적 가치 <span class="arithmatex">\(0.9^{d-1}\)</span>(<span class="arithmatex">\(d\)</span>는 주인까지 가장 짧은 걸음 수)과 어떤 관계일까요?</p>
+<details>
+<summary>풀이 보기</summary>
+<p>장난감을 문 뒤에는 더 받을 보상이 주인의 +2 하나뿐이고(3번 칸에 다시 들어가도 0), 구덩이와 울타리 규칙은 1.2와 같습니다. 곧 1.3의 초원길과 똑같은 문제에 보상만 두 배가 된 것입니다. 그래서 <span class="arithmatex">\(V^{*}(c, 1) = 2 \times 0.9^{d-1}\)</span>입니다.</p>
+<table>
+<thead>
+<tr>
+<th>칸 <span class="arithmatex">\(c\)</span></th>
+<th>14</th>
+<th>10</th>
+<th>6</th>
+<th>2</th>
+<th>3</th>
+<th>0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>주인까지 <span class="arithmatex">\(d\)</span></td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(V^{*}(c, 1) = 2 \times 0.9^{d-1}\)</span></td>
+<td>2</td>
+<td>1.8</td>
+<td>1.62</td>
+<td>1.458</td>
+<td>1.3122</td>
+<td>1.1810</td>
+</tr>
+</tbody>
+</table>
+<p>보상을 모두 두 배로 하면 모든 리턴이 두 배가 되니, 가치도 두 배가 되고 가장 좋은 길은 그대로입니다. 3번 칸에서는 3→2→6→10→14→15의 5걸음이라 <span class="arithmatex">\(2 \times 0.9^{4} = 1.3122\)</span>이고, 이 값이 다음 문제에서 쓰입니다.</p>
+</details>
+<h2 id="8-문제-7--벨만-최적-방정식으로-검산하기">8. 문제 7 — 벨만 최적 방정식으로 검산하기<a class="headerlink" href="#8-문제-7--벨만-최적-방정식으로-검산하기" title="Permanent link">&para;</a></h2>
+<p>아래 그림이 가치 반복으로 구한 최적 가치(<span class="arithmatex">\(\gamma = 0.9\)</span>)입니다. 왼쪽이 장난감 없는 층, 오른쪽이 장난감을 문 층이고, 칸마다 최적 행동을 화살표로 표시했습니다.</p>
+<p><img alt="최적 가치와 최적 행동을 두 층의 지도로 그린 그림(γ = 0.9, 화살표가 둘이면 동점). 값이 클수록 진한 파랑으로 칠했다. (가) 장난감 없음: V*(칸, 0). 0번 1.7666 →, 1번 1.9629 →, 2번 2.1810 →, 3번은 빗금과 '—'(머물 수 없음), 4번 1.5899 ↑, 6번 1.9629 ↑, 8번 1.4309 ↑와 →, 9번 1.5899 →, 10번 1.7666 ↑, 13번 1.4309 ↑와 →, 14번 1.5899 ↑. 주인 칸 '+1'. 아래에 '2번 칸에서 → (장난감으로): 1 + 0.9 × 1.3122 = 2.1810'. (나) 장난감을 물었음: V*(칸, 1). 0번 1.1810 ↓와 →, 1번 1.3122 →, 2번 1.4580 ↓, 3번 1.3122 ←, 4번 1.3122 ↓, 6번 1.6200 ↓, 8번 1.4580 →, 9번 1.6200 ↓와 →, 10번 1.8000 ↓, 13번 1.8000 →, 14번 2.0000 →. 주인 칸 '+2'. 아래에 '1.3의 최적 가치 × 2: 2 × 0.9^(주인까지 걸음 수 − 1)'" src="images/fig05_values.png" /></p>
+<p><strong>문제 7</strong> — 그림의 값으로 다음 세 상태에서 벨만 최적 방정식 <span class="arithmatex">\(V^{*}(s) = \max_a [\, R(s, a) + \gamma\, V^{*}(s') \,]\)</span>을 검산하고, 최적 행동을 찾아보세요. 2번 칸의 이웃은 ← 1번, ↓ 6번, → 3번, ↑ 울타리(제자리)이고, 14번 칸의 이웃은 ← 13번, ↓ 울타리(제자리), → 15번(주인), ↑ 10번입니다.</p>
+<ul>
+<li>(가) (2, 0): 2번 칸, 장난감 없음</li>
+<li>(나) (2, 1): 2번 칸, 장난감을 물었음</li>
+<li>(다) (14, 0): 14번 칸, 장난감 없음</li>
+</ul>
+<details>
+<summary>풀이 보기</summary>
+<p>행동마다 '보상 + 0.9 × 도착한 상태의 최적 가치'를 계산하고 가장 큰 것을 고릅니다.</p>
+<p><strong>(가) (2, 0)</strong></p>
+<ul>
+<li>←: (1, 0)으로 간다. <span class="arithmatex">\(0 + 0.9 \times 1.9629 = 1.7666\)</span></li>
+<li>↓: (6, 0)으로 간다. <span class="arithmatex">\(0 + 0.9 \times 1.9629 = 1.7666\)</span></li>
+<li>→: 장난감을 물고 (3, 1)로 간다. <span class="arithmatex">\(1 + 0.9 \times 1.3122 = 2.1810\)</span></li>
+<li>↑: 울타리라 (2, 0) 그대로. <span class="arithmatex">\(0 + 0.9 \times 2.1810 = 1.9629\)</span></li>
+</ul>
+<p>가장 큰 값은 →의 2.1810으로, 그림의 <span class="arithmatex">\(V^{*}(2, 0)\)</span>과 같습니다. 최적 행동은 →(장난감을 물러 간다)입니다. → 한 줄만 다른 층의 가치(<span class="arithmatex">\(V^{*}(3, 1)\)</span>)를 빌려 온다는 점을 눈여겨보세요. 장난감을 무는 걸음이 두 층을 잇습니다.</p>
+<p><strong>(나) (2, 1)</strong></p>
+<ul>
+<li>←: <span class="arithmatex">\(0 + 0.9 \times V^{*}(1, 1) = 0.9 \times 1.3122 = 1.1810\)</span></li>
+<li>↓: <span class="arithmatex">\(0 + 0.9 \times V^{*}(6, 1) = 0.9 \times 1.62 = 1.458\)</span></li>
+<li>→: 이미 물었으니 보상 0. <span class="arithmatex">\(0 + 0.9 \times V^{*}(3, 1) = 0.9 \times 1.3122 = 1.1810\)</span></li>
+<li>↑: 울타리. <span class="arithmatex">\(0 + 0.9 \times 1.458 = 1.3122\)</span></li>
+</ul>
+<p>가장 큰 값은 ↓의 1.458입니다. 최적 행동은 ↓(주인 쪽으로)입니다.</p>
+<p><strong>(다) (14, 0)</strong></p>
+<ul>
+<li>←: <span class="arithmatex">\(0 + 0.9 \times V^{*}(13, 0) = 0.9 \times 1.4309 = 1.2878\)</span></li>
+<li>↓: 울타리. <span class="arithmatex">\(0 + 0.9 \times 1.5899 = 1.4309\)</span></li>
+<li>→: 장난감 없이 주인에게 닿아 끝. <span class="arithmatex">\(1 + 0 = 1\)</span></li>
+<li>↑: <span class="arithmatex">\(0 + 0.9 \times V^{*}(10, 0) = 0.9 \times 1.7666 = 1.5899\)</span></li>
+</ul>
+<p>가장 큰 값은 ↑의 1.5899입니다. 주인이 바로 옆인데도 돌아가서 장난감을 가져오는 것이 최적입니다. 문제 5에서 <span class="arithmatex">\(\gamma = 0.9\)</span>일 때 계산한 <span class="arithmatex">\(0.729 + 2 \times 0.4305 = 1.5899\)</span>와 같은 값입니다.</p>
+</details>
+<p>(가)와 (나)는 같은 2번 칸인데 최적 행동이 다릅니다. 장난감이 없으면 →, 있으면 ↓입니다. 최적 정책은 칸이 아니라 <strong>상태</strong>마다 정해지고, 그래서 문제 1에서 상태에 '물었나'를 더해야 했습니다. 칸 번호만 보는 점수표로는 두 행동을 함께 적을 수 없습니다(스스로 확인하기 4).</p>
+<h2 id="9-문제-8--할인율이-바꾸는-정책-지도">9. 문제 8 — 할인율이 바꾸는 정책 지도<a class="headerlink" href="#9-문제-8--할인율이-바꾸는-정책-지도" title="Permanent link">&para;</a></h2>
+<p>문제 5에서 14번 칸의 답이 할인율에 따라 바뀌었습니다. 다른 칸은 어떨까요? 아래 그림은 <span class="arithmatex">\(\gamma = 0.5\)</span>, 0.8, 0.9에서 장난감 없는 칸마다 최적 행동을 그린 것입니다. 보라 칸은 장난감을 가지러 가는 칸, 청록 칸은 곧장 주인에게 가는 칸입니다.</p>
+<p><img alt="장난감 없는 칸의 최적 행동을 할인율 세 가지로 그린 지도 세 장. 보라 칸은 장난감을 가지러 가는 칸, 청록 칸은 곧장 주인에게 가는 칸이고, 칸마다 최적 행동 화살표가 있다. γ = 0.5: 0번 →, 1번 →, 2번 →, 4번 ↑, 6번 ↑은 보라, 8번 →, 9번 ↓와 →, 10번 ↓, 13번 →, 14번 →은 청록. 아래에 '8·9·10·13·14번 칸은 곧장 주인에게'. γ = 0.8: 0, 1, 2, 4, 6번에 더해 8번(↑와 →), 9번(→), 10번(↑)도 보라, 13번 →, 14번 →은 청록. 아래에 '8·9·10번 칸도 장난감을 가지러(γ &gt; 0.72)'. γ = 0.9: 13번(↑와 →), 14번(↑)까지 모두 보라. 아래에 '13·14번 칸까지 장난감을 가지러(γ &gt; 0.83)'. 세 지도 모두 3번 칸에 노란 공이 있다" src="images/fig06_policy_by_gamma.png" /></p>
+<p><strong>문제 8</strong> — (가) 할인율이 커질수록 보라 칸이 늘어나는 까닭은 무엇일까요? (나) 0, 1, 2, 4, 6번 칸은 <span class="arithmatex">\(\gamma = 0.5\)</span>에서도 장난감을 가지러 갑니다. 왜일까요? (다) 8·9·10번 칸이 바뀌는 할인율(약 0.72)과 13·14번 칸이 바뀌는 할인율(약 0.83)이 다른 까닭은 무엇일까요? 힌트: 칸 <span class="arithmatex">\(c\)</span>에서 장난감까지 <span class="arithmatex">\(k\)</span>걸음, 주인까지 <span class="arithmatex">\(d\)</span>걸음이라고 하고, 두 길의 리턴을 적어 보세요. 장난감을 문 3번 칸에서 주인까지는 5걸음입니다.</p>
+<details>
+<summary>풀이 보기</summary>
+<p>칸 <span class="arithmatex">\(c\)</span>에서 곧장 가면 +1이 <span class="arithmatex">\(d - 1\)</span>걸음 뒤에 오므로 리턴은 <span class="arithmatex">\(\gamma^{d-1}\)</span>입니다. 장난감을 가지러 가면 +1이 <span class="arithmatex">\(k - 1\)</span>걸음 뒤에, +2가 그보다 5걸음 더 뒤에 오므로 리턴은 <span class="arithmatex">\(\gamma^{k-1} + 2\gamma^{k+4} = \gamma^{k-1}(1 + 2\gamma^{5})\)</span>입니다. 양쪽을 <span class="arithmatex">\(\gamma^{k-1}\)</span>로 나누면, 장난감을 가지러 가는 쪽이 나은 조건은 다음과 같습니다.</p>
+<div class="arithmatex">\[
+1 + 2\gamma^{5} &gt; \gamma^{\,d - k}
+\]</div>
+<table>
+<thead>
+<tr>
+<th>칸</th>
+<th>장난감까지 <span class="arithmatex">\(k\)</span></th>
+<th>주인까지 <span class="arithmatex">\(d\)</span></th>
+<th><span class="arithmatex">\(d - k\)</span></th>
+<th>장난감을 가지러 가는 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, 1, 2</td>
+<td>3, 2, 1</td>
+<td>6, 5, 4</td>
+<td>3</td>
+<td>늘</td>
+</tr>
+<tr>
+<td>4, 6</td>
+<td>4, 2</td>
+<td>5, 3</td>
+<td>1</td>
+<td>늘</td>
+</tr>
+<tr>
+<td>8, 9, 10</td>
+<td>5, 4, 3</td>
+<td>4, 3, 2</td>
+<td>−1</td>
+<td><span class="arithmatex">\(\gamma + 2\gamma^{6} &gt; 1\)</span>, 곧 <span class="arithmatex">\(\gamma &gt; 0.72\)</span></td>
+</tr>
+<tr>
+<td>13, 14</td>
+<td>5, 4</td>
+<td>2, 1</td>
+<td>−3</td>
+<td><span class="arithmatex">\(\gamma^{3} + 2\gamma^{8} &gt; 1\)</span>, 곧 <span class="arithmatex">\(\gamma &gt; 0.83\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>(가) 할인율이 클수록 왼쪽의 <span class="arithmatex">\(2\gamma^{5}\)</span>(주인의 +2가 5걸음 뒤에 오는 몫)가 커지고, 장난감을 가지러 돌아가는 걸음의 손해가 작아집니다. 먼 미래를 크게 칠수록 돌아가서라도 더 받는 쪽이 낫습니다.</li>
+<li>(나) <span class="arithmatex">\(d \ge k\)</span>, 곧 장난감이 주인보다 가깝거나 같은 거리인 칸입니다. 그러면 오른쪽 <span class="arithmatex">\(\gamma^{d-k}\)</span>가 1 이하라서 조건이 할인율과 상관없이 늘 맞습니다. 장난감의 +1이 곧장 가는 길의 +1보다 먼저(또는 같은 때) 오기 때문입니다. 문제 4의 출발 칸이 이 경우였습니다.</li>
+<li>(다) 장난감이 주인보다 멀수록(<span class="arithmatex">\(d - k\)</span>가 작을수록) 오른쪽이 커집니다. 한 걸음 더 먼 8·9·10번 칸은 <span class="arithmatex">\(\gamma &gt; 0.72\)</span>면 되지만, 세 걸음 더 먼 13·14번 칸은 <span class="arithmatex">\(\gamma &gt; 0.83\)</span>이어야 합니다. 멀리 돌아가야 할수록 더 멀리 내다봐야 그 길이 값어치가 있습니다.</li>
+</ul>
+<p>숫자로 확인해 보면, 10번 칸에서 <span class="arithmatex">\(\gamma = 0.8\)</span>이면 곧장 가는 리턴은 0.8이고, 가지러 가는 리턴은 <span class="arithmatex">\(0.8^{2} \times (1 + 2 \times 0.3277) = 0.64 \times 1.6554 \approx 1.0594\)</span>입니다. 그래서 <span class="arithmatex">\(\gamma = 0.8\)</span>의 지도에서 10번 칸은 보라입니다.</p>
+</details>
+<h2 id="10-코드로-확인하기">10. 코드로 확인하기<a class="headerlink" href="#10-코드로-확인하기" title="Permanent link">&para;</a></h2>
+<p>이 장의 환경은 <a href="https://github.com/MinBang/RL-STUDY/blob/main/rlstudy/fetch.py"><code>rlstudy/fetch.py</code></a>의 <code>FetchMeadow</code>입니다. 상태 번호는 칸 + 16 × 물었나이고, 전이 표가 1.3의 초원길과 같은 꼴이라 가치 반복(<code>value_iteration</code>)과 리턴 계산(<code>discounted_returns</code>)을 그대로 쓸 수 있습니다. 손으로 푼 답을 코드로 확인해 봅시다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rlstudy.fetch</span><span class="w"> </span><span class="kn">import</span> <span class="n">FetchMeadow</span><span class="p">,</span> <span class="n">follow</span><span class="p">,</span> <span class="n">state</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rlstudy.frozenlake</span><span class="w"> </span><span class="kn">import</span> <span class="n">value_iteration</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rlstudy.meadow</span><span class="w"> </span><span class="kn">import</span> <span class="n">discounted_returns</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">env</span> <span class="o">=</span> <span class="n">FetchMeadow</span><span class="p">()</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">B</span> <span class="o">=</span> <span class="n">follow</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>        <span class="c1"># 판 B: ← → ↑ → → ← ↓ ↓ ↓ →</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">([</span><span class="nb">round</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">discounted_returns</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)][:</span><span class="mi">5</span><span class="p">])</span>          <span class="c1"># 문제 3</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">V</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">sweeps</span> <span class="o">=</span> <span class="n">value_iteration</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>          <span class="c1"># 지도를 알 때: 가치 반복(32개 상태)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">sweeps</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">V</span><span class="p">[</span><span class="n">state</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="kc">False</span><span class="p">)],</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">V</span><span class="p">[</span><span class="n">state</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="kc">True</span><span class="p">)],</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">V</span><span class="p">[</span><span class="n">state</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="kc">False</span><span class="p">)],</span> <span class="mi">4</span><span class="p">))</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">Q</span><span class="p">[</span><span class="n">state</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="kc">False</span><span class="p">)]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">Q</span><span class="p">[</span><span class="n">state</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="kc">True</span><span class="p">)]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>       <span class="c1"># 문제 7: ← ↓ → ↑</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[1.4309, 1.5899, 1.7666, 1.9629, 2.181]
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>11 2.181 1.458 1.5899
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>[1.7666 1.7666 2.181  1.9629] [1.181  1.458  1.181  1.3122]
+</code></pre></div>
+<p>첫 줄이 문제 3의 정산표 앞부분, 둘째 줄이 문제 7의 세 값, 셋째 줄이 (2, 0)과 (2, 1)에서 네 행동의 <span class="arithmatex">\(Q^{*}\)</span>입니다. 가치 반복은 11번 훑기에 멈췄습니다. 1.3의 초원길(7번)보다 오래 걸린 것은 주인의 보상이 장난감을 문 층에서 먼저 번지고, 그 값이 다시 장난감 없는 층으로 건너와 번져야 하기 때문입니다.</p>
+<hr />
+<h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
+<h3 id="핵심-정리">핵심 정리<a class="headerlink" href="#핵심-정리" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>1.3의 개념</th>
+<th>이 장에서 확인한 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>마르코프 성질, 상태 집합</td>
+<td>칸 번호만으로는 2번 칸 →의 보상이 정해지지 않는다. 상태를 (칸, 물었나)로 늘린다(상태 확장, 32개)</td>
+</tr>
+<tr>
+<td>보상 함수</td>
+<td>보상이 나오는 (상태, 행동)은 셋: ((2, 0), →) +1, ((14, 0), →) +1, ((14, 1), →) +2</td>
+</tr>
+<tr>
+<td>리턴</td>
+<td>보상이 두 번이어도 끝에서부터 정산한다. 판 B <span class="arithmatex">\(G_0 = 0.9^{4} + 2 \times 0.9^{9} = 1.4309\)</span>, 판 A <span class="arithmatex">\(0.9^{11} = 0.3138\)</span></td>
+</tr>
+<tr>
+<td>할인율</td>
+<td>14번 칸: 곧장 <span class="arithmatex">\(1\)</span> 대 가지러 <span class="arithmatex">\(\gamma^{3} + 2\gamma^{8}\)</span>, <span class="arithmatex">\(\gamma \approx 0.83\)</span>에서 같아진다. 일반적으로 <span class="arithmatex">\(1 + 2\gamma^{5} &gt; \gamma^{d-k}\)</span>이면 가지러 간다</td>
+</tr>
+<tr>
+<td>가치 함수, 벨만 최적 방정식</td>
+<td>장난감을 문 층은 1.3의 초원길 × 2. <span class="arithmatex">\(V^{*}(2, 0) = 1 + 0.9 \times V^{*}(3, 1) = 2.1810\)</span>, <span class="arithmatex">\(V^{*}(2, 1) = 0.9 \times V^{*}(6, 1) = 1.458\)</span></td>
+</tr>
+<tr>
+<td>최적 정책</td>
+<td>칸이 아니라 상태마다 정해진다. 2번 칸은 장난감이 없으면 →, 있으면 ↓. 할인율이 클수록 가지러 가는 칸이 늘어난다</td>
+</tr>
+</tbody>
+</table>
+<h3 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h3>
+<ol>
+<li>장난감을 무는 보상을 +1에서 0으로 바꾸면(장난감을 물고 오면 +2, 그냥 오면 +1), 출발 칸에서 곧장 가는 길과 장난감 길 가운데 어느 쪽이 나을까요? <span class="arithmatex">\(\gamma = 0.9\)</span>와 <span class="arithmatex">\(0.5\)</span>에서 답해 보세요.</li>
+<li>반대로 3번 칸에 들어갈 때마다(장난감을 물었든 아니든) +1을 준다면, 2번 칸에서 보리는 어떻게 걸을까요? <span class="arithmatex">\(\gamma = 0.9\)</span>로 '2↔3을 끝없이 오가기'의 리턴을 계산해 보세요.</li>
+<li><span class="arithmatex">\(\gamma = 1\)</span>이면 출발 칸에서 장난감 길, 판 B, 곧장 가는 길, 판 A의 <span class="arithmatex">\(G_0\)</span>은 각각 얼마일까요? 이 할인율로는 무엇을 구별할 수 없을까요?</li>
+<li>1.2처럼 칸 번호만으로 점수표를 만들면 2번 칸의 →에는 어떤 점수가 적혀야 할까요? 무엇이 문제일까요?</li>
+</ol>
+<details>
+<summary>답 보기</summary>
+<ol>
+<li>곧장 가는 길은 <span class="arithmatex">\(\gamma^{5}\)</span>, 장난감 길은 <span class="arithmatex">\(2\gamma^{7}\)</span>입니다. <span class="arithmatex">\(\gamma = 0.9\)</span>이면 0.59049 대 <span class="arithmatex">\(2 \times 0.4783 = 0.9566\)</span>으로 장난감 길이 낫고, <span class="arithmatex">\(\gamma = 0.5\)</span>이면 0.03125 대 <span class="arithmatex">\(2 \times 0.0078 = 0.0156\)</span>으로 곧장 가는 길이 낫습니다. 두 길이 같아지는 것은 <span class="arithmatex">\(2\gamma^{2} = 1\)</span>, 곧 <span class="arithmatex">\(\gamma = 1/\sqrt{2} \approx 0.71\)</span>입니다. 장난감을 무는 순간의 +1이 없으면 출발 칸에서도 할인율에 따라 답이 갈립니다.</li>
+<li>2번 칸에서 →(+1), ←(0), →(+1), …을 끝없이 되풀이하면 리턴은 <span class="arithmatex">\(1 + 0.9^{2} + 0.9^{4} + \cdots = 1/(1 - 0.81) \approx 5.26\)</span>입니다(1.3의 등비급수). 장난감을 물고 주인에게 가는 2.1810보다 훨씬 크니, 보리는 주인에게 가지 않고 3번 칸을 들락날락하는 것이 최적이 됩니다. 1.1의 보트가 결승선 대신 과녁만 돌던 보상 해킹과 같은 일입니다(100걸음이 되면 잘리기는 합니다). 그래서 이 장은 장난감 보상을 '처음 물 때 한 번'으로 정했습니다. 보상을 정하는 일, 곧 <strong>보상 설계</strong>(reward design)가 어떤 정책이 최적이 될지를 정합니다.</li>
+<li>장난감 길과 판 B는 3, 곧장 가는 길과 판 A는 1입니다. 할인하지 않으면 받은 보상의 합만 남아서, 6걸음 만에 오든 12걸음 동안 헤매다 오든 구별하지 못합니다. 1.2에서 <span class="arithmatex">\(\gamma = 1\)</span> 점수표가 헤맨 걸음을 걸러 내지 못했던 것과 같은 까닭입니다.</li>
+<li>장난감 없이 2번 칸에 왔을 때의 →은 <span class="arithmatex">\(1 + 0.9 \times 1.3122 = 2.1810\)</span>이고, 장난감을 물고 왔을 때의 →은 <span class="arithmatex">\(0.9 \times 1.3122 = 1.1810\)</span>입니다. 칸 번호만 쓰는 점수표에는 한 칸에 한 값만 적을 수 있으니, 두 값이 섞이거나(가장 좋은 기록이면 2.1810만 남습니다) 덮어써집니다. 그러면 장난감을 문 보리도 2번 칸에서 →을 골라 3번 칸으로 헛걸음을 합니다. 상태가 마르코프가 아니면 올바른 정책을 표에 적을 수 없습니다.</li>
+</ol>
+</details>
+<h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
+<blockquote>
+<ul>
+<li><strong>이 장이 푼 문제</strong>: 1.3의 이름과 식을 새 문제에 써 본 적이 없다 → 장난감 물어 오기에서 상태를 늘리고(상태 확장), 보상이 두 번인 리턴을 정산하고, 할인율이 바꾸는 최적 행동을 찾고(14번 칸, <span class="arithmatex">\(\gamma \approx 0.83\)</span>), 벨만 최적 방정식으로 최적 가치를 검산했다</li>
+<li><strong>남은 문제</strong>: 이 장의 계산은 모두 지도를 아는 우리의 손계산이었다. 지도를 모르는 보리가 1.2의 방법으로 배우려면 판이 끝나야 배운다. 판이 길어지면(100걸음, 아타리는 수천 걸음) 배움이 늦다</li>
+<li><strong>다음 장의 해법</strong>: 1.5 몬테카를로와 Q-학습: 한 걸음마다 배우는 법</li>
+</ul>
+</blockquote>
+<p>장난감 하나를 더했을 뿐인데 1.3의 개념이 모두 다시 쓰였습니다. 상태는 칸 번호에서 (칸, 물었나)로 늘었고, 리턴은 두 번의 보상을 정산했고, 할인율은 '돌아가서 더 받기'와 '바로 받기' 사이의 저울이 되었으며, 벨만 최적 방정식은 장난감을 무는 걸음에서 두 층을 이었습니다. 그리고 같은 칸에서도 장난감이 있느냐 없느냐에 따라, 또 할인율이 얼마냐에 따라 최적 행동이 바뀌었습니다.</p>
+<p>다만 이 장의 답은 모두 지도를 아는 우리가 계산한 것입니다. 보리는 여전히 지도를 모르고, 직접 걸어 보며 배워야 합니다. 1.2의 방법은 판이 끝나야 배웠습니다. 판이 길어지면 어떻게 할까요? 1.5는 1.2의 방법을 교과서의 몬테카를로와 견주어 보고, 한 걸음마다 배우는 시간차 학습과 Q-학습으로 넘어갑니다.</p>
+<p>→ 다음: <a href="../ch05-monte-carlo-and-td/">1.5 판이 길어지면 — 몬테카를로와 Q-학습</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
+<ul>
+<li><strong>Bellman (1957)</strong>. <a href="https://press.princeton.edu/books/paperback/9780691146683/dynamic-programming">Dynamic Programming</a>. <em>Princeton University Press</em>. — 이 장에서 손으로 따라간 '한 걸음 + 나머지' 계산(벨만 최적 방정식)의 출발점</li>
+<li><strong>Russell &amp; Norvig (1995)</strong>. <a href="https://aima.cs.berkeley.edu/">Artificial Intelligence: A Modern Approach</a>. <em>Prentice Hall</em>. — 17장의 4×3 세계는 손으로 가치 반복을 따라가는 대표적인 연습 문제다. 2020년 4판까지 이어진다</li>
+<li><strong>Sutton &amp; Barto (2018)</strong>. <a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction, 2판</a>. <em>MIT Press</em>. — 3장 예제 3.5와 3.8의 격자 세계(특별한 칸 A·B에서 +10·+5)는 할인율 0.9로 상태 가치와 최적 가치를 계산해 보는 연습이다. 1판은 1998년</li>
+</ul>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 6장은 모두 <a href="https://github.com/MinBang/RL-STUDY/blob/main/act1-foundations/ch04-toy-fetch/images/make_figures.py"><code>images/make_figures.py</code></a>가 그립니다. 같은 파일을 <code>numbers</code>를 붙여 실행하면 본문의 숫자를 모두 다시 계산해 출력합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>act1-foundations/ch04-toy-fetch/images/make_figures.py<span class="w">            </span><span class="c1"># 그림 6장</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python<span class="w"> </span>act1-foundations/ch04-toy-fetch/images/make_figures.py<span class="w"> </span>numbers<span class="w">    </span><span class="c1"># 본문의 숫자</span>
+</code></pre></div>
+<p>환경은 모두 <code>rlstudy.fetch.FetchMeadow</code>(장난감이 3번 칸에 있는 미끄럽지 않은 4×4 초원길)이고, 그림 도구는 1.3의 <code>images/make_figures.py</code>에서 빌려 씁니다.</p>
+<ul>
+<li>판 A와 판 B(그림 3, 문제 3): <code>follow(env, 행동 목록)</code>과 <code>rlstudy.meadow.discounted_returns</code>. 판 A는 1.2의 30번째 판의 행동 그대로(← → ↑ → ↓ ↓ ↑ ↓ ← ↓ → →), 판 B는 ← → ↑ → → ← ↓ ↓ ↓ →</li>
+<li>14번 칸의 고민(그림 4, 문제 5): <span class="arithmatex">\(\gamma^{3} + 2\gamma^{8} = 1\)</span>을 이분법으로 풀어 0.8265. 8·9·10번 칸의 갈림 <span class="arithmatex">\(\gamma + 2\gamma^{6} = 1\)</span>은 0.7204</li>
+<li>최적 가치와 정책(그림 5, 6, 문제 6~8): <code>rlstudy.frozenlake.value_iteration(FetchMeadow(), gamma)</code>와 <code>q_from_v</code>. <span class="arithmatex">\(\gamma = 0.9\)</span>, 0.8은 훑기 11번, 0.5는 10번</li>
+</ul>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>상태 확장(State Augmentation) · 보상 설계(Reward Design)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../ch03-rl-concepts/" class="md-footer__link md-footer__link--prev" aria-label="이전: 1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                1.3 이야기에 이름 붙이기 — MDP와 벨만 방정식
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ch05-monte-carlo-and-td/" class="md-footer__link md-footer__link--next" aria-label="다음: 1.5 판이 길어지면 — 몬테카를로와 Q-학습">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                1.5 판이 길어지면 — 몬테카를로와 Q-학습
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/katex/katex.min.js"></script>
+      
+        <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+      
+        <script src="../../assets/katex-init.js"></script>
+      
+        <script src="../../assets/nav-toggle.js"></script>
+      
+        <script src="../../assets/highlight.js"></script>
+      
+        <script src="../../assets/print.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
