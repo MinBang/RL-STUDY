@@ -735,7 +735,7 @@ Q_new[s, a] = r + gamma * (0.0 if done else Q[s2].max())     # (s2, r, done) = �
 
 그림 (가)가 1.2의 마지막 점수표입니다. 길 위의 여섯 점수 모두에서 벨만 최적 방정식이 맞습니다. 예를 들어 $`Q(6, {\downarrow}) = 0.81`$이고, 10번 칸의 가장 큰 점수가 0.9이니 $`0 + 0.9 \times 0.9 = 0.81`$입니다. 1.2에서 0.9의 거듭제곱이 줄지어 나온 까닭이 이것입니다. 이웃 칸의 점수를 끌어와 내 점수를 계산하는 이 한 번의 계산을 **백업**(backup)이라고 부릅니다. 뒤 칸의 점수를 앞 칸으로 거슬러 올려 보낸다는 뜻입니다. 그림 (나)가 백업 한 번을 나무 모양으로 그린 것입니다.
 
-벨만 방정식은 **점수표의 검사표**이기도 합니다. 어떤 점수표가 모든 칸·모든 방향에서 이 식을 만족하면, 그 표가 바로 $`Q^{*}`$입니다. 1.2의 마지막 점수표는 길 위에서는 통과하지만 길 밖에서는 통과하지 못합니다. 13번 칸의 →은 0으로 적혀 있지만, 식에 넣으면 $`0 + 0.9 \times \max_{a'} Q(14, a') = 0.9 \times 1 = 0.9`$이어야 합니다. 이 식을 모든 칸에서 맞을 때까지 되풀이해 적용하는 방법이 11절의 가치 반복이고, 한 걸음마다 이 식으로 점수를 고치는 방법이 1.5의 Q-학습입니다.
+벨만 방정식은 **점수표의 검사표**이기도 합니다. 어떤 점수표가 모든 칸·모든 방향에서 이 식을 만족하면, 그 표가 바로 $`Q^{*}`$입니다. $`\gamma < 1`$이면 이 식을 만족하는 표가 $`Q^{*}`$ 하나뿐이기 때문입니다. 1.2의 마지막 점수표는 길 위에서는 통과하지만 길 밖에서는 통과하지 못합니다. 13번 칸의 →은 0으로 적혀 있지만, 식에 넣으면 $`0 + 0.9 \times \max_{a'} Q(14, a') = 0.9 \times 1 = 0.9`$이어야 합니다. 이 식을 모든 칸에서 맞을 때까지 되풀이해 적용하는 방법이 11절의 가치 반복이고, 한 걸음마다 이 식으로 점수를 고치는 방법이 1.5의 Q-학습입니다.
 
 같은 꼴로, 결정론적 정책 $`\pi`$의 가치는 9절의 기대 방정식을 따라 $`Q^{\pi}(s, a) = R(s, a) + \gamma\, Q^{\pi}(f(s, a), \pi(f(s, a)))`$를 지킵니다. 직접 계산해 보기 4의 $`Q^{\pi_8}(10, {\downarrow}) = 0 + 0.9 \times Q^{\pi_8}(14, {\rightarrow}) = 0.9`$가 바로 이 식입니다.
 
@@ -773,7 +773,7 @@ Q_new[s, a] = r + gamma * (0.0 if done else Q[s2].max())     # (s2, r, done) = �
 
 2절에서 본 대로 전이 확률 $`P`$와 보상 함수 $`R`$을 환경의 **모델**이라고 부릅니다. 1.2의 우리처럼 모델을 아는 쪽은 걸어 보지 않고 계산만으로 좋은 정책을 찾을 수 있습니다. 이것을 **계획**(planning)이라고 하고, 보리처럼 모델 없이 직접 해 본 경험으로 배우는 것을 **학습**(learning)이라고 합니다.
 
-모델을 알면 8~10절의 벨만 방정식에 들어가는 것을 모두 압니다. 보라의 정책은 우리가 정한 것이고, 청록의 $`R`$과 회색의 $`P`$는 모델에 적혀 있습니다. 모르는 것은 파랑의 가치뿐입니다. 이렇게 모델을 알고 벨만 방정식을 계산으로 푸는 방법들을 묶어 **동적 계획법**이라고 합니다(계보 속 위치). 할 일은 둘입니다. 정해진 정책의 가치를 구하는 일(평가), 그리고 가장 좋은 정책을 찾는 일(제어)입니다.
+모델을 알면 8~10절의 벨만 방정식에 들어가는 것을 모두 압니다. 보라의 정책은 우리가 정한 것이고, 청록의 $`R`$과 회색의 $`P`$는 모델에 적혀 있습니다. 모르는 것은 파랑의 가치뿐입니다. 이렇게 모델을 알고 벨만 방정식을 계산으로 푸는 방법들을 묶어 **동적 계획법**이라고 합니다(계보 속 위치). 할 일은 둘입니다. 정해진 정책의 가치를 구하는 일(평가), 그리고 가장 좋은 정책을 찾는 일(제어)입니다. 평가에는 9절의 벨만 기대 방정식을 씁니다. 제어에는 두 길이 있습니다. 평가와 개선을 번갈아 되풀이하는 정책 반복, 그리고 10절의 벨만 최적 방정식을 바로 되풀이하는 가치 반복입니다.
 
 ### 정책 평가 — 기대 방정식을 되풀이해서 풀기
 
@@ -803,7 +803,7 @@ V_{k+1}(s) = \colorbox{#e4ddfb}{$\displaystyle \sum_{a} \pi(a \mid s)$}\, \Big[\
 
 1. **평가**: 무작위 정책을 평가합니다(79번 훑기). 출발 칸의 가치는 0.0045입니다.
 2. **개선**: 그 가치로 관계 ②의 $`Q^{\pi}`$를 계산해 칸마다 가장 큰 행동을 고릅니다. 곧바로 가장 짧은 길 ①(0→4→8→9→13→14→15)이 나오고, 성공률이 1.4%에서 100%로 뜁니다. 출발 칸의 가치는 0.59049입니다.
-3. **다시 평가하고 개선**: 새 정책을 평가하고 개선해도 더 바뀌지 않습니다. 개선 정리에 따라 이 정책이 최적 정책이므로 멈춥니다.
+3. **다시 평가하고 개선**: 새 정책을 평가하고(7번 훑기) 개선해도 더 바뀌지 않습니다. 개선 정리에 따라 이 정책이 최적 정책이므로 멈춥니다. 모두 86번 훑고 두 번 개선했습니다.
 
 ### 가치 반복 — 최적 방정식을 되풀이해서 풀기
 
@@ -844,7 +844,28 @@ V_{k+1}(s) = \colorbox{#e4ddfb}{$\displaystyle \max_{a}$}\, \Big[\, \colorbox{#d
 
 </details>
 
-가치 반복은 정책 반복의 평가를 '훑기 한 번'으로 줄인 것으로 볼 수 있습니다. 평가를 끝까지 하지 않고 한 번만 훑은 뒤 곧바로 최댓값으로 개선하는 셈이기 때문입니다.
+### 정책 반복과 가치 반복 — 고치기 전에 얼마나 평가하나
+
+두 방법을 나란히 놓아 봅시다. 정책 반복은 벨만 기대 방정식으로 지금 정책을 끝까지 평가한 뒤, 그 가치를 보고 탐욕적으로 고칩니다. 평가와 개선이 따로 있고, 정책을 처음부터 들고 다닙니다. 가치 반복은 벨만 최적 방정식 하나만 되풀이합니다. 식 안의 $`\max_{a}`$가 '가장 좋은 행동을 고른다'는 탐욕적 개선을 품고 있어서, 훑기 한 번이 '한 번만 평가하고 곧바로 개선'한 셈이 됩니다. 정책은 값이 다 맞은 뒤에 $`\pi(s) = \mathrm{argmax}_{a}\, Q(s, a)`$로 꺼냅니다. 그래서 가치 반복은 정책 반복의 평가를 '훑기 한 번'으로 줄이고, 개선을 최댓값 안에 녹인 것으로 볼 수 있습니다.
+
+| | 정책 반복 | 가치 반복 |
+|---|---|---|
+| 쓰는 식 | 평가: 벨만 기대 방정식(9절), 개선: $`\mathrm{argmax}_{a}`$ | 벨만 최적 방정식(10절) 하나 |
+| 한 번 고치기 전의 평가 | 값이 더 바뀌지 않을 때까지 | 훑기 한 번 |
+| 개선 | 따로 한다: $`\pi'(s) = \mathrm{argmax}_{a}\, Q^{\pi}(s, a)`$ | 식 안의 $`\max_{a}`$에 녹아 있다 |
+| 계산 도중의 값 | 지금 정책의 참가치 $`V^{\pi}`$ | $`V_k`$: $`k`$걸음 안에 받을 수 있는 가장 좋은 리턴 |
+| 정책 | 처음부터 들고 다닌다 | 끝난 뒤 argmax로 꺼낸다 |
+| 언제 끝나나 | 정책이 더 바뀌지 않을 때. 유한 번 만에 정확히 끝난다 | 값의 변화가 충분히 작을 때. 정확히는 끝없이 되풀이한 극한에서 $`V^{*}`$에 닿는다 |
+| 초원길($`\gamma = 0.9`$) | 평가 79번 훑기 → 개선 → 평가 7번 훑기 → 개선해도 그대로(모두 86번 훑기, 개선 두 번) | 7번 훑기 |
+
+두 가지를 짚어 둡니다.
+
+- **계산 도중의 $`V_k`$는 어떤 정책을 평가한 값이 아닙니다.** 모든 칸을 0에서 시작했다면 $`V_k(s)`$는 '칸 $`s`$에서 $`k`$걸음 안에 받을 수 있는 가장 좋은 리턴'입니다. 초원길에서 훑기 5회 뒤에도 출발 칸이 0인 것은 출발 칸에서 5걸음 안에는 주인에게 닿을 수 없기 때문입니다. 그러니 '가치 반복은 가치를 고치면서 정책도 함께 고친다'는 말은 직관으로는 좋지만, 그 사이에 '지금 정책의 참가치'라는 것이 따로 있지는 않습니다.
+- **끝나는 방식이 다릅니다.** 정책 반복은 개선할 때마다 정책이 나아지거나 그대로이고(정책 개선 정리), 그대로면 최적입니다. 정책의 가짓수가 유한하니 유한 번 만에 정확히 끝납니다. 가치 반복은 $`\gamma < 1`$이면 훑을 때마다 $`V^{*}`$와의 가장 큰 차이가 $`\gamma`$배 이하로 줄어들어 극한에서 $`V^{*}`$에 닿고, 실제로는 변화가 충분히 작을 때 멈춥니다. 초원길은 결정론적이고 길이 짧아서 7번 만에 정확히 같아졌을 뿐입니다.
+
+둘 사이에는 평가를 몇 번만 훑고 개선하는 방법도 있습니다. 이것을 **수정된 정책 반복**(modified policy iteration)이라고 합니다. 평가를 얼마나 하든 '평가 → 개선'의 고리라는 점은 같고, 이 고리 전체를 다음 소절의 GPI라고 부릅니다.
+
+모델 없이 경험으로 배우는 방법도 같은 짝을 이룹니다. 1.2의 보리는 판 하나로 평가하고 점수표대로 걷도록 고쳤으니 평가와 개선을 번갈아 하는 쪽(1.5의 몬테카를로 제어)이고, 1.5의 Q-학습은 벨만 최적 방정식의 오른쪽을 한 걸음의 표본으로 어림하니 가치 반복의 경험판입니다(12절).
 
 ### 일반화된 정책 반복(GPI) — 평가와 개선의 줄다리기
 
@@ -1257,6 +1278,6 @@ python act1-foundations/ch03-rl-concepts/images/make_figures.py numbers    # 본
 
 ## 새로 나오는 용어
 
-확률 변수(Random Variable) · 실현값(Realization) · 분포(Distribution) · 이산 시간(Discrete Time) · 마르코프 결정 과정(Markov Decision Process, MDP) · 상태 집합(State Space) · 행동 집합(Action Space) · 전이 확률(Transition Probability) · 전이 함수(Transition Function) · 보상 함수(Reward Function) · 할인율(Discount Factor) · 모델(Model) · 마르코프 연쇄(Markov Chain) · 마르코프 성질(Markov Property) · 동적 계획법(Dynamic Programming) · 최적성의 원리(Principle of Optimality) · 종료(Terminated) · 잘림(Truncated) · 종료 상태(Terminal State) · 결정론적 정책(Deterministic Policy) · 확률적 정책(Stochastic Policy) · 무작위 정책(Random Policy) · 리턴(Return) · 할인된 리턴(Discounted Return) · 등비급수(Geometric Series) · 기댓값(Expected Value) · 목적 함수(Objective Function) · 행동 가치(Action Value) · 상태 가치(State Value) · 최적 행동 가치(Optimal Action Value) · 최적 가치(Optimal Value) · 백업 다이어그램(Backup Diagram) · 기댓값의 선형성(Linearity of Expectation) · 전체 기댓값의 법칙(Law of Total Expectation) · 연립 일차방정식(System of Linear Equations) · 벨만 방정식(Bellman Equation) · 벨만 기대 방정식(Bellman Expectation Equation) · 벨만 최적 방정식(Bellman Optimality Equation) · 백업(Backup) · 계획(Planning) · 학습(Learning) · 정책 평가(Policy Evaluation) · 훑기(Sweep) · 정책 개선(Policy Improvement) · 정책 개선 정리(Policy Improvement Theorem) · 정책 반복(Policy Iteration) · 가치 반복(Value Iteration) · 일반화된 정책 반복(Generalized Policy Iteration, GPI) · 모델 없는 강화학습(Model-free Reinforcement Learning) · 모델 기반 강화학습(Model-based Reinforcement Learning) · 표본(Sample) · 탐험과 활용의 균형(Exploration–Exploitation Trade-off) · ε 감쇠(Epsilon Decay) · 선형 감쇠(Linear Decay) · 가치 기반 방법(Value-based Method) · 정책 기반 방법(Policy-based Method) · 매개변수(Parameter) · 소프트맥스 정책(Softmax Policy) · 경사 상승(Gradient Ascent) · 정책 경사(Policy Gradient) · 정책 경사 정리(Policy Gradient Theorem) · REINFORCE · 액터-크리틱(Actor-Critic) · 관측(Observation) · 래퍼(Wrapper)
+확률 변수(Random Variable) · 실현값(Realization) · 분포(Distribution) · 이산 시간(Discrete Time) · 마르코프 결정 과정(Markov Decision Process, MDP) · 상태 집합(State Space) · 행동 집합(Action Space) · 전이 확률(Transition Probability) · 전이 함수(Transition Function) · 보상 함수(Reward Function) · 할인율(Discount Factor) · 모델(Model) · 마르코프 연쇄(Markov Chain) · 마르코프 성질(Markov Property) · 동적 계획법(Dynamic Programming) · 최적성의 원리(Principle of Optimality) · 종료(Terminated) · 잘림(Truncated) · 종료 상태(Terminal State) · 결정론적 정책(Deterministic Policy) · 확률적 정책(Stochastic Policy) · 무작위 정책(Random Policy) · 리턴(Return) · 할인된 리턴(Discounted Return) · 등비급수(Geometric Series) · 기댓값(Expected Value) · 목적 함수(Objective Function) · 행동 가치(Action Value) · 상태 가치(State Value) · 최적 행동 가치(Optimal Action Value) · 최적 가치(Optimal Value) · 백업 다이어그램(Backup Diagram) · 기댓값의 선형성(Linearity of Expectation) · 전체 기댓값의 법칙(Law of Total Expectation) · 연립 일차방정식(System of Linear Equations) · 벨만 방정식(Bellman Equation) · 벨만 기대 방정식(Bellman Expectation Equation) · 벨만 최적 방정식(Bellman Optimality Equation) · 백업(Backup) · 계획(Planning) · 학습(Learning) · 정책 평가(Policy Evaluation) · 훑기(Sweep) · 정책 개선(Policy Improvement) · 정책 개선 정리(Policy Improvement Theorem) · 정책 반복(Policy Iteration) · 가치 반복(Value Iteration) · 수정된 정책 반복(Modified Policy Iteration) · 일반화된 정책 반복(Generalized Policy Iteration, GPI) · 모델 없는 강화학습(Model-free Reinforcement Learning) · 모델 기반 강화학습(Model-based Reinforcement Learning) · 표본(Sample) · 탐험과 활용의 균형(Exploration–Exploitation Trade-off) · ε 감쇠(Epsilon Decay) · 선형 감쇠(Linear Decay) · 가치 기반 방법(Value-based Method) · 정책 기반 방법(Policy-based Method) · 매개변수(Parameter) · 소프트맥스 정책(Softmax Policy) · 경사 상승(Gradient Ascent) · 정책 경사(Policy Gradient) · 정책 경사 정리(Policy Gradient Theorem) · REINFORCE · 액터-크리틱(Actor-Critic) · 관측(Observation) · 래퍼(Wrapper)
 
 > 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
